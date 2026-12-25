@@ -11,14 +11,28 @@ Files for a future pull request to `horizon-rust/horizon-mods`:
 
 The entry's `sha256` and the PR body match the **`v0.1.0`** release asset
 `chat_translate-0.1.0.hmod` (**426,131 bytes**, SHA-256
-`2f4b520290620912117dcf96ae2cb2dcaadba9d3d5394465d9c34226e6b35564`). The release
-workflow is set up to build the package from the `v0.1.0` tag once the tag is
-pushed; the exact build is deterministic and `cargo horizon-mod check` passes on
-it.
+`2f4b520290620912117dcf96ae2cb2dcaadba9d3d5394465d9c34226e6b35564`). `v0.1.0` is
+tagged and the release asset is published; the release workflow built it from the
+tag. The build is deterministic and `cargo horizon-mod check` passes on it.
 
-No registry pull request has been opened yet, and `v0.1.0` has not been tagged yet.
-This kit is prepared for review and for the later submission after the project has
-had its review passes.
+No registry pull request has been opened yet. This kit is prepared for review and
+for the later submission after the project has had its review passes.
+
+## Install from GitHub note
+
+The release asset is the supported GitHub install path. Use the repository URL
+`https://github.com/Awin-G/horizon-chat-translate` (or its
+`.../releases/tag/v0.1.0` URL): the launcher resolves the latest release and
+installs `chat_translate-0.1.0.hmod`, which carries `uses.json`.
+
+Do **not** use a commit or branch URL for an API-only native mod. With no release
+asset, the launcher downloads the source archive and packs it itself; that source
+packer does not carry the project's `uses.json`, so the launcher reports that the
+package was made by an older tool and does not use it on a newer build. This is a
+launcher source-pack path, not a missing file in this repository. If an earlier
+source install exists, remove it and add the repository URL again after the release
+exists; an update of a commit-based origin follows the source path and will not
+switch to the release asset.
 
 ## What the entry says
 
