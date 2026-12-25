@@ -18,8 +18,12 @@ keeps `0.1.1` (`chat_translate-0.1.1.hmod`, 451,897 bytes, SHA-256
 `2f4b520290620912117dcf96ae2cb2dcaadba9d3d5394465d9c34226e6b35564`) for history.
 
 Pull request [#4085](https://github.com/horizon-rust/horizon-mods/pull/4085) is
-open. The `stage`, `fetch`, `rerun`, `check` and CodeRabbit checks pass; registry
-review is pending.
+open. The `stage`, `fetch`, `rerun` and `check` checks pass; registry review is
+pending.
+
+`0.1.3` (system-message translation toggle) is released on GitHub. It will be
+added to the registry entry as an update PR after #4085 merges; the kit files
+above still match #4085's `0.1.2` entry.
 
 ## Install from GitHub note
 
