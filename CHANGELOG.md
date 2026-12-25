@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.1.4 — 2026-12-25
+
+### Features
+
+- **Minecraft/server glossary for Simplified Chinese**, gated by known terms: when a message
+  contains a known term, the request gets Minecraft framing, a small always-on core
+  (`mb`, `gm`, `dc`, `js`, `we cooked`, `goat`, BedWars/bw) and only the domain terms matched
+  in that message. Messages with no known term keep the original generic prompt, so ordinary
+  chat is not forced into a Minecraft context.
+- The glossary table lives in `src/glossary.rs` (creeper, mace, chunks, spawn, grinder/farm,
+  hopper/funnel, nautilus armor, enchantments, toast, solos/doubles). Matching is
+  case-insensitive with ASCII word boundaries; the hints are original text, not game data.
+  Other target languages are unchanged.
+- A prompt-echo guard rejects a response that repeats the glossary/instruction text.
+
+### Documentation and packaging
+
+- README and NOTICE document the glossary table, its Simplified-Chinese scope and the fact that
+  recent-message context is not part of this release.
+- Settings and mod-list screenshots updated for 0.1.4; the earlier chat/echo/fold screenshots
+  remain valid because their UI behavior is unchanged.
+- Registry PR #4085 (0.1.2) was merged. The next registry update will add 0.1.3 and 0.1.4.
+
+### Verification
+
+- `cargo test`: 20 passed, 2 ignored; the new tests cover glossary matching, prompt gating,
+  target-language scoping and prompt-echo detection.
+- Both ignored live tests passed against local `translategemma:4b` (generic round trip and the
+  glossary prompt for `The creeper is in the chunks.`).
+- `python3 tools/verify_langs.py`: 145 language files x 30 setting keys pass.
+- `cargo horizon-mod build` and `check`: package passes; `fits` reports `ee172b7` and `0342a42`
+  both fit.
+- Package: **482,310 bytes**, SHA-256
+  `59fde15fd4d2a0c6083392128d0a79585f0b0a1f74e01def87ea953790610458`.
+
 ## 0.1.3 — 2026-12-25
 
 ### Features

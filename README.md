@@ -9,7 +9,7 @@ chat is translated into your reading language through an OpenAI-compatible API.
 | | |
 |---|---|
 | Mod id | `chat_translate` |
-| Version | `0.1.3` |
+| Version | `0.1.4` |
 | Horizon | 26.3, native API 0.2; pinned to `c666da0ce8ba97d5542e9d321d40f9df10455e29` and Mixins `e59da9094f0c2fdda6c627fe9eff22dec6a906f0` |
 | Side | `client`; no server install, no join-time mod check |
 | Licence | MIT |
@@ -23,6 +23,7 @@ chat is translated into your reading language through an OpenAI-compatible API.
 > 关闭后收到的消息保持原文且 `/translate` 不可用；`/translate` 的模组本地回显默认关闭，可在
 > 设置中打开。默认“折叠原文”会把原文显示为一行灰色文字，长原文会截断并加省略号。
 > “翻译系统消息”开关默认开启，关闭后服务器和系统消息（包括 `/say` 公告）保持原文，普通玩家聊天仍然翻译。
+> 翻译到简体中文时，如果消息里出现已知的 Minecraft/服务器术语，会附加 Minecraft 提示词、常用服务器缩写和当前消息命中的术语解释；没有命中术语的普通聊天继续使用原来的通用提示词。
 
 ## Screenshots
 
@@ -48,6 +49,12 @@ chat is translated into your reading language through an OpenAI-compatible API.
   single-player, on LAN, on a dedicated server and even when the server has no Chat Translate.
 - **Incoming chat** is translated into your **Read language** (the interface language by
   default). Player names, click/hover components and the original formatting are preserved.
+- **Minecraft glossary for Simplified Chinese.** When the target is Simplified Chinese and
+  the message contains a known Minecraft/server term (for example `creeper`, `chunks`, `mace`,
+  `BedWars`, `mb` or `gm`), the request adds Minecraft framing, a short core list of server
+  abbreviations, and only the domain terms matched in that message. Messages without a known
+  term keep the generic prompt. The table lives in `src/glossary.rs`; it is original text, not
+  bundled game data. Other target languages keep the generic prompt.
 - **Server announcements are translated while Translate system messages is on.** A `/say` line (chat type
   `minecraft:say_command`) is translated for the receiving player **and** for the player who
   sent it. Ordinary chat sent by the local player is not translated back, so the translated
@@ -200,7 +207,7 @@ SDK and a rebuild are needed, not a code rewrite.
 
 Use **Add from GitHub** with the repository URL
 <https://github.com/Awin-G/horizon-chat-translate> or the release URL
-<https://github.com/Awin-G/horizon-chat-translate/releases/tag/v0.1.3>. The launcher resolves the
+<https://github.com/Awin-G/horizon-chat-translate/releases/tag/v0.1.4>. The launcher resolves the
 latest release and installs its `.hmod` asset, which carries `uses.json`; the build is not
 reviewed by the Horizon registry.
 
@@ -243,16 +250,22 @@ leaves it out of a newer build.
 
 ## Verification
 
-- `cargo test` (10 passed, 1 ignored) covers the HTTP URL parser, the chunked response decoder,
-  the message replacement/fold helpers and the system-message classification.
+- `cargo test` (20 passed, 2 ignored) covers the HTTP URL parser, the chunked response decoder,
+  the message replacement/fold helpers, the system-message classification, glossary matching
+  and prompt construction. The two ignored tests need a local OpenAI-compatible endpoint.
 - `python3 tools/verify_langs.py` checks that all 145 language files exist and carry the
   setting keys.
 - `cargo horizon-mod build` and `check` build and validate the package.
 - `cargo horizon-mod fits` checks `ee172b7` and `0342a42` against the package's `uses.json`.
 - A live translation smoke test against `translategemma:4b` through the OpenAI-compatible
-  endpoint verifies the request path.
+  endpoint verifies the request path. A second ignored test translates
+  `The creeper is in the chunks.` to Simplified Chinese and checks that the glossary terms
+  `苦力怕`/`区块` appear.
 
-### In-game verification (26.4.1)
+### In-game verification (0.1.3 UI/system-toggle checks, 26.4.1)
+
+The in-game checks below cover the UI and system-toggle behavior; 0.1.4 changes the
+translation prompt, covered by the unit tests and live API smoke tests above.
 
 Tested with two offscreen clients and a local offline dedicated server on the `0342a42`
 Nightly (`26.4.1`), using the official launcher's native build of this mod:
@@ -308,7 +321,13 @@ connection history; the `styled` array is the chat actually drawn.
 - Translation quality is the model's; short chat lines, names and slang can be mistranslated.
   The UI labels and language names are machine-translated and have not been reviewed by native
   speakers.
-- There is no per-server translation switch and no custom prompt setting in v1.
+- There is no per-server translation switch, no custom prompt and no user-editable glossary in
+  v1. The built-in glossary is a static Rust table in `src/glossary.rs`, currently used only
+  for Simplified Chinese; edit it and rebuild to add terms. Other target languages use the
+  generic prompt.
+- The runtime does not keep recent-message context. The 4-message context experiments on
+  `experiment/minecraft-context-prompts` are research only; this release still translates each
+  message independently.
 - The client sends the message text to the configured API. With the default localhost Ollama,
   nothing leaves the machine; a remote endpoint receives the text.
 - The join/leave filter covers Horizon's `multiplayer.player.*` localization. Other
@@ -320,7 +339,8 @@ connection history; the `styled` array is the chat actually drawn.
 
 ## Credits and licence
 
-Code and original UI translations: **MIT**, by Awin-G. See `LICENSE` and `NOTICE`.
+Code, original UI translations and glossary hints: **MIT**, by Awin-G. See `LICENSE` and
+`NOTICE`.
 
 `TranslateGemma` is a Google model built on Gemma 3; it is not included or bundled. Ollama,
 LM Studio, vLLM and other servers are separate projects. This mod is unofficial and not

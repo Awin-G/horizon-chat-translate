@@ -40,10 +40,7 @@ pub fn translate(
     let base = config.base_url.trim().trim_end_matches('/');
     let (host, port, path) = parse_http_url(base)?;
     let path = format!("{}/chat/completions", path.trim_end_matches('/'));
-    let prompt = format!(
-        "You are a professional translator. Translate the following text into {target_name} ({target_code}). \
-         Produce only the translation, without any additional explanations or commentary.\n\n{text}"
-    );
+    let prompt = build_prompt(target_name, target_code, text);
     let body = serde_json::json!({
         "model": model,
         "messages": [{"role": "user", "content": prompt}],
@@ -113,7 +110,46 @@ pub fn translate(
     if text.is_empty() {
         return Err("the translation server returned an empty response".to_owned());
     }
+    if looks_like_prompt_echo(&text) {
+        return Err("the translation server echoed the prompt".to_owned());
+    }
     Ok(text)
+}
+
+fn build_prompt(target_name: &str, target_code: &str, text: &str) -> String {
+    if target_code == "zh-Hans"
+        && let Some(terms) = crate::glossary::matched_terms(text)
+    {
+        return format!(
+            "You are a professional translator for Minecraft multiplayer chat. Minecraft is a sandbox game \
+             about mining, crafting, building, exploring, fighting mobs, and redstone. Translate the following \
+             message into {target_name} ({target_code}), using natural Chinese and standard Minecraft terminology. \
+             Produce only the translation of the message below, without any additional explanations, commentary, \
+             or the term list itself.\n\nCommon Minecraft and server terms (use these when they fit the context):\n\
+             {terms}.\n\nMessage to translate:\n{text}",
+            terms = terms.join("; ")
+        );
+    }
+    format!(
+        "You are a professional translator. Translate the following text into {target_name} ({target_code}). \
+         Produce only the translation, without any additional explanations or commentary.\n\n{text}"
+    )
+}
+
+fn looks_like_prompt_echo(text: &str) -> bool {
+    const MARKERS: &[&str] = &[
+        "You are a professional translator",
+        "Common Minecraft and server terms",
+        "Message to translate:",
+        "Produce only the translation",
+        "mb = 我的错",
+        "gm = 早上好",
+    ];
+    MARKERS
+        .iter()
+        .filter(|marker| text.contains(**marker))
+        .count()
+        >= 2
 }
 
 fn connect(host: &str, port: u16) -> Result<TcpStream, String> {
@@ -268,6 +304,56 @@ mod tests {
     }
 
     #[test]
+    fn chinese_prompt_uses_only_matched_terms() {
+        let prompt = build_prompt(
+            "Chinese (Simplified)",
+            "zh-Hans",
+            "There is a creeper near the chunks",
+        );
+        assert!(prompt.contains("Minecraft is a sandbox game"));
+        assert!(prompt.contains("creeper = 苦力怕"));
+        assert!(prompt.contains("chunks = 区块"));
+        assert!(prompt.contains("mb = 我的错"));
+        assert!(!prompt.contains("mace = 重锤"));
+        assert!(prompt.contains("Message to translate:"));
+        assert!(prompt.contains("term list itself"));
+    }
+
+    #[test]
+    fn generic_chat_keeps_the_generic_prompt() {
+        let prompt = build_prompt("Chinese (Simplified)", "zh-Hans", "He said it's agent.");
+        assert!(prompt.starts_with("You are a professional translator."));
+        assert!(!prompt.contains("Minecraft"));
+        assert!(!prompt.contains("creeper"));
+    }
+
+    #[test]
+    fn other_targets_do_not_use_the_chinese_glossary() {
+        let prompt = build_prompt("English", "en", "There is a creeper near the chunks");
+        assert!(prompt.starts_with("You are a professional translator."));
+        assert!(!prompt.contains("Minecraft"));
+        assert!(!prompt.contains("苦力怕"));
+    }
+
+    #[test]
+    fn abbreviations_activate_the_core_glossary() {
+        let prompt = build_prompt("Chinese (Simplified)", "zh-Hans", "gm");
+        assert!(prompt.contains("gm = 早上好"));
+        assert!(prompt.contains("Minecraft is a sandbox game"));
+    }
+
+    #[test]
+    fn detects_a_prompt_echo() {
+        assert!(looks_like_prompt_echo(
+            "Common Minecraft and server terms (use these when they fit the context): mb = 我的错; gm = 早上好"
+        ));
+        assert!(looks_like_prompt_echo(
+            "You are a professional translator for Minecraft multiplayer chat. Message to translate:"
+        ));
+        assert!(!looks_like_prompt_echo("你好，服务器里有一只苦力怕。"));
+    }
+
+    #[test]
     #[ignore = "needs a local OpenAI-compatible server"]
     fn live_translation_round_trip() {
         let config = ApiConfig::from_env();
@@ -280,5 +366,21 @@ mod tests {
         )
         .expect("translation");
         assert!(out.chars().any(char::is_alphabetic), "{out:?}");
+    }
+
+    #[test]
+    #[ignore = "needs a local OpenAI-compatible server"]
+    fn live_translation_uses_the_minecraft_glossary() {
+        let config = ApiConfig::from_env();
+        let out = translate(
+            &config,
+            "translategemma:4b",
+            "Chinese (Simplified)",
+            "zh-Hans",
+            "The creeper is in the chunks.",
+        )
+        .expect("translation");
+        assert!(out.contains("苦力怕") || out.contains("爬行者"), "{out:?}");
+        assert!(out.contains("区块") || out.contains("数据块"), "{out:?}");
     }
 }

@@ -19,6 +19,7 @@ use std::sync::{Mutex, OnceLock};
 use mod_api::text::TextContent;
 use mod_api::*;
 
+mod glossary;
 mod http;
 mod lang;
 

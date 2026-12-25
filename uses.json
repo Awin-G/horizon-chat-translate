@@ -589,6 +589,10 @@
       "hash": "2395cbb063568b6740433205cd396593"
     },
     {
+      "id": "type:PlayerChatInfo.filter",
+      "hash": "c152ff4669883e0131792abc3cfebf13"
+    },
+    {
       "id": "type:PlayerChatInfo.unsigned_content",
       "hash": "f8463545f291c85106a9776bf9f5fefa"
     },

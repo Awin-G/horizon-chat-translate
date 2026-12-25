@@ -60,6 +60,11 @@ language files or game data. Joke languages and small languages intentionally
 reuse their parent language's text. Corrections are welcome through GitHub
 issues.
 
+The built-in Simplified Chinese glossary hints in `src/glossary.rs` are original
+short translations written for this project. They are not copied from
+Minecraft language files or game data. The table is intentionally small and
+generic and can be extended with new terms and aliases.
+
 ## Names and trademarks
 
 Minecraft, Mojang, Microsoft, Horizon, TranslateGemma, Gemma, Google, Cohere,
