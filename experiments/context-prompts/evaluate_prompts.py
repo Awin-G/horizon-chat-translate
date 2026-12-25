@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""Compare the current translation prompt with Minecraft-context prompts.
+
+The current prompt is the control. Other variants explicitly mention Minecraft;
+they differ only in how many previous chat messages they include. The model is
+the local translategemma:4b through an OpenAI-compatible endpoint, matching the
+mod's default.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+TARGET_NAME = "简体中文"
+TARGET_CODE = "zh-Hans"
+MODEL = "translategemma:4b"
+
+BASELINE = (
+    "You are a professional translator. Translate the following text into "
+    "{target_name} ({target_code}). Produce only the translation, without any "
+    "additional explanations or commentary.\n\n{message}"
+)
+MC_BASE = (
+    "You are a professional translator for Minecraft multiplayer chat. Minecraft "
+    "is a sandbox game about mining, crafting, building, exploring, fighting "
+    "mobs, and redstone. Chat messages may contain Minecraft-specific terms, "
+    "abbreviations, and server slang. Translate the following message into "
+    "{target_name} ({target_code}), using natural Chinese and standard Minecraft "
+    "terminology. Produce only the translation, without any additional "
+    "explanations or commentary.\n\n{message}"
+)
+MC_CONTEXT = (
+    "You are a professional translator for Minecraft multiplayer chat. Minecraft "
+    "is a sandbox game about mining, crafting, building, exploring, fighting "
+    "mobs, and redstone. Chat messages may contain Minecraft-specific terms, "
+    "abbreviations, and server slang. Translate the current message into "
+    "{target_name} ({target_code}), using natural Chinese and standard Minecraft "
+    "terminology. Use the recent chat below to understand the current message, "
+    "but translate only the current message. Produce only the translation, "
+    "without any additional explanations or commentary.\n\n"
+    "Recent chat (oldest to newest):\n{context}\n\nCurrent message:\n{message}"
+)
+
+
+def variant_contexts(message: dict, variants: list[str], max_context: int) -> dict[str, str]:
+    prompts: dict[str, str] = {}
+    for variant in variants:
+        if variant == "baseline":
+            prompts[variant] = BASELINE.format(
+                target_name=TARGET_NAME,
+                target_code=TARGET_CODE,
+                message=message["message"],
+            )
+            continue
+        if variant == "mc0":
+            prompts[variant] = MC_BASE.format(
+                target_name=TARGET_NAME,
+                target_code=TARGET_CODE,
+                message=message["message"],
+            )
+            continue
+        if not variant.startswith("mc"):
+            raise SystemExit(f"unknown variant: {variant}")
+        count = int(variant[2:])
+        if count < 1 or count > max_context:
+            raise SystemExit(f"context length outside the prepared data: {variant}")
+        context = message["context"][-count:]
+        context_text = "\n".join(
+            f"{item['prefix']}: {item['message']}" for item in context
+        )
+        if not context_text:
+            prompts[variant] = MC_BASE.format(
+                target_name=TARGET_NAME,
+                target_code=TARGET_CODE,
+                message=message["message"],
+            )
+        else:
+            prompts[variant] = MC_CONTEXT.format(
+                target_name=TARGET_NAME,
+                target_code=TARGET_CODE,
+                context=context_text,
+                message=message["message"],
+            )
+    return prompts
+
+
+def post_chat(messages: list[dict]) -> str:
+    base = (
+        os.environ.get("OPENAI_BASE_URL")
+        or os.environ.get("OPENAI_API_BASE")
+        or "http://127.0.0.1:11434/v1"
+    ).rstrip("/")
+    url = base + "/chat/completions"
+    body = json.dumps(
+        {
+            "model": MODEL,
+            "messages": messages,
+            "temperature": 0,
+            "stream": False,
+        }
+    ).encode("utf-8")
+    headers = {"Content-Type": "application/json"}
+    key = os.environ.get("OPENAI_API_KEY", "")
+    if key:
+        headers["Authorization"] = f"Bearer {key}"
+    request = urllib.request.Request(url, data=body, headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(request, timeout=180) as response:
+            payload = json.load(response)
+    except urllib.error.HTTPError as error:
+        detail = error.read().decode("utf-8", "replace")[:300]
+        raise RuntimeError(f"HTTP {error.code}: {detail}") from error
+    try:
+        content = payload["choices"][0]["message"]["content"]
+    except (KeyError, IndexError, TypeError) as error:
+        raise RuntimeError(f"unexpected response: {str(payload)[:300]}") from error
+    if isinstance(content, list):
+        content = "".join(
+            part.get("text", "") for part in content if isinstance(part, dict)
+        )
+    if not isinstance(content, str) or not content.strip():
+        raise RuntimeError("empty response")
+    return content.strip()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--eval-set",
+        default="experiments/context-prompts/data/eval-set.jsonl",
+    )
+    parser.add_argument(
+        "--out",
+        default="experiments/context-prompts/data/prompt-eval.jsonl",
+    )
+    parser.add_argument(
+        "--variants",
+        default="baseline,mc0,mc1,mc2,mc4,mc8,mc16",
+    )
+    parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--max-context", type=int, default=16)
+    args = parser.parse_args()
+
+    variants = [v.strip() for v in args.variants.split(",") if v.strip()]
+    rows = [
+        json.loads(line)
+        for line in Path(args.eval_set).read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    if args.limit:
+        rows = rows[: args.limit]
+    out = Path(args.out)
+    completed: dict[tuple[str, int], dict] = {}
+    if args.resume and out.exists():
+        for line in out.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            record = json.loads(line)
+            completed[(record["source"], record["line"])] = record
+
+    started = time.time()
+    written = 0
+    with out.open("a" if args.resume else "w", encoding="utf-8") as handle:
+        for index, row in enumerate(rows, 1):
+            key = (row["source"], row["line"])
+            if key in completed and all(v in completed[key]["outputs"] for v in variants):
+                continue
+            prompts = variant_contexts(row, variants, args.max_context)
+            outputs: dict[str, str] = {}
+            for variant in variants:
+                prompt = prompts[variant]
+                for attempt in range(2):
+                    try:
+                        outputs[variant] = post_chat(
+                            [{"role": "user", "content": prompt}]
+                        )
+                        break
+                    except Exception as error:
+                        if attempt:
+                            outputs[variant] = f"ERROR: {error}"
+                        else:
+                            time.sleep(1)
+            record = {
+                "source": row["source"],
+                "line": row["line"],
+                "time": row["time"],
+                "prefix": row["prefix"],
+                "message": row["message"],
+                "current_translation": row.get("current_translation"),
+                "outputs": outputs,
+                "context_counts": {
+                    v: (0 if v == "baseline" else min(int(v[2:]) if v.startswith("mc") and v != "mc0" else 0, len(row["context"])))
+                    for v in variants
+                },
+            }
+            handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+            handle.flush()
+            written += 1
+            print(
+                f"[{index}/{len(rows)}] {row['source']}:{row['line']} "
+                f"{', '.join(variants)} ({time.time() - started:.0f}s)",
+                flush=True,
+            )
+    print(
+        json.dumps(
+            {
+                "messages": len(rows),
+                "new_records": written,
+                "variants": variants,
+                "out": str(out),
+                "elapsed_seconds": round(time.time() - started),
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()
