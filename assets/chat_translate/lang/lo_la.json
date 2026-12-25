@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "ສະແດງຂໍ້ຄວາມຕົ້ນສະບັບ ພ້ອມທັງການແປ",
  "chat_translate.setting.fold_original": "ແຜ່ນຕົ້ນສະຫລາດ",
  "chat_translate.setting.fold_original.tooltip": "ສະແດງຕົວຕົ້ນສະຫລາດ ໂດຍມີ ໝາຍ ສີຂາວ ຢູ່ເທິງ ລາຍການແປ",
+ "chat_translate.setting.translate_system": "번역 ຂໍ້ຄວາມ",
+ "chat_translate.setting.translate_system.tooltip": "번역 ບໍ່ແມ່ນ සාමාන්‍ය ຫຼິ້ນ ໂຕການ ແລະ ລະບົບ ຂໍ້ສະແດງ (ລວມມີ /say ປະກາດ) ໃຫ້ເປັນ ພາສາ ຕົ້ນສະຫລາດ ປິດ ຖ້າຕ້ອງການ",
  "chat_translate.setting.show_echo": "ສະແດງການແປ",
  "chat_translate.setting.show_echo.tooltip": "ເວລາ ໃຊ້ /translate, ສະແດງ ບັນຫາ \"ຕົ້ນສະບັບ → ບառສະຫຼາດ\" ຂອງ module ໃຫ້ເຫັນ",
  "chat_translate.setting.send_language": "ສົ່ງ ພາສາ",

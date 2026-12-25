@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "تُعرض رسالة أصلية разар, còmhua leis an trùnscladh.",
  "chat_translate.setting.fold_original": "غلف أصل",
  "chat_translate.setting.fold_original.tooltip": "تُعرض الأصل سا رాయిنا беа, беа a-mach bho bhith air a theachdainn.",
+ "chat_translate.setting.translate_system": "Translate system messages",
+ "chat_translate.setting.translate_system.tooltip": "Translate server and system messages that are not ordinary player chat (including /say announcements). Turn off to leave them in their original language.",
  "chat_translate.setting.show_echo": "تظهر ترجمة",
  "chat_translate.setting.show_echo.tooltip": "Agus dèidh thu /translate a chleachdadh, gabh a-mach a lìne 'oigineal → dùilte' aig a' mod.",
  "chat_translate.setting.send_language": "تارغ",

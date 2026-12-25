@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Оригинал мәсләни һәм тәрҗемәни бергә күртегез.",
  "chat_translate.setting.fold_original": "Оригиналды бұрышты",
  "chat_translate.setting.fold_original.tooltip": "Оригиналлыҡҡа, башҡа төҫкә, тәржемәлә ҡарағанда, бер төҫкән сызыҡҡа ҡарағанда, күрһәт.",
+ "chat_translate.setting.translate_system": "Система туралы мәҡәләләрҙе тәржемәлау",
+ "chat_translate.setting.translate_system.tooltip": "Сервер һәм система мәҡылдарын, әммә лә уйнаусылар араһындағы нормаль әҙләмәгә (шуларҙа /say командаһы) ҡағылмай тороп, башҡа телдә тороп ҡалдырырға.",
  "chat_translate.setting.show_echo": "Төсел",
  "chat_translate.setting.show_echo.tooltip": "`/translate` команданы ҡулланырҙа, модтың «оригинал → тәржемә» сызын күрһетергә.",
  "chat_translate.setting.send_language": "Язык",

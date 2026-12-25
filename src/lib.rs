@@ -94,6 +94,16 @@ fn translated_line(original: &Text, source: &str, translated: &str) -> Text {
     }
 }
 
+fn is_server_announcement(chat_type: Option<&str>) -> bool {
+    chat_type.is_none() || chat_type == Some("minecraft:say_command")
+}
+
+/// Server announcements and messages without player chat info are the system
+/// side of chat. Ordinary player chat keeps its own chat type and player info.
+fn is_system_message(chat_type: Option<&str>, has_player_message: bool) -> bool {
+    !has_player_message || is_server_announcement(chat_type)
+}
+
 /// One translation target: the name and code sent to the model.
 #[derive(Clone, Debug)]
 struct Target {
@@ -350,6 +360,14 @@ impl Hooks for ChatTranslate {
             .tooltip("chat_translate.setting.fold_original.tooltip"),
         );
         let _ = registrar.register_setting(
+            SettingSpec::toggle(
+                "translate_system",
+                "chat_translate.setting.translate_system",
+                true,
+            )
+            .tooltip("chat_translate.setting.translate_system.tooltip"),
+        );
+        let _ = registrar.register_setting(
             SettingSpec::toggle("show_echo", "chat_translate.setting.show_echo", false)
                 .tooltip("chat_translate.setting.show_echo.tooltip"),
         );
@@ -455,13 +473,16 @@ impl Hooks for ChatTranslate {
         {
             return Flow::Continue;
         }
+        let own_server_message = is_server_announcement(event.chat_type);
+        let system_message = is_system_message(event.chat_type, event.player_message.is_some());
+        if system_message && !host.setting_bool("translate_system").unwrap_or(true) {
+            return Flow::Continue;
+        }
         // Skip the local player's own ordinary chat, but not a server
         // announcement they triggered with /say (`minecraft:say_command`) or
         // a disguised server line with no chat type: those should be
         // translated for their sender too. A normal player chat keeps its
         // own chat type (for example `minecraft:chat`).
-        let own_server_message =
-            event.chat_type.is_none() || event.chat_type == Some("minecraft:say_command");
         if let Some(local) = host.local_player()
             && event.sender != 0
             && event.sender == local.uuid()
@@ -578,5 +599,13 @@ mod tests {
             vec![Text::literal("Server"), Text::literal("restart")],
         );
         assert_eq!(message_body(&announcement), "restart");
+    }
+
+    #[test]
+    fn classifies_ordinary_player_chat_and_system_messages() {
+        assert!(!is_system_message(Some("minecraft:chat"), true));
+        assert!(is_system_message(Some("minecraft:say_command"), true));
+        assert!(is_system_message(None, true));
+        assert!(is_system_message(Some("minecraft:chat"), false));
     }
 }

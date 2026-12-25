@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Оригинал хабарни, шунингдек, таржима билан бирга кўртин.",
  "chat_translate.setting.fold_original": "Оригинални қулатинг",
  "chat_translate.setting.fold_original.tooltip": "Оригинални, таржима билан бирга, тўғридан тўғри кўртинди.",
+ "chat_translate.setting.translate_system": "Система хабарларини таржима қилиш",
+ "chat_translate.setting.translate_system.tooltip": "Сервер ва тизим хабарларини, шунингдек, `/say` орқали берилган эълонларни таржима қилиш, аммо адатда ички чатлашув эмас. Бу функцияни умумий ҳолда ишлатиш учун ёқиб ташлаш.",
  "chat_translate.setting.show_echo": "Транслиatsiyaни кўрсатинг",
  "chat_translate.setting.show_echo.tooltip": "\"translate\" buyutganda, моднинг \"оригинал → таржима\" қаторларини кўрattin.",
  "chat_translate.setting.send_language": "Язув тили",

@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "அசல் செய்தியை, மொழிபெயர்ப்புடன் சேர்த்து காண்பிக்கவும்.",
  "chat_translate.setting.fold_original": "அசல் ஆவணத்தை மடிக்கவும்",
  "chat_translate.setting.fold_original.tooltip": "மூல உரையை, மொழிபெயர்ப்பு உரையின் மேல் ஒரு சாம்பல் நிற கோடுடன் ஒப்பிட்டுக் காட்டுங்கள்.",
+ "chat_translate.setting.translate_system": "சிஸ்டம் செய்திகளை மொழிபெயர்க்கவும்",
+ "chat_translate.setting.translate_system.tooltip": "சாதாரண விளையாட்டு வீரர்களின் உரையாடல்கள் (உதாரணமாக, /say கட்டளை மூலம் அறிவிப்புகளை அனுப்புதல்) அல்லாத சர்வர் மற்றும் சிஸ்டம் செய்திகளை மொழிபெயர்க்கவும். மொழிபெயர்ப்பு விருப்பத்தை முடக்குவதன் மூலம், அவற்றை அவற்றின் அசல் மொழியில் வைத்திருக்கலாம்.",
  "chat_translate.setting.show_echo": "\"எக்கோ\" என்பதைக் காட்டு",
  "chat_translate.setting.show_echo.tooltip": "நீங்கள் `/translate` கட்டளையைப் பயன்படுத்தும் போது, ​​மாடின் உள்ளூர் 'அசல் → மொழிபெயர்ப்பு' வரிசையை காண்பிக்கவும்.",
  "chat_translate.setting.send_language": "மொழி விருப்பத்தை அனுப்பவும்",

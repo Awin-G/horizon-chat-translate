@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Hiển thị bản gốc cùng với bản dịch.",
  "chat_translate.setting.fold_original": "Gấp lại bản gốc",
  "chat_translate.setting.fold_original.tooltip": "Hiển thị bản gốc bên trên bản dịch, dưới dạng một đường kẻ màu xám.",
+ "chat_translate.setting.translate_system": "Dịch các thông báo hệ thống",
+ "chat_translate.setting.translate_system.tooltip": "Dịch các thông báo của máy chủ và hệ thống, không bao gồm các cuộc trò chuyện thông thường của người chơi (bao gồm cả các thông báo /say). Tắt để giữ chúng ở ngôn ngữ gốc.",
  "chat_translate.setting.show_echo": "Hiển thị bản dịch",
  "chat_translate.setting.show_echo.tooltip": "Hiển thị dòng \"bản gốc → bản dịch\" cục bộ của mod khi bạn sử dụng lệnh /translate.",
  "chat_translate.setting.send_language": "Gửi ngôn ngữ",

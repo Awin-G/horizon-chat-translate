@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Zeien d'urslecht Message anzes esamt mat der Leesung.",
  "chat_translate.setting.fold_original": "Originele Ausform",
  "chat_translate.setting.fold_original.tooltip": "Zeien d'urspronum eng als engen grafeleche Liwwer iwer dem Übersetzungen.",
+ "chat_translate.setting.translate_system": "Übersetzung vun Systemmeldungen",
+ "chat_translate.setting.translate_system.tooltip": "Translate server and system messages that are not ordinary player chat (including /say announcements). Turn off to leave them in their original language.",
  "chat_translate.setting.show_echo": "Zeien",
  "chat_translate.setting.show_echo.tooltip": "Wëst d'Original- an d'Übersetzungslinn vun de Mod, wann Dir /translate benotzt.",
  "chat_translate.setting.send_language": "Senden",

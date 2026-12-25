@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "הצג את המסר המקורי לצד התרגום.",
  "chat_translate.setting.fold_original": "קפל את המקור",
  "chat_translate.setting.fold_original.tooltip": "הצג את הטקסט המקורי כקו אפור מעל התרגום.",
+ "chat_translate.setting.translate_system": "תרגום הודעות מערכת",
+ "chat_translate.setting.translate_system.tooltip": "תרגם הודעות שרת ומערכת שאינן הודעות צ'אט רגילות (כולל הודעות /say), אך ניתן לכבות זאת כדי להשאיר אותן בשפה המקורית שלהן.",
  "chat_translate.setting.show_echo": "הצג תרגום",
  "chat_translate.setting.show_echo.tooltip": "הצג את השורה המקומית של המוד \"מקור → תרגום\" כאשר אתה משתמש בפקודה /translate.",
  "chat_translate.setting.send_language": "שליחת שפה",

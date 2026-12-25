@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Paraqisni mesazhin origjinal sëbashë me përkthimin.",
  "chat_translate.setting.fold_original": "Origjinali",
  "chat_translate.setting.fold_original.tooltip": "Paraqitni origjinalin si një vijë argjyre mbi traditën.",
+ "chat_translate.setting.translate_system": "Tradoktimi i mesazheve",
+ "chat_translate.setting.translate_system.tooltip": "Tradokson mesazhet e serverit dhe sistemit që nuk janë biseda e thjeshtë e lojës (për të gjitha, duke përfshirë njoftimet me `/say`). Shëmbullson për të ruajtur në gjuhën origjinale.",
  "chat_translate.setting.show_echo": "Shfaqni përsëritjen",
  "chat_translate.setting.show_echo.tooltip": "Para se të përdohni komandën `/translate`, shfaqni linjën lokale të modit \"original → përkthim\".",
  "chat_translate.setting.send_language": "Detyrimisht, kërkohet gjuhë",

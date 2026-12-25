@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "同时展示原始消息和翻译版本。",
  "chat_translate.setting.fold_original": "折叠原文",
  "chat_translate.setting.fold_original.tooltip": "将原文折叠为译文上方的一行灰色文字。",
+ "chat_translate.setting.translate_system": "翻译系统消息",
+ "chat_translate.setting.translate_system.tooltip": "翻译服务器和系统消息（包括 /say 公告），这些不是普通玩家聊天。关闭后这些消息保持原文。",
  "chat_translate.setting.show_echo": "显示翻译",
  "chat_translate.setting.show_echo.tooltip": "当您使用 `/translate` 命令时，显示修改文件的本地“原始 → 翻译”行。",
  "chat_translate.setting.send_language": "发送语言",

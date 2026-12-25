@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Zobrazte pôvodnú správu spolu s jej prekladom.",
  "chat_translate.setting.fold_original": "Zložiť pôvodný",
  "chat_translate.setting.fold_original.tooltip": "Zobrazte pôvodný text ako jednu sivú linku nad prekladom.",
+ "chat_translate.setting.translate_system": "Prekladať systémové správky",
+ "chat_translate.setting.translate_system.tooltip": "Preložte správy a systémové hlášky, ktoré nie sú bežná komunikácia medzi hráčmi (vrátane oznámení pomocou príkazu `/say`). Vypnite, aby boli zobrazené v pôvodnom jazyku.",
  "chat_translate.setting.show_echo": "Zobrazte preklad",
  "chat_translate.setting.show_echo.tooltip": "Zobrazte riadok s miestnou verziou \"originálny → preložený\" pre daný mod, keď používate príkaz /translate.",
  "chat_translate.setting.send_language": "Pošlite jazyk",

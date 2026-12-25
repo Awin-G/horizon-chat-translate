@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "הערשט די אָריגינעל מייל, יחד מיט די תרגום.",
  "chat_translate.setting.fold_original": "פלאַפּ אַוריגינעל",
  "chat_translate.setting.fold_original.tooltip": "הערשטן די אָריגינעל אויף אַן גראַי ליניע, וואָס איז אויף די פראָנט פון די תרגום.",
+ "chat_translate.setting.translate_system": "טרנסליישן פון סיסטעם-בֿרידער",
+ "chat_translate.setting.translate_system.tooltip": "טרנסלייר די סערוור און סיסטעם-באַשעדינג, וואָס נישט אַ רעגאַלער שפּיץ-צאַט זענען (אַריינגערנעם /סיי צוזאָג), און שאַט אַן. דעם וועט זיי אין זייער אָריגינעל שפראָ אויף.",
  "chat_translate.setting.show_echo": "וויסן",
  "chat_translate.setting.show_echo.tooltip": "וויסן די לעיין פון די מאד, וואָס לייט \"אויריגינעל → אונטערגעטערט\", ווען זי אָפּגעוויינט ווערט מיט \"/translate\".",
  "chat_translate.setting.send_language": "שליסן שפרא",

@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Muestra el mensaje original junto con la traducción.",
  "chat_translate.setting.fold_original": "Doblar el original",
  "chat_translate.setting.fold_original.tooltip": "Muestra el original como una línea gris encima de la traducción.",
+ "chat_translate.setting.translate_system": "Traducir mensajes del sistema",
+ "chat_translate.setting.translate_system.tooltip": "Traduce los mensajes del servidor y del sistema que no sean el chat normal de los jugadores (incluyendo los anuncios con \"/say\"). Desactiva para que permanezcan en su idioma original.",
  "chat_translate.setting.show_echo": "Mostrar traducción",
  "chat_translate.setting.show_echo.tooltip": "Muestra la línea local del mod que indica \"original → traducción\" cuando utilices la función /translate.",
  "chat_translate.setting.send_language": "Enviar idioma",

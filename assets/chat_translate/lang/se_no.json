@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Esitää alkuperäinen viesti yhdessä käännöksen toisessa",
  "chat_translate.setting.fold_original": "Luo alku",
  "chat_translate.setting.fold_original.tooltip": "Esitää alkuperäisen tekstin yhtenä harmaana rivina käännöksen yläpuolella.",
+ "chat_translate.setting.translate_system": "Käännä järjestelmän viestit",
+ "chat_translate.setting.translate_system.tooltip": "Üljettä palvelu- ja järjestelmäviestit, miesta ei ole tavallinen pelaajien keskustelu (mukaan lukien /say-viestit). Sammuta, jotta ne pysyvät alkuperäisessä kielessä.",
  "chat_translate.setting.show_echo": "Näytä käännös",
  "chat_translate.setting.show_echo.tooltip": "Näytä muokkaan paikallinen 'alkuperäinen → käännös' rivi, kun käytät /translate.",
  "chat_translate.setting.send_language": "lähetá",

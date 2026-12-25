@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Vis det opprinnelige meldingen ved sidan av oversettelsen.",
  "chat_translate.setting.fold_original": "Opprinnelig",
  "chat_translate.setting.fold_original.tooltip": "Vis originalteksten som ein grå linje over oversetinga.",
+ "chat_translate.setting.translate_system": "Oversett systemmeldingar",
+ "chat_translate.setting.translate_system.tooltip": "Oversett server- og systemmeldinger som ikkje er vanlege spelar-meldinger (inkludert /say-annonseringar). Slå av for å la dei stå på originalspråket.",
  "chat_translate.setting.show_echo": "Vis oversettelse",
  "chat_translate.setting.show_echo.tooltip": "Vis linja «original → oversett» frå mod-en når du brukar /translate.",
  "chat_translate.setting.send_language": "Send språk",

@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Vis den originale besked sammen med oversættelsen.",
  "chat_translate.setting.fold_original": "Original",
  "chat_translate.setting.fold_original.tooltip": "Vis den originale tekst som en grå linje oven over oversættelsen.",
+ "chat_translate.setting.translate_system": "Oversæt systemmeddelelser",
+ "chat_translate.setting.translate_system.tooltip": "Oversæt server- og systembeskeder, der ikke er almindelig spiller-chat (inklusive /say-meddelelser). Slå fra for at beholde dem på deres oprindelige sprog.",
  "chat_translate.setting.show_echo": "Vis oversættelse",
  "chat_translate.setting.show_echo.tooltip": "Vis modets lokale linje, der viser 'original → oversat', når du bruger kommandoen /translate.",
  "chat_translate.setting.send_language": "Send sprog",

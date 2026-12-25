@@ -14,6 +14,8 @@ KEYS = {
     "chat_translate.setting.show_original.tooltip",
     "chat_translate.setting.fold_original",
     "chat_translate.setting.fold_original.tooltip",
+    "chat_translate.setting.translate_system",
+    "chat_translate.setting.translate_system.tooltip",
     "chat_translate.setting.show_echo",
     "chat_translate.setting.show_echo.tooltip",
     "chat_translate.setting.send_language",

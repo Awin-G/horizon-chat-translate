@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Εμφανίστε το αρχικό μήνυμα μαζί με τη μετάφραση.",
  "chat_translate.setting.fold_original": "Διπλώστε το αρχικό",
  "chat_translate.setting.fold_original.tooltip": "Εμφανίστε την αρχική εκδοχή ως μία γκρι γραμμή πάνω από τη μετάφραση.",
+ "chat_translate.setting.translate_system": "Μεταφράστε τα μηνύματα του συστήματος",
+ "chat_translate.setting.translate_system.tooltip": "Μεταφράστε μηνύματα διακομιστή και συστήματος που δεν είναι συνηθισμένοι διάλογοι παικτών (συμπεριλαμβανομένων των ανακοινώσεων με την εντολή /say). Απενεργοποιήστε για να παραμείνουν στην αρχική τους γλώσσα.",
  "chat_translate.setting.show_echo": "Εμφάνιση μετάδοσης ήχου",
  "chat_translate.setting.show_echo.tooltip": "Εμφανίστε τη γραμμή \"αρχικό → μεταφρασμένο\" του τρόπου (mod) όταν χρησιμοποιείτε την εντολή /translate.",
  "chat_translate.setting.send_language": "Αποστολή γλώσσας",

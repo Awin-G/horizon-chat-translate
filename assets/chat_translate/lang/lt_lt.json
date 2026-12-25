@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Pateikiama originali pranešimo turinio ir jo vertimo versija.",
  "chat_translate.setting.fold_original": "Sulyginkite originalą",
  "chat_translate.setting.fold_original.tooltip": "Pateikiame originalą kaip vieną pilkos spalvos liniją virš vertimo.",
+ "chat_translate.setting.translate_system": "Perkelti pradinius pranešimus",
+ "chat_translate.setting.translate_system.tooltip": "Perkelti ir sisteminius pranešimus, kurie nėra įprastas žaidėjų pokalbių (įskaitant /say pranešimus). Išjunkite, kad jie būtų išlikę originalioje kalboje.",
  "chat_translate.setting.show_echo": "Parodykite atgarsą",
  "chat_translate.setting.show_echo.tooltip": "Parodykite mod'o vietinį „Originalas → Vertimas“ įrašą, kai naudojate komandą /translate.",
  "chat_translate.setting.send_language": "Siųstina kalba",

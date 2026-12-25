@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Оригиналдык маалыматты жана котормону бирге көрсөтүү.",
  "chat_translate.setting.fold_original": "Оригиналды каттоо",
  "chat_translate.setting.fold_original.tooltip": "Оригиналды котормонунун үстүнө бир серпик сызык катары көрсөтүү.",
+ "chat_translate.setting.translate_system": "Системанын маалыматтарын которуу",
+ "chat_translate.setting.translate_system.tooltip": "Сервердик жана системанын маалыматтарын которуу, ал эми обычо оюнчулардын чаты (мисалы, /say командасы менен болгон билдирүүлөрдү) камтыбаганда. Бул функцияны өздөтүү менен, аларды анын оригиналдуу түрүндө калтырууга мүмкүндүк берилет.",
  "chat_translate.setting.show_echo": "Котормо эхосун көрсөтүү",
  "chat_translate.setting.show_echo.tooltip": "Команда /translate колду, \"Оригинал → которулган\" деген басымды көрсөтүү.",
  "chat_translate.setting.send_language": "Көрсөтүү",

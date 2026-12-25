@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Crú déanamh an bealach agus an t-aistriú.",
  "chat_translate.setting.fold_original": "Roll an luach bunaí",
  "chat_translate.setting.fold_original.tooltip": "thaisim an orísin mar líne ar féidir leis an fáil, faoi an t-tasc.",
+ "chat_translate.setting.translate_system": "Translate system messages",
+ "chat_translate.setting.translate_system.tooltip": "Translate server and system messages that are not ordinary player chat (including /say announcements). Turn off to leave them in their original language.",
  "chat_translate.setting.show_echo": "تظهر الترجمة",
  "chat_translate.setting.show_echo.tooltip": "Agus chun an líne 'oigín → tasc' ar féidir le mod a chur in iarmheall, bain úsáid ar `/translate`.",
  "chat_translate.setting.send_language": "إرسال لغة",

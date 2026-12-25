@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Erakizten, aipatutako itzulpenarekin, ahozko mezua.",
  "chat_translate.setting.fold_original": "Doriga",
  "chat_translate.setting.fold_original.tooltip": "Erakiz, ainguraren bertsioa, itzulunea gainean.",
+ "chat_translate.setting.translate_system": "Harrera-mezuen itzuli",
+ "chat_translate.setting.translate_system.tooltip": "Hestatu server eta sistemako mezuen tradukazio, hauetan /say (aurkezpen) komenzien batzuk barne, eta, beste hizkuntzetan mantentzeko, desaktibatu.",
  "chat_translate.setting.show_echo": "Erakizendu itzuli",
  "chat_translate.setting.show_echo.tooltip": "Eragileen lokaleko «original → itzulpena» lerroa bistaratzen duenean, /translate komandoa erabiliz.",
  "chat_translate.setting.send_language": "Bidalkatu",

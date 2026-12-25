@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.1.3 — 2026-12-25
+
+### Features
+
+- **New setting: Translate system messages**, default **ON**, in **Options > Mods > Chat
+  Translate > Config**. It controls server and other non-player messages, including `/say`
+  announcements and advancement/status lines. Turn it off to leave those messages in their
+  original language; ordinary player chat still translates, and join/leave lines stay
+  untranslated regardless.
+- **145 language files** carry the new label and tooltip (30 setting keys total). Chinese
+  labels/tooltips were corrected by hand; eight languages with unusable machine output use the
+  English fallback for these two keys.
+
+### Documentation and packaging
+
+- README documents the system-message toggle and the updated eight-setting page.
+- Settings and mod-list screenshots updated for 0.1.3; the earlier chat/echo/fold screenshots
+  remain valid because the system toggle defaults to ON.
+- The registry kit will gain a 0.1.3 version record after the open registry PR for 0.1.2 is
+  merged; the 0.1.2 submission stays as submitted.
+
+### Verification
+
+- `cargo test`: 10 passed, 1 ignored (the live API test needs a local endpoint); the new test
+  covers ordinary player chat versus `/say`/no-player system messages.
+- `python3 tools/verify_langs.py`: 145 language files x 30 setting keys pass.
+- `cargo horizon-mod build` and `check`: package passes.
+- `cargo horizon-mod fits` against `ee172b7` and `0342a42`: both fit.
+- Two offscreen clients + local offline dedicated server, 26.4.1 (`0342a42`): with the toggle
+  on, `/say` translated for both players; with it off, `/say` stayed original while ordinary
+  player chat still translated; turning it back on restored the `/say` translation.
+- Package: **478,219 bytes**, SHA-256
+  `e0d7df96d916a5141a135749c0dd0ee2abc17972f603f37dcc29bc9966e5eb2e`.
+
 ## 0.1.2 — 2026-12-25
 
 ### Features

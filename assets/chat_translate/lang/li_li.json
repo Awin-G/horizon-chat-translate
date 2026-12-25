@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Toon het oorspronkelijke bericht naast de vertaling.",
  "chat_translate.setting.fold_original": "Vouwen",
  "chat_translate.setting.fold_original.tooltip": "Toon de originele tekst als één grijze regel boven de vertaling.",
+ "chat_translate.setting.translate_system": "Vertaling van systeemberichten",
+ "chat_translate.setting.translate_system.tooltip": "Vertaal server- en systeemberichten die geen normale spelerchat zijn (waaronder /say-annonces). Schakel uit om ze in hun oorspronkelijke taal te laten staan.",
  "chat_translate.setting.show_echo": "Toon vertaling",
  "chat_translate.setting.show_echo.tooltip": "Toon de lokale 'origineel → vertaling' regel van het mod wanneer je het commando `/translate` gebruikt.",
  "chat_translate.setting.send_language": "Taal",

@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Ostende nuntium originale, in consilio cum translatione.",
  "chat_translate.setting.fold_original": "Plia exemplarium",
  "chat_translate.setting.fold_original.tooltip": "Ostende originem sicut unam lineam graiam supra translationem.",
+ "chat_translate.setting.translate_system": "Traductio notitiae",
+ "chat_translate.setting.translate_system.tooltip": "Traduce mensiones servitii et systematis quae non sunt ordinariae intermissione ludorum (inclusis notitias /say), et disiunge ad esse in lingua originali.",
  "chat_translate.setting.show_echo": "Demonstrare sonum",
  "chat_translate.setting.show_echo.tooltip": "Ostende linem \"original → interpretatio\" quod modum specificat, dum /translate adhiberes.",
  "chat_translate.setting.send_language": "Transmite lingua",

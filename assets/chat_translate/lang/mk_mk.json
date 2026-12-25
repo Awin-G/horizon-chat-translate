@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Прикажите оригиналниот текст заедно со преводот.",
  "chat_translate.setting.fold_original": "Свиткај оригиналниот",
  "chat_translate.setting.fold_original.tooltip": "Покажите оригиналниот текст како една црна линија над преводот.",
+ "chat_translate.setting.translate_system": "Преведете системските пораки",
+ "chat_translate.setting.translate_system.tooltip": "Преведувајте ги пораките од серверот и системот кои не се обични пораки од играчите (вклучувајќи ги и пораките со \"/say\"). За да ги оставите во оригиналниот јазик, ги исклучете.",
  "chat_translate.setting.show_echo": "Покажи превод",
  "chat_translate.setting.show_echo.tooltip": "Покажите локалната линија во модот, која ги прикажува \"оригинал → преведено\" кога ја користите командата /translate.",
  "chat_translate.setting.send_language": "Изберете ја јазикот",

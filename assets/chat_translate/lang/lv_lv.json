@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Rādiet oriģinālo vēstuli kopā ar tās tulkojumu.",
  "chat_translate.setting.fold_original": "Ieklāj oriģinālo",
  "chat_translate.setting.fold_original.tooltip": "Rādiet oriģinālo tekstu kā vienu pelēko rindu virs tulkojuma.",
+ "chat_translate.setting.translate_system": "Tulka sistēmas ziņojus",
+ "chat_translate.setting.translate_system.tooltip": "Tulko servera un sistēmas ziņojus, kas nav parastā spēlētāju saruna (tostas, ieslēgti ziņojumi utt.). Izslēdz, lai tie paliktu oriģinālajā valodā.",
  "chat_translate.setting.show_echo": "Rādīt tulkoto tekstu",
  "chat_translate.setting.show_echo.tooltip": "Rādiet modu lokālo \"Oriģināls → Tulkojums\" rindu, kad izmantojat komandu `/translate`.",
  "chat_translate.setting.send_language": "Nosūtīt valodu",

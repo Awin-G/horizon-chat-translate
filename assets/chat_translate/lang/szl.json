@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Wyświetl oryginalne przesłanie obok jego tłumaczenia.",
  "chat_translate.setting.fold_original": "Złóż oryginalną",
  "chat_translate.setting.fold_original.tooltip": "Pokaż oryginalny tekst obok tłumaczenia, w formie pojedynczej, szarej linii.",
+ "chat_translate.setting.translate_system": "Tłumaczenie komunikatów systemowych",
+ "chat_translate.setting.translate_system.tooltip": "Tłumacz komunikaty serwera i systemu, które nie są zwykłą rozmową graczy (w tym komunikaty /say), aby wyświetlać je w języku innym niż domyślny. Wyłączenie tej opcji spowoduje, że będą wyświetlane w oryginalnym języku.",
  "chat_translate.setting.show_echo": "Wyświetl tłumaczenie",
  "chat_translate.setting.show_echo.tooltip": "Wyświetl linię \"oryginalny → przetłumaczony\" dla danego modułu, gdy używasz komendy `/translate`.",
  "chat_translate.setting.send_language": "Wybierz język",

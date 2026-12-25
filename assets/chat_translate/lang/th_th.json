@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "แสดงข้อความต้นฉบับควบคู่ไปกับคำแปล",
  "chat_translate.setting.fold_original": "พับตามแบบ",
  "chat_translate.setting.fold_original.tooltip": "แสดงข้อความเดิมไว้ด้านบนเป็นเส้นสีเทา",
+ "chat_translate.setting.translate_system": "แปลข้อความระบบ",
+ "chat_translate.setting.translate_system.tooltip": "แปลข้อความจากเซิร์ฟเวอร์และระบบที่ไม่ใช่การสนทนาของผู้เล่นทั่วไป (รวมถึงคำสั่ง /say สำหรับประกาศ) หากต้องการปิดการแปล เพื่อให้แสดงข้อความในภาษาเดิม",
  "chat_translate.setting.show_echo": "แสดงผลการแปล",
  "chat_translate.setting.show_echo.tooltip": "แสดงแถว \"ต้นฉบับ → แปล\" ของโมดในพื้นที่ เมื่อคุณใช้คำสั่ง /translate",
  "chat_translate.setting.send_language": "ส่งภาษา",

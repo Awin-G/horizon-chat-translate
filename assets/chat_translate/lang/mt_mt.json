@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "وزgħatt il-messagg oriġinali flimkien mal-traduzzjoni.",
  "chat_translate.setting.fold_original": "إرجاع الأصل",
  "chat_translate.setting.fold_original.tooltip": "Ippreżenta l-oriġinali bħala waħda linja griji fuq it-traduzzjoni.",
+ "chat_translate.setting.translate_system": "Translate system messages",
+ "chat_translate.setting.translate_system.tooltip": "Translate server and system messages that are not ordinary player chat (including /say announcements). Turn off to leave them in their original language.",
  "chat_translate.setting.show_echo": "وزgħa",
  "chat_translate.setting.show_echo.tooltip": "Ikkritta l-linja lokali tal-mod \"original → traduzzjoni\" meta tuża l-komanda /translate.",
  "chat_translate.setting.send_language": "إرسال لغة",

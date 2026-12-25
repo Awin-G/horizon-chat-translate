@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "दर्‍‍ल सन्देश आसाथ अनुवादను देखा।",
  "chat_translate.setting.fold_original": "ဂိတ်",
  "chat_translate.setting.fold_original.tooltip": "दर्किन, मूल पाठलाई, అనువాదपछि, एकै रेखामा देखा।",
+ "chat_translate.setting.translate_system": "Translate system messages",
+ "chat_translate.setting.translate_system.tooltip": "Translate server and system messages that are not ordinary player chat (including /say announcements). Turn off to leave them in their original language.",
  "chat_translate.setting.show_echo": "दर्ता",
  "chat_translate.setting.show_echo.tooltip": "న δείξ τὴν 'मूळ → అనువదিত' வரிৰ পৰা, যি Mod ले ব্যৱহাৰ কৰাৰ সময়मा, कहिले तपाईं /translate ব্যৱহাৰ কৰাৰ।",
  "chat_translate.setting.send_language": "పంప భాష",

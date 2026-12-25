@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Zobrazte původní zprávu spolu s jejím překladem.",
  "chat_translate.setting.fold_original": "Složte původní",
  "chat_translate.setting.fold_original.tooltip": "Zobrazte původní text a překlad vedle sebe, přičemž původní text bude zobrazen jako šedá čára nad překladem.",
+ "chat_translate.setting.translate_system": "Přeložit systémové zprávy",
+ "chat_translate.setting.translate_system.tooltip": "Přeložte zprávy serveru a systému, které nejsou běžné zprávy od hráčů (včetně oznámení pomocí příkazu `/say`). Vypněte, pokud je chcete ponechat v původním jazyce.",
  "chat_translate.setting.show_echo": "Zobrazit překlad",
  "chat_translate.setting.show_echo.tooltip": "Zobrazte místní řádek modifikace, který ukazuje původní verzi a její překlad, když použijete příkaz /translate.",
  "chat_translate.setting.send_language": "Zaslat jazyk",

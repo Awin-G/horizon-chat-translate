@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Zeigen Sie die ursprüngliche Nachricht zusammen mit der Übersetzung.",
  "chat_translate.setting.fold_original": "Original falten",
  "chat_translate.setting.fold_original.tooltip": "Zeigen Sie den Originaltext als eine graue Linie oberhalb der Übersetzung.",
+ "chat_translate.setting.translate_system": "Übersetzen von Systemmeldungen",
+ "chat_translate.setting.translate_system.tooltip": "Übersetzen Sie Server- und Systemmeldungen, die keine normalen Spieler-Chats sind (einschließlich /say-Ankündigungen). Deaktivieren Sie diese Funktion, um sie in ihrer ursprünglichen Sprache zu belassen.",
  "chat_translate.setting.show_echo": "Übersetzungs-Echo anzeigen",
  "chat_translate.setting.show_echo.tooltip": "Zeigen Sie die lokale \"Original → Übersetzung\"-Zeile des Mods, wenn Sie den Befehl `/translate` verwenden.",
  "chat_translate.setting.send_language": "Sprache senden",

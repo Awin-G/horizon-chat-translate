@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "แสดง அசல் செய்தას, ასევე, თარგმნილი ვერსიას.",
  "chat_translate.setting.fold_original": "გახსოვ",
  "chat_translate.setting.fold_original.tooltip": "แสดง ორიგინალურ ტექსტს, როგორც ერთ შავი ხაზს, რომელიც მოთავსებულია თარგმნილი ტექსტის ზემოთ.",
+ "chat_translate.setting.translate_system": "ტრანსლაციის სისტემის შეტყობ-გაუგზავნეთ",
+ "chat_translate.setting.translate_system.tooltip": "תרجمეთ সার্ভერის და სისტემის შეტყობ-გაუგზავნები, რომლებიც არ არის ჩვეულებრივი მოთამაშეების ჩატი (მათ შორის, /say-ის საშუალებით გათხოვებები). გამორთეთ, რათა ისინი დარჩეს თავდადებულ ენაში.",
  "chat_translate.setting.show_echo": "แสดง ტექსტს",
  "chat_translate.setting.show_echo.tooltip": "แสดง მოდაში არსებული \"ორიგინალური → თარგმნილი\" სტრინგს, როდესაც გამოიყენებთ `/translate` კომანდს.",
  "chat_translate.setting.send_language": "გადამტანი ენა",

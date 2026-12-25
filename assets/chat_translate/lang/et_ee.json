@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Esitage algne sõnum koos tõlkega.",
  "chat_translate.setting.fold_original": "Voldige algne",
  "chat_translate.setting.fold_original.tooltip": "Esitage algne tekst ja tõlge ühes rüühmas, mis on tõlke kohal.",
+ "chat_translate.setting.translate_system": "Ülekanda süsteemi teated",
+ "chat_translate.setting.translate_system.tooltip": "Ülekanda serveri ja süsteemi teated, mis ei ole tavaline mängijate vestlus (sealhulgas /say käsk), ning lülita need välja, et hoida need nende algse keeles.",
  "chat_translate.setting.show_echo": "Näita tõlke",
  "chat_translate.setting.show_echo.tooltip": "Näita režiimi kohalikku \"algne → tõlgitud\" rida, kui kasutate käsku `/translate`.",
  "chat_translate.setting.send_language": "Saada keele",

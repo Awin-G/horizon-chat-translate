@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Mostra el missatge original juntament amb la traducció.",
  "chat_translate.setting.fold_original": "Dobrar l'original",
  "chat_translate.setting.fold_original.tooltip": "Mostrar l'original com una línia gris per sobre de la traducció.",
+ "chat_translate.setting.translate_system": "Traducir missatges del sistema",
+ "chat_translate.setting.translate_system.tooltip": "Traduc las mensagens del servidor i del sistèma que no siguin converses ordinàrias dels jugadors (incloent les anuncies amb /say). Desactivar per mantenir-las en la seua lenga original.",
  "chat_translate.setting.show_echo": "Mostrar la traducció",
  "chat_translate.setting.show_echo.tooltip": "Mostra la línia local del mòd \"original → tradut\" quan utilitzes /translate.",
  "chat_translate.setting.send_language": "Enviau la lenga",

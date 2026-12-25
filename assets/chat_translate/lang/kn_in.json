@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "ಅಪರಿಚಿತ ಸಂದೇಶವನ್ನು, ಅದರ ಅನುವಾದದೊಂದಿಗೆ ಪ್ರಸ್ತುತಪಡಿಸಿ.",
  "chat_translate.setting.fold_original": "ಅಡಚು",
  "chat_translate.setting.fold_original.tooltip": "ಅನಲವನ್ನು ಅನುವಾದದ ಮೇಲಕ್ಕೆ ಒಂದು ಕಪ್ಪು ಸಾಲಿನಂತೆ ತೋರಿಸಿ.",
+ "chat_translate.setting.translate_system": "ಸಿస్టಮ್ ಸಂದೇಶಗಳನ್ನು ಅನುವಾದಿಸಿ",
+ "chat_translate.setting.translate_system.tooltip": "ಸಾಮಾನ್ಯ ಆಟಗಾರರ ಚಾಟ್ (ಅವುಗಳಲ್ಲಿ /ಸೇ ಹೇಳಿಕೆಗಳು) ಅಲ್ಲದ ಸರ್ವರ್ ಮತ್ತು ಸಿಸ್ಟಮ್ ಸಂದೇಶಗಳನ್ನು ಅನುವಾದಿಸಿ. ಅವುಗಳನ್ನು ಮೂಲ ಭಾಷೆಯಲ್ಲಿ ಉಳಿಸಲು ಆಫ್ ಮಾಡಿ.",
  "chat_translate.setting.show_echo": "ಈ ಅನುವಾದವನ್ನು ತೋರಿಸು",
  "chat_translate.setting.show_echo.tooltip": "ನೀವು `/translate` ಅನ್ನು ಬಳಸುವಾಗ, ಮೋಡ್‌ನ ಸ್ಥಳೀಯ 'ಓరిಜಿinal → ಅನುವಾದ' ಸಾಲನ್ನು ತೋರಿಸಿ.",
  "chat_translate.setting.send_language": "ಭಾಷೆಯನ್ನು ಕಳುಹಿಸಿ",

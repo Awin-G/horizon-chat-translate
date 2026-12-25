@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Tampilkan pesan asli bersama dengan terjemahannya.",
  "chat_translate.setting.fold_original": "Lipat aslinya",
  "chat_translate.setting.fold_original.tooltip": "Tampilkan aslinya sebagai satu garis abu-abu di atas terjemahan.",
+ "chat_translate.setting.translate_system": "Terjemahkan pesan sistem",
+ "chat_translate.setting.translate_system.tooltip": "Terjemahkan pesan server dan sistem yang bukan merupakan obrolan pemain biasa (termasuk pengumuman melalui perintah /say). Matikan untuk membiarkan pesan tersebut tetap dalam bahasa aslinya.",
  "chat_translate.setting.show_echo": "Tampilkan terjemahan",
  "chat_translate.setting.show_echo.tooltip": "Tampilkan baris \"asli → terjemahan\" dari mod tersebut saat Anda menggunakan perintah /translate.",
  "chat_translate.setting.send_language": "Bahasa yang digunakan",

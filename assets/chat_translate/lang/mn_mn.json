@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Оригинал мессежийг, хамгаалсан утгатай хамгаана.",
  "chat_translate.setting.fold_original": "Сүлжи",
  "chat_translate.setting.fold_original.tooltip": "Оригиналд дараалан, орчуулсан утгыг тусдаа хар өнцөгт харуулах.",
+ "chat_translate.setting.translate_system": "Системд гарч ирдэг мэдээлэлүүдийг хөршүүлэх",
+ "chat_translate.setting.translate_system.tooltip": "Хэрэглэгч хоорондын дураар (мukaanчилсан /say) утлаар биш, мөн систем болон хангайн мэдээлэлд орно. Энэ мэдээлэлд орж байгаа утлаар нь биш, эхний хэлээр үлдүүлэх зорилготой.",
  "chat_translate.setting.show_echo": "Эрхэлсэн дамжуулал",
  "chat_translate.setting.show_echo.tooltip": "`/translate` болон ашигласан үед, модулийн \"алчин → орчуулсан\" шугалыг харуулж өг.",
  "chat_translate.setting.send_language": "Төлөө",

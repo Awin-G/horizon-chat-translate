@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Оригиналă выляма çапла çапла переводы çыласа",
  "chat_translate.setting.fold_original": "Алын",
  "chat_translate.setting.fold_original.tooltip": "Отобрази оригинал, як унăлă çĕлĕ, çапла çаратăнă",
+ "chat_translate.setting.translate_system": "Системные сообщениян перевести",
+ "chat_translate.setting.translate_system.tooltip": "Транслировать серверные и системные сообщения, які танă чат, яни чат, котăнă (включаючи /say объявлени). Выключить, чтобы они оставались на оригинальном языке.",
  "chat_translate.setting.show_echo": "Транслировать",
  "chat_translate.setting.show_echo.tooltip": "«/translate» командинă вылама, модинăн «оригинал → переведён» строкă вытăнă.",
  "chat_translate.setting.send_language": "Тыл яра",

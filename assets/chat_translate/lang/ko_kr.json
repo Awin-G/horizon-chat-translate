@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "원래 메시지와 번역본을 함께 보여주세요.",
  "chat_translate.setting.fold_original": "원문 접기",
  "chat_translate.setting.fold_original.tooltip": "원문을 번역문 위에 한 줄의 회색 글자로 표시합니다.",
+ "chat_translate.setting.translate_system": "시스템 메시지 번역",
+ "chat_translate.setting.translate_system.tooltip": "서버 및 시스템 메시지 중 일반적인 플레이어 채팅(예: /say 명령어)이 아닌 메시지를 번역합니다. 이 기능을 끄면 원래 언어로 유지됩니다.",
  "chat_translate.setting.show_echo": "번역 표시",
  "chat_translate.setting.show_echo.tooltip": "`/translate` 명령어를 사용할 때, 모드의 '원래 → 번역' 라인을 표시합니다.",
  "chat_translate.setting.send_language": "언어 설정",

@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "متن اصلی را همراه با ترجمه ارائه دهید.",
  "chat_translate.setting.fold_original": "اصل را تا کنید",
  "chat_translate.setting.fold_original.tooltip": "متن اصلی را به صورت یک خط خاکستری بالای ترجمه نشان دهید.",
+ "chat_translate.setting.translate_system": "ترجمه پیام‌های سیستمی",
+ "chat_translate.setting.translate_system.tooltip": "ترجمه پیام‌های سرور و سیستم که پیام‌های معمولی گفتگوهای بازیکن نیستند (از جمله اعلامیه‌های /say) را انجام دهید. برای غیرفعال کردن، آن‌ها را به زبان اصلی خود باقی بگذارید.",
  "chat_translate.setting.show_echo": "نمایش ترجمه",
  "chat_translate.setting.show_echo.tooltip": "هنگام استفاده از دستور `/translate`، خط \"original → ترجمه شده\" مربوط به نسخه محلی ماژول را نمایش دهید.",
  "chat_translate.setting.send_language": "زبان مورد نظر را مشخص کنید.",

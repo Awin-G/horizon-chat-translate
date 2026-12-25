@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Покажете оригиналното съобщение заедно с превода.",
  "chat_translate.setting.fold_original": "Сгънете оригиналния",
  "chat_translate.setting.fold_original.tooltip": "Покажете оригинала като една сива линия над превода.",
+ "chat_translate.setting.translate_system": "Превеждайте системни съобщения",
+ "chat_translate.setting.translate_system.tooltip": "Превеждайте съобщения от сървъра и системата, които не са обикновени съобщения от играчите (включително съобщенията, изпратени с командата /say). Изключете, за да ги оставите на оригиналния език.",
  "chat_translate.setting.show_echo": "Покажи превод",
  "chat_translate.setting.show_echo.tooltip": "Покажете местната линия \"оригинал → преведено\" на мода, когато използвате командата /translate.",
  "chat_translate.setting.send_language": "Изпратете език",

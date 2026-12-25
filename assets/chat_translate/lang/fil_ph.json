@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Ipakita ang orihinal na mensahe kasama ang salin.",
  "chat_translate.setting.fold_original": "Itupi ang orihinal",
  "chat_translate.setting.fold_original.tooltip": "Ipakita ang orihinal na teksto bilang isang gray na linya sa itaas ng salin.",
+ "chat_translate.setting.translate_system": "Isalin ang mga mensahe ng sistema",
+ "chat_translate.setting.translate_system.tooltip": "Isalin ang mga mensahe ng server at sistema na hindi karaniwang pag-uusap ng mga manlalaro (kabilang ang /say para sa mga anunsyo). I-disable upang manatili sa orihinal na wika.",
  "chat_translate.setting.show_echo": "Ipakita ang pagsasalin.",
  "chat_translate.setting.show_echo.tooltip": "Ipakita ang linya ng mod na nagpapakita ng \"orihinal → salin\" kapag ginamit mo ang /translate.",
  "chat_translate.setting.send_language": "Magpadala ng wika",

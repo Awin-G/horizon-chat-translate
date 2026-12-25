@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "நிகர செய்தியையும் மொழிபெயர்ப்பையும் ஒரே நேரத்தில் கா시।",
  "chat_translate.setting.fold_original": "دابە, الأصل",
  "chat_translate.setting.fold_original.tooltip": "үзүү оригиналलाई، وە لى، وە لى",
+ "chat_translate.setting.translate_system": "Translate system messages",
+ "chat_translate.setting.translate_system.tooltip": "Translate server and system messages that are not ordinary player chat (including /say announcements). Turn off to leave them in their original language.",
  "chat_translate.setting.show_echo": "د үзүү",
  "chat_translate.setting.show_echo.tooltip": "साҳиҳ \"أصلي → تەرجুমة\" வரி तान्, کەی ت써د /translate",
  "chat_translate.setting.send_language": "ت송ா",

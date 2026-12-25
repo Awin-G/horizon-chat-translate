@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Оригиналды және тілді бірге көрсетіңіз.",
  "chat_translate.setting.fold_original": "Құрастырыңыз",
  "chat_translate.setting.fold_original.tooltip": "Оригиналды, ауыстырылған сөзге қарама-қарсы, сірі түсті сызық ретінде көрсетіңіз.",
+ "chat_translate.setting.translate_system": "Системалық хабарларды ауыстыру",
+ "chat_translate.setting.translate_system.tooltip": "Сервер мен жүйенің хабарларын, соның ішінде ойыншылар арасындағы әдеби қаталогты (мысалы, /say командасы арқылы жариялаған хабарларды) ауыстыру. Бұл функцияны өшірсек, хабарларды олардың түпнұсқа тілінде сақтаймыз.",
  "chat_translate.setting.show_echo": "Төсінді көрсету",
  "chat_translate.setting.show_echo.tooltip": "«/translate» амалын қолданғанда, модиннің «алынған → аударған» тізбегін көрсетіңіз.",
  "chat_translate.setting.send_language": "Қолдану тілі",

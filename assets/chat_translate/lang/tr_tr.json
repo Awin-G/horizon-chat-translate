@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Orijinal mesajı, çevirisiyle birlikte gösterin.",
  "chat_translate.setting.fold_original": "Orijinalı katlayın",
  "chat_translate.setting.fold_original.tooltip": "Orijinal metni, çevirinin üzerinde gri bir çizgi olarak gösterin.",
+ "chat_translate.setting.translate_system": "Sistem mesajlarını çevir",
+ "chat_translate.setting.translate_system.tooltip": "Sunucu ve sistem mesajlarını, normal oyuncu sohbetinden (örneğin, `/say` komutlarıyla yapılan duyurular) farklı olanları çevirin. Bu özelliği kapatmak, mesajları orijinal dillerinde bırakacaktır.",
  "chat_translate.setting.show_echo": "Çeviriyi göster",
  "chat_translate.setting.show_echo.tooltip": "`/translate` komutunu kullanırken, modun yerel \"orijinal → çevrilmiş\" satırını gösterin.",
  "chat_translate.setting.send_language": "Dil seçimi",

@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "同時展示原始訊息和翻譯。",
  "chat_translate.setting.fold_original": "摺疊原文",
  "chat_translate.setting.fold_original.tooltip": "將原文摺疊為譯文上方的一行灰色文字。",
+ "chat_translate.setting.translate_system": "翻譯系統訊息",
+ "chat_translate.setting.translate_system.tooltip": "翻譯伺服器和系統訊息（包括 /say 公告），這些不是普通玩家聊天。關閉後這些訊息保持原文。",
  "chat_translate.setting.show_echo": "顯示翻譯回顯",
  "chat_translate.setting.show_echo.tooltip": "使用 `/translate` 時，顯示模組新增的「原文 → 譯文」本機行。",
  "chat_translate.setting.send_language": "發送語言",

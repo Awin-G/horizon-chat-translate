@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Toan de oarspronkele ferspraak by de oersetting.",
  "chat_translate.setting.fold_original": "Oerleafje de oarspronklike",
  "chat_translate.setting.fold_original.tooltip": "Toan de oarspronkele tekst as ien griis lyn boppe de oersetting.",
+ "chat_translate.setting.translate_system": "Oerset systeemberichten",
+ "chat_translate.setting.translate_system.tooltip": "Oersetje server- en systeemberichten dy't net gewone spiller-chat binne (omfangsend /say-announcerings). Utsetten om ta it oarspronjen te ferblijen.",
  "chat_translate.setting.show_echo": "Toefierende oerset",
  "chat_translate.setting.show_echo.tooltip": "Toan de lokale 'oerspronklik → oerset' regel fan it mod sjen, as jo /translate brûke.",
  "chat_translate.setting.send_language": "Stjoer taal",

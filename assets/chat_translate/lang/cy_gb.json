@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Gwneud yr arddgwn gyfarwydd ac y cyfarwyddiad yn unol.",
  "chat_translate.setting.fold_original": "Gwneud copi o'r asgwrn",
  "chat_translate.setting.fold_original.tooltip": "Gwneud y ryddyn gyfarwydd yn un llin or yglas, yn y gorffennol.",
+ "chat_translate.setting.translate_system": "Translate system messages",
+ "chat_translate.setting.translate_system.tooltip": "Translate server and system messages that are not ordinary player chat (including /say announcements). Turn off to leave them in their original language.",
  "chat_translate.setting.show_echo": "Gwefyn y cyfarwyddiad",
  "chat_translate.setting.show_echo.tooltip": "Gwybod llinell \"oriignal → cyfieithiad\" o'r mod yn eich awditor, pan ddefnyddiwch /translate.",
  "chat_translate.setting.send_language": "Gwneud ceir",

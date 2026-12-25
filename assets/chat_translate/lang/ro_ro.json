@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Prezentați mesajul original alături de traducere.",
  "chat_translate.setting.fold_original": "Îndoiți originalul",
  "chat_translate.setting.fold_original.tooltip": "Prezentați originalul ca pe o linie gri, deasupra traducerii.",
+ "chat_translate.setting.translate_system": "Traducerea mesajelor sistemului",
+ "chat_translate.setting.translate_system.tooltip": "Traduce mesajele de la server și de sistem, care nu sunt mesaje obișnuite de chat pentru jucători (inclusiv anunțurile de tip \"/say\"). Dezactivează această funcție pentru a le menține în limba originală.",
  "chat_translate.setting.show_echo": "Arată traducerea",
  "chat_translate.setting.show_echo.tooltip": "Afișa linia locală a mod-ului, care indică „original → tradus”, atunci când folosești comanda /translate.",
  "chat_translate.setting.send_language": "Trimiteți limba",

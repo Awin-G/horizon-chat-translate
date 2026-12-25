@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "元のメッセージと翻訳文を並べて表示する。",
  "chat_translate.setting.fold_original": "原文を折りたたむ",
  "chat_translate.setting.fold_original.tooltip": "原文を翻訳の上に灰色の1行で表示します。",
+ "chat_translate.setting.translate_system": "システムメッセージの翻訳",
+ "chat_translate.setting.translate_system.tooltip": "サーバーおよびシステムメッセージのうち、通常のプレイヤーチャット（/sayコマンドによるアナウンスを含む）を翻訳します。翻訳をオフにすると、元の言語のままにしておくことができます。",
  "chat_translate.setting.show_echo": "翻訳を表示",
  "chat_translate.setting.show_echo.tooltip": "`/translate` コマンドを使用した場合、モッドの「元の言語 → 翻訳」の行を表示します。",
  "chat_translate.setting.send_language": "言語を送信する",

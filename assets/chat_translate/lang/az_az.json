@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "göstərin orijinal mesajı, eyni zamanda tərcümə edilmiş versiyasını.",
  "chat_translate.setting.fold_original": "Çəkin",
  "chat_translate.setting.fold_original.tooltip": "göstərin orijinal versiyasını, tərcümə ilə yanaşı, bir qəhvəyi ştrix olaraq.",
+ "chat_translate.setting.translate_system": "Çevir sistem mesajlarını",
+ "chat_translate.setting.translate_system.tooltip": "Çevir serverin və sistemin mesajlarını, ki bu, ənənəvi oyunçuların çıxışı deyil (və s, /say komandalar da). Bu funksiyaya son vermək üçün, onlara orijinal dillərində qaldırın.",
  "chat_translate.setting.show_echo": "göstər",
  "chat_translate.setting.show_echo.tooltip": "Kullanma zamanı \"/translate\" komandası, modun yerli \"müəllif → tərcümə\" səttini göstərməyə zəmanət verin.",
  "chat_translate.setting.send_language": "Göndər dili",

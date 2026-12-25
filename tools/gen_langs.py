@@ -25,6 +25,8 @@ STRINGS = {
     "chat_translate.setting.show_original.tooltip": "Show the original message alongside the translation.",
     "chat_translate.setting.fold_original": "Fold original",
     "chat_translate.setting.fold_original.tooltip": "Show the original as one gray line above the translation.",
+    "chat_translate.setting.translate_system": "Translate system messages",
+    "chat_translate.setting.translate_system.tooltip": "Translate server and system messages that are not ordinary player chat (including /say announcements). Turn off to leave them in their original language.",
     "chat_translate.setting.show_echo": "Show translation echo",
     "chat_translate.setting.show_echo.tooltip": "Show the mod's local 'original → translated' line when you use /translate.",
     "chat_translate.setting.send_language": "Send language",

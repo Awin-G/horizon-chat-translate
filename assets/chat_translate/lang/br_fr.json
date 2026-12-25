@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Aoz aras ar mesaj orañ evez ar tradukadur.",
  "chat_translate.setting.fold_original": "Roll up",
  "chat_translate.setting.fold_original.tooltip": "Montrez l'original kiel unha liñe gris, deñout ar traduction.",
+ "chat_translate.setting.translate_system": "Traduzion de messages sistémiko",
+ "chat_translate.setting.translate_system.tooltip": "Traduz dez-ilus ar servisañ ha ar mesaj evit sistem, ki n'ont ket ar chat normal evit ar luderien (ki a glan, evit en em zivout, ha tud...). Dez-out evit ka dez-out dez-out e eoañ e eoañ e eoañ.",
  "chat_translate.setting.show_echo": "Montrer la tradución",
  "chat_translate.setting.show_echo.tooltip": "N'arwelk ar « original → traduction » d'ar mod, er c'hrenn heñ, ha gant ar kommand « /translate ».",
  "chat_translate.setting.send_language": "Envoie la langue",

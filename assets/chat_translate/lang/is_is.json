@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Kynntu upprunalegu skilaboðinu ásamt því, sem er það í íslensku.",
  "chat_translate.setting.fold_original": "Pakka upp upprunalega",
  "chat_translate.setting.fold_original.tooltip": "Kynntu upprunalegan texta sem ein gráan línu yfir þýðingu.",
+ "chat_translate.setting.translate_system": "Þýða skilaboð",
+ "chat_translate.setting.translate_system.tooltip": "Þegja og kerfisskil í meðhöndlun sem ekki eru venjuleg samskipti í leik (þar með tal, eins og /say), en hægt er að slá á þetta til að halda þeim í upprunalegu tungumáli.",
  "chat_translate.setting.show_echo": "Sýna útlínur",
  "chat_translate.setting.show_echo.tooltip": "Sýnaðu línu í modinu sem sýnir „óreynd → þýðing“, þegar þú notar /translate.",
  "chat_translate.setting.send_language": "Sendi tungu",

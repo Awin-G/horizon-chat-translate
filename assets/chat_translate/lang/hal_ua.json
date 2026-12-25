@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Покажіть оригінальне повідомлення разом із перекладом.",
  "chat_translate.setting.fold_original": "Складіть оригінал",
  "chat_translate.setting.fold_original.tooltip": "Покажіть оригінальний текст та переклад поруч, один над одним, у вигляді окремих рядків.",
+ "chat_translate.setting.translate_system": "Перекласти системні повідомлення",
+ "chat_translate.setting.translate_system.tooltip": "Перекладати повідомлення сервера та системи, які не є звичайним чатом гравців (включаючи повідомлення, що починаються з \"/say\"). Вимкнути, щоб залишити їх у вихідній мові.",
  "chat_translate.setting.show_echo": "Покажіть переклад",
  "chat_translate.setting.show_echo.tooltip": "Покажіть місцеву лінію \"оригінал → переклад\" для модуля, коли ви використовуєте команду /translate.",
  "chat_translate.setting.send_language": "Надіслати мову",

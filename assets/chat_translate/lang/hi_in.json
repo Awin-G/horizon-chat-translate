@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "मूल संदेश के साथ-साथ अनुवाद भी दिखाएं।",
  "chat_translate.setting.fold_original": "मूल को मोड़ें",
  "chat_translate.setting.fold_original.tooltip": "मूल पाठ को, अनुवाद के ऊपर, एक ग्रे रंग की रेखा के रूप में दिखाएं।",
+ "chat_translate.setting.translate_system": "सिस्टम संदेशों का अनुवाद करें",
+ "chat_translate.setting.translate_system.tooltip": "सर्वर और सिस्टम संदेशों का अनुवाद करें जो सामान्य खिलाड़ी चैट (जिसमें /say घोषणाएं शामिल हैं) नहीं हैं। इसे बंद करने से वे अपने मूल भाषा में रहेंगे।",
  "chat_translate.setting.show_echo": "\"अनुवाद दिखाओ\"",
  "chat_translate.setting.show_echo.tooltip": "जब आप `/translate` कमांड का उपयोग करते हैं, तो मॉड के स्थानीय 'मूल → अनुवादित' पंक्ति को प्रदर्शित करें।",
  "chat_translate.setting.send_language": "भाषा चुनें",

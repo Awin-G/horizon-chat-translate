@@ -5,6 +5,8 @@
  "chat_translate.setting.show_original.tooltip": "Montru la originalan mesageton kune kun la traduko.",
  "chat_translate.setting.fold_original": "Plifoldu la originalan",
  "chat_translate.setting.fold_original.tooltip": "Montru la originalan kiel unu griza linio super la traduko.",
+ "chat_translate.setting.translate_system": "Tradukaj mesajoj",
+ "chat_translate.setting.translate_system.tooltip": "Tradukaj mesajoj de la servery kaj sistemo, kiuj ne estas ordinara komunikado inter ludantoj (inkluzive de /say-anuntadoj). Defabu por laŭvi la originalan lingvon.",
  "chat_translate.setting.show_echo": "Montru la tradukon",
  "chat_translate.setting.show_echo.tooltip": "Montru la lokan linion de la modo, kiu indikas \"originalo → traduko\", kiam vi uzas la komandon /translate.",
  "chat_translate.setting.send_language": "Sendu lingvon",
