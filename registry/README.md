@@ -24,7 +24,8 @@ history.
 The initial PR [#4085](https://github.com/horizon-rust/horizon-mods/pull/4085) was
 merged. The follow-up PR
 [#4099](https://github.com/horizon-rust/horizon-mods/pull/4099) adds 0.1.4 and
-0.1.3; its checks are being monitored.
+0.1.3; the `stage`, `fetch`, `rerun` and `check` checks pass, and registry review
+is pending.
 
 ## Install from GitHub note
 
