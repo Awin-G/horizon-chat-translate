@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "Модулийн үндсэн тохируулга. Хэр тохируулгагүй байсан эсэхийг сонгосныг хүлэн, ирэх мэдээлэл нь анхны хэлээр хадгалагдаж, /translate тохируулга нь болохгүй.",
  "chat_translate.setting.show_original": "Оригиналыг үзүүлэх",
  "chat_translate.setting.show_original.tooltip": "Оригинал мессежийг, хамгаалсан утгатай хамгаана.",
+ "chat_translate.setting.fold_original": "Сүлжи",
+ "chat_translate.setting.fold_original.tooltip": "Оригиналд дараалан, орчуулсан утгыг тусдаа хар өнцөгт харуулах.",
  "chat_translate.setting.show_echo": "Эрхэлсэн дамжуулал",
  "chat_translate.setting.show_echo.tooltip": "`/translate` болон ашигласан үед, модулийн \"алчин → орчуулсан\" шугалыг харуулж өг.",
  "chat_translate.setting.send_language": "Төлөө",

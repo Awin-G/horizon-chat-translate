@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "สวิตช์ ראשי airson an mód. Agus nuair a bhfuil sé ar, na nuachtanna atá ag an chéad lán ag tástáil agus tá an fáilte ar fáil.",
  "chat_translate.setting.show_original": "Réabrait",
  "chat_translate.setting.show_original.tooltip": "Crú déanamh an bealach agus an t-aistriú.",
+ "chat_translate.setting.fold_original": "Roll an luach bunaí",
+ "chat_translate.setting.fold_original.tooltip": "thaisim an orísin mar líne ar féidir leis an fáil, faoi an t-tasc.",
  "chat_translate.setting.show_echo": "تظهر الترجمة",
  "chat_translate.setting.show_echo.tooltip": "Agus chun an líne 'oigín → tasc' ar féidir le mod a chur in iarmheall, bain úsáid ar `/translate`.",
  "chat_translate.setting.send_language": "إرسال لغة",

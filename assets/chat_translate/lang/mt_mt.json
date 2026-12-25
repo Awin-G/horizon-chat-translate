@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "SwitĊ tal-qawwa għall-mod. Meta jkun mitfi, l-aħbar li ġew jirċievu jibqgħu fl-lingwa oriġinali u l-funzjoni /translate tkun mitfi.",
  "chat_translate.setting.show_original": "Wirja oriġinali",
  "chat_translate.setting.show_original.tooltip": "وزgħatt il-messagg oriġinali flimkien mal-traduzzjoni.",
+ "chat_translate.setting.fold_original": "إرجاع الأصل",
+ "chat_translate.setting.fold_original.tooltip": "Ippreżenta l-oriġinali bħala waħda linja griji fuq it-traduzzjoni.",
  "chat_translate.setting.show_echo": "وزgħa",
  "chat_translate.setting.show_echo.tooltip": "Ikkritta l-linja lokali tal-mod \"original → traduzzjoni\" meta tuża l-komanda /translate.",
  "chat_translate.setting.send_language": "إرسال لغة",

@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "Switsh penna arweyth. Pezh nemet, arwyddom a gelen a-rañ a-dreist yw, ha /translate pezh nemet.",
  "chat_translate.setting.show_original": "Gwezhad an gwres",
  "chat_translate.setting.show_original.tooltip": "Gwezha'd arwyddun a-adur, gant arwyddun a-dres.",
+ "chat_translate.setting.fold_original": "Gwerth yw",
+ "chat_translate.setting.fold_original.tooltip": "Gwezha'd ar y lezh er enys, gant y tresg yn y gornaeth.",
  "chat_translate.setting.show_echo": "Gwezhadh arwel",
  "chat_translate.setting.show_echo.tooltip": "Gwest an deg 'original → tradennet' a-ves, pe a-ves yw /translate",
  "chat_translate.setting.send_language": "Send an dor",

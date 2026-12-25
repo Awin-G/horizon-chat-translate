@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "Galvenais slēdzi, lai atspēnotu režimu. Kad režims ir izslēgts, ievedotās ziņas paliek oriģinālajā valodā, un funkcija \"translate\" ir atspēta.",
  "chat_translate.setting.show_original": "Rādīt oriģinālo",
  "chat_translate.setting.show_original.tooltip": "Rādiet oriģinālo vēstuli kopā ar tās tulkojumu.",
+ "chat_translate.setting.fold_original": "Ieklāj oriģinālo",
+ "chat_translate.setting.fold_original.tooltip": "Rādiet oriģinālo tekstu kā vienu pelēko rindu virs tulkojuma.",
  "chat_translate.setting.show_echo": "Rādīt tulkoto tekstu",
  "chat_translate.setting.show_echo.tooltip": "Rādiet modu lokālo \"Oriģināls → Tulkojums\" rindu, kad izmantojat komandu `/translate`.",
  "chat_translate.setting.send_language": "Nosūtīt valodu",

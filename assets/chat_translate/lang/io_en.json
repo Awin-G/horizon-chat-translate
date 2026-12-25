@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "كوماندوสำหรับ מוד. כשהוא כבוי, الرسائل המי้ל arrive останутся на их исходном языке, и /translate будет отключено.",
  "chat_translate.setting.show_original": "מוסט",
  "chat_translate.setting.show_original.tooltip": "מציג את מקורית הודעה יחד מיטאַל",
+ "chat_translate.setting.fold_original": "פּלאַט",
+ "chat_translate.setting.fold_original.tooltip": "מציג את המקור כעוון סגרי מעל התרגום.",
  "chat_translate.setting.show_echo": "מציג תרגום",
  "chat_translate.setting.show_echo.tooltip": "แสดง γραμָה \"original → תרגום\" מקומָה דֵל מוד כָּא שְׁתָּה שְׁתָּה /translate.",
  "chat_translate.setting.send_language": "Envía la lengua",

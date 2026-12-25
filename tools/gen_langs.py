@@ -23,6 +23,8 @@ STRINGS = {
     "chat_translate.setting.enabled.tooltip": "Master switch for the mod. When off, incoming messages stay in their original language and /translate is disabled.",
     "chat_translate.setting.show_original": "Show original",
     "chat_translate.setting.show_original.tooltip": "Show the original message alongside the translation.",
+    "chat_translate.setting.fold_original": "Fold original",
+    "chat_translate.setting.fold_original.tooltip": "Show the original as one gray line above the translation.",
     "chat_translate.setting.show_echo": "Show translation echo",
     "chat_translate.setting.show_echo.tooltip": "Show the mod's local 'original → translated' line when you use /translate.",
     "chat_translate.setting.send_language": "Send language",

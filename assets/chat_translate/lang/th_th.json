@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "สวิตช์หลักสำหรับโหมดนี้ เมื่อปิดอยู่ ข้อความที่เข้ามาจะยังคงอยู่ในภาษาเดิม และฟังก์ชัน /translate จะถูกปิดใช้งาน",
  "chat_translate.setting.show_original": "แสดงต้นฉบับ",
  "chat_translate.setting.show_original.tooltip": "แสดงข้อความต้นฉบับควบคู่ไปกับคำแปล",
+ "chat_translate.setting.fold_original": "พับตามแบบ",
+ "chat_translate.setting.fold_original.tooltip": "แสดงข้อความเดิมไว้ด้านบนเป็นเส้นสีเทา",
  "chat_translate.setting.show_echo": "แสดงผลการแปล",
  "chat_translate.setting.show_echo.tooltip": "แสดงแถว \"ต้นฉบับ → แปล\" ของโมดในพื้นที่ เมื่อคุณใช้คำสั่ง /translate",
  "chat_translate.setting.send_language": "ส่งภาษา",

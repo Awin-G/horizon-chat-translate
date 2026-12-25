@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "模組總開關。關閉後，收到的訊息會保持原文，且 /translate 不可用。",
  "chat_translate.setting.show_original": "顯示原始",
  "chat_translate.setting.show_original.tooltip": "同時展示原始訊息和翻譯。",
+ "chat_translate.setting.fold_original": "摺疊原文",
+ "chat_translate.setting.fold_original.tooltip": "將原文摺疊為譯文上方的一行灰色文字。",
  "chat_translate.setting.show_echo": "顯示翻譯回顯",
  "chat_translate.setting.show_echo.tooltip": "使用 `/translate` 時，顯示模組新增的「原文 → 譯文」本機行。",
  "chat_translate.setting.send_language": "發送語言",

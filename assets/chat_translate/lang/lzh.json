@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "该模式的开关。当关闭时，所有传入的消息将保持原始语言，并且翻译功能将被禁用。",
  "chat_translate.setting.show_original": "显示原始",
  "chat_translate.setting.show_original.tooltip": "同时展示原始消息和翻译版本。",
+ "chat_translate.setting.fold_original": "折叠原文",
+ "chat_translate.setting.fold_original.tooltip": "将原文折叠为译文上方的一行灰色文字。",
  "chat_translate.setting.show_echo": "显示翻译",
  "chat_translate.setting.show_echo.tooltip": "当您使用 `/translate` 命令时，显示修改文件的本地“原始 → 翻译”行。",
  "chat_translate.setting.send_language": "发送语言",

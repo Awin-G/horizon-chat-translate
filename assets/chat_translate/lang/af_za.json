@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "Hoofskak vir die module. Wanneer dit af is, bly inkomende boodskappe in hulle oorspronklike taal en die \"vertaal\" funksie is gedeaktiveer.",
  "chat_translate.setting.show_original": "Toon oorspronklike teks",
  "chat_translate.setting.show_original.tooltip": "Toon die oorspronklike boodskap, sowel as die vertaling, gelykeid.",
+ "chat_translate.setting.fold_original": "Vou oorspronklike",
+ "chat_translate.setting.fold_original.tooltip": "Toon die oorspronklike teks en die vertaling, met die oorspronklike teks gelaatbooor.",
  "chat_translate.setting.show_echo": "Toon vertaling",
  "chat_translate.setting.show_echo.tooltip": "Toon die \"oorspronklike → vertaal\" lyn van die module wanneer jy /translate gebruik.",
  "chat_translate.setting.send_language": "Stuur taal",

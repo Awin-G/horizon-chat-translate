@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "Peamine lüliti, mis aktiveerib/deaktiveerib režiimi. Kui režiim on välja lülitatud, jäävad sissetulnud sõnumid nende algse keelde ja /translate funktsioon on deaktiveeritud.",
  "chat_translate.setting.show_original": "Näita algset",
  "chat_translate.setting.show_original.tooltip": "Esitage algne sõnum koos tõlkega.",
+ "chat_translate.setting.fold_original": "Voldige algne",
+ "chat_translate.setting.fold_original.tooltip": "Esitage algne tekst ja tõlge ühes rüühmas, mis on tõlke kohal.",
  "chat_translate.setting.show_echo": "Näita tõlke",
  "chat_translate.setting.show_echo.tooltip": "Näita režiimi kohalikku \"algne → tõlgitud\" rida, kui kasutate käsku `/translate`.",
  "chat_translate.setting.send_language": "Saada keele",

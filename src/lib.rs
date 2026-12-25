@@ -23,6 +23,76 @@ mod http;
 mod lang;
 
 const MAX_CHAT_CHARS: usize = 1000;
+const FOLDED_ORIGINAL_UNITS: usize = 56;
+
+fn char_units(c: char) -> usize {
+    let cp = c as u32;
+    if c.is_control() {
+        0
+    } else if (0x1100..=0x115F).contains(&cp)
+        || (0x2E80..=0xA4CF).contains(&cp)
+        || (0xAC00..=0xD7A3).contains(&cp)
+        || (0xF900..=0xFAFF).contains(&cp)
+        || (0xFE30..=0xFE4F).contains(&cp)
+        || (0xFF00..=0xFF60).contains(&cp)
+        || (0xFFE0..=0xFFE6).contains(&cp)
+        || (0x1F300..=0x1FAFF).contains(&cp)
+        || (0x20000..=0x3FFFD).contains(&cp)
+    {
+        2
+    } else {
+        1
+    }
+}
+
+/// Collapse an original chat line to one logical line for the folded view.
+fn fold_line(text: &str) -> String {
+    let one_line: String = text
+        .chars()
+        .map(|c| if c == '\n' || c == '\r' { ' ' } else { c })
+        .collect();
+    if one_line.chars().map(char_units).sum::<usize>() <= FOLDED_ORIGINAL_UNITS {
+        return one_line;
+    }
+    let mut shortened = String::new();
+    let mut units = 0;
+    for c in one_line.chars() {
+        let u = char_units(c);
+        if units + u > FOLDED_ORIGINAL_UNITS - 1 {
+            break;
+        }
+        shortened.push(c);
+        units += u;
+    }
+    shortened.push('…');
+    shortened
+}
+
+/// The message body of a chat component. A chat type's `plain()` is its key
+/// when the server sent no fallback; its last argument is the actual text
+/// (`chat.type.text` is `<player> <message>`, `chat.type.announcement` is
+/// `[source] <message>`).
+fn message_body(text: &Text) -> String {
+    match &text.content {
+        TextContent::Translatable {
+            fallback: Some(_), ..
+        } => text.plain(),
+        TextContent::Translatable { arguments, .. } => arguments
+            .last()
+            .map(message_body)
+            .unwrap_or_else(|| text.plain()),
+        _ => text.plain(),
+    }
+}
+
+fn translated_line(original: &Text, source: &str, translated: &str) -> Text {
+    let mut replaced = original.clone();
+    if replace_literal(&mut replaced, source, translated) {
+        replaced
+    } else {
+        Text::literal(translated)
+    }
+}
 
 /// One translation target: the name and code sent to the model.
 #[derive(Clone, Debug)]
@@ -44,6 +114,7 @@ enum Pending {
         original: Box<Text>,
         source: String,
         show_original: bool,
+        fold_original: bool,
         player: bool,
     },
     Outgoing {
@@ -178,6 +249,7 @@ fn apply_result(host: &mut dyn ClientHost, result: TranslationResult) {
             original,
             source,
             show_original,
+            fold_original,
             player,
         } => {
             let original = *original;
@@ -191,16 +263,20 @@ fn apply_result(host: &mut dyn ClientHost, result: TranslationResult) {
                             Text::literal(source)
                         }
                     } else if show_original {
-                        original
-                            .append(Text::literal("\n"))
-                            .append(Text::literal(translated))
-                    } else if player {
-                        let mut replaced = original.clone();
-                        if replace_literal(&mut replaced, &source, &translated) {
-                            replaced
+                        if fold_original {
+                            let mut gray = Text::literal(fold_line(&source));
+                            gray.style.color = Some("gray".to_owned());
+                            Text::literal("")
+                                .append(gray)
+                                .append(Text::literal("\n"))
+                                .append(translated_line(&original, &source, &translated))
                         } else {
-                            Text::literal(translated)
+                            original
+                                .append(Text::literal("\n"))
+                                .append(Text::literal(translated))
                         }
+                    } else if player {
+                        translated_line(&original, &source, &translated)
                     } else {
                         Text::literal(translated)
                     };
@@ -266,6 +342,14 @@ impl Hooks for ChatTranslate {
             .tooltip("chat_translate.setting.show_original.tooltip"),
         );
         let _ = registrar.register_setting(
+            SettingSpec::toggle(
+                "fold_original",
+                "chat_translate.setting.fold_original",
+                true,
+            )
+            .tooltip("chat_translate.setting.fold_original.tooltip"),
+        );
+        let _ = registrar.register_setting(
             SettingSpec::toggle("show_echo", "chat_translate.setting.show_echo", false)
                 .tooltip("chat_translate.setting.show_echo.tooltip"),
         );
@@ -306,6 +390,7 @@ impl Hooks for ChatTranslate {
         event
             .commands
             .push(Command::new("translate <message:text>"));
+        event.commands.push(Command::new("ts <message:text>"));
     }
 
     fn command(&self, host: &mut dyn ClientHost, event: &mut CommandEvent<'_>) -> Flow {
@@ -315,7 +400,10 @@ impl Hooks for ChatTranslate {
         else {
             return Flow::Continue;
         };
-        if invocation.literals.first().map(String::as_str) != Some("translate") {
+        if !matches!(
+            invocation.literals.first().map(String::as_str),
+            Some("translate") | Some("ts")
+        ) {
             return Flow::Continue;
         }
         if !host.setting_bool("enabled").unwrap_or(true) {
@@ -327,7 +415,9 @@ impl Hooks for ChatTranslate {
         };
         let message = message.trim();
         if message.is_empty() {
-            let _ = host.chat_line(Text::literal("Usage: /translate <message>"));
+            let _ = host.chat_line(Text::literal(
+                "Usage: /translate <message> (or /ts <message>)",
+            ));
             return Flow::Cancel;
         }
         let target = send_target(&*host);
@@ -386,7 +476,7 @@ impl Hooks for ChatTranslate {
                 .map(Text::plain)
                 .unwrap_or_else(|| player.body.clone())
         } else {
-            event.message.plain()
+            message_body(event.message)
         };
         let source = source.trim();
         if source.is_empty()
@@ -398,6 +488,7 @@ impl Hooks for ChatTranslate {
         let target = read_target(&*host);
         let model = model_id(&*host);
         let show_original = host.setting_bool("show_original").unwrap_or(true);
+        let fold_original = host.setting_bool("fold_original").unwrap_or(true);
         let tag = next_tag();
         let original = event.message.clone();
         if host.chat_line_tagged(&tag, original.clone()).is_err() {
@@ -410,6 +501,7 @@ impl Hooks for ChatTranslate {
                 original: Box::new(original),
                 source: source.to_owned(),
                 show_original,
+                fold_original,
                 player: event.player_message.is_some(),
             },
         );
@@ -459,5 +551,32 @@ mod tests {
         );
         assert!(replace_literal(&mut line, "hello world", "你好世界"));
         assert_eq!(line.plain(), "chat.type.text");
+    }
+
+    #[test]
+    fn folding_an_original_keeps_one_line() {
+        assert_eq!(fold_line("one\ntwo\rthree"), "one two three");
+        let long = "x".repeat(FOLDED_ORIGINAL_UNITS + 20);
+        let folded = fold_line(&long);
+        assert_eq!(folded.chars().count(), FOLDED_ORIGINAL_UNITS);
+        assert!(folded.ends_with('…'));
+        let wide = "日".repeat(FOLDED_ORIGINAL_UNITS);
+        let folded_wide = fold_line(&wide);
+        assert_eq!(folded_wide.chars().count(), FOLDED_ORIGINAL_UNITS / 2);
+        assert!(folded_wide.ends_with('…'));
+    }
+
+    #[test]
+    fn a_chat_types_body_is_its_last_argument() {
+        let chat = Text::translate(
+            "chat.type.text",
+            vec![Text::literal("Alex"), Text::literal("hello")],
+        );
+        assert_eq!(message_body(&chat), "hello");
+        let announcement = Text::translate(
+            "chat.type.announcement",
+            vec![Text::literal("Server"), Text::literal("restart")],
+        );
+        assert_eq!(message_body(&announcement), "restart");
     }
 }

@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "Butoni i përgjithshëm për modulin. Kur është i shkaktuar, mesazhet e ardhjes qëndrojnë në gjuhën origjinale dhe funksioni /translate është të shkatërruar.",
  "chat_translate.setting.show_original": "Paraqit origjinalin",
  "chat_translate.setting.show_original.tooltip": "Paraqisni mesazhin origjinal sëbashë me përkthimin.",
+ "chat_translate.setting.fold_original": "Origjinali",
+ "chat_translate.setting.fold_original.tooltip": "Paraqitni origjinalin si një vijë argjyre mbi traditën.",
  "chat_translate.setting.show_echo": "Shfaqni përsëritjen",
  "chat_translate.setting.show_echo.tooltip": "Para se të përdohni komandën `/translate`, shfaqni linjën lokale të modit \"original → përkthim\".",
  "chat_translate.setting.send_language": "Detyrimisht, kërkohet gjuhë",

@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "สวิตช์หลักสำหรับโหมด. เมื่อปิด, הודעותที่เข้ามา จะยังคงอยู่ในภาษาเดิม และ /translate จะถูกปิด.",
  "chat_translate.setting.show_original": "Ụzọ",
  "chat_translate.setting.show_original.tooltip": "காண்பியுங்கள் அசல் செய்தி, साथ ही अनुवाद।",
+ "chat_translate.setting.fold_original": "தள்ள",
+ "chat_translate.setting.fold_original.tooltip": "காண்பியுங்கள் அசல், ஒரு சாம்பல் கோடு, மொழிபெயர்ப்புக்கு மேலேயும்.",
  "chat_translate.setting.show_echo": "నమ్మండి",
  "chat_translate.setting.show_echo.tooltip": "నమ్మే 'मूळ → అనువదించబడిన' లైన్‌ను చూపి, మీరు `/translate` ఉపయోగిస్తున్నప్పుడు.",
  "chat_translate.setting.send_language": "ส่งภาษา",

@@ -1,14 +1,16 @@
 **Project:** `chat_translate` — **new entry**
 
-**File:** https://github.com/Awin-G/horizon-chat-translate/releases/download/v0.1.1/chat_translate-0.1.1.hmod
+**File:** https://github.com/Awin-G/horizon-chat-translate/releases/download/v0.1.2/chat_translate-0.1.2.hmod
 
-> **New native mod for Horizon 26.3.** `chat_translate` 0.1.1 is a client-only
-> chat translation mod. The current release asset is `chat_translate-0.1.1.hmod`
-> (**451,897 bytes**, SHA-256
-> `a6ac2d1ec83978b450bf59f6ba530a66a8d23a814b426b56dd74ebc0e46865d0`). The entry
-> also includes the earlier `0.1.0` version for history
-> (`chat_translate-0.1.0.hmod`, SHA-256
-> `2f4b520290620912117dcf96ae2cb2dcaadba9d3d5394465d9c34226e6b35564`). Both are
+> **New native mod for Horizon 26.3.** `chat_translate` 0.1.2 is a client-only
+> chat translation mod. The current release asset is `chat_translate-0.1.2.hmod`
+> (**460,560 bytes**, SHA-256
+> `7504da49314f2f5936b057f1bdb47d37c64a5819806ece39f377b8dc76c66e37`). The entry
+> also includes the earlier `0.1.1` and `0.1.0` versions for history
+> (`chat_translate-0.1.1.hmod`, 451,897 bytes, SHA-256
+> `a6ac2d1ec83978b450bf59f6ba530a66a8d23a814b426b56dd74ebc0e46865d0`; and
+> `chat_translate-0.1.0.hmod`, SHA-256
+> `2f4b520290620912117dcf96ae2cb2dcaadba9d3d5394465d9c34226e6b35564`). All are
 > built by the repository's release workflow; the packages are source-only and
 > pass `cargo horizon-mod check`.
 
@@ -17,7 +19,8 @@
 - **Enable translation** is the master switch, on by default. When off, incoming
   chat stays in its original language, no translation requests are made, and
   `/translate` reports that Chat Translate is off instead of sending.
-- `/translate <message>` is a client command: it translates into the player's
+- `/translate <message>` and its short alias `/ts <message>` are client commands:
+  they translate into the player's
   **Send language** (English by default) and sends the result as ordinary chat, so
   the server sees a normal chat line. It works in single-player, on LAN, on a
   Horizon dedicated server and on a server without the mod.
@@ -32,6 +35,11 @@
 - **Show original** applies to incoming messages and is on by default; off replaces
   the message body in place, so only the translation is drawn. A failed or empty
   translation falls back to the original.
+- **Fold original** is on by default while Show original is on. The original message
+  text is drawn as one gray line above the translation; line breaks become spaces
+  and long originals are truncated to about 56 Latin characters (wide CJK
+  characters count double) with `…`. The translation keeps the sender/decoration
+  when available. Turn it off for the original's normal styling and full wrapping.
 - **Show translation echo** is off by default. `/translate` still sends and the
   server's normal chat echo appears; turn this on to also add the local
   `[translate] original → translated` line.
@@ -42,12 +50,12 @@
 
 ### Settings and API
 
-Options > Mods > Chat Translate > Config has six settings: **Enable translation**
-(master switch, default On), **Show original** (default On), **Show translation
-echo** (default Off), **Send language** (default English), **Read language** (default
-Same as interface language) and **Translation model** (default TranslateGemma 4B;
-built-in choices `translategemma:4b`, `translategemma:12b`, `aya-expanse:8b`,
-`qwen3.5:9b`).
+Options > Mods > Chat Translate > Config has seven settings: **Enable translation**
+(master switch, default On), **Show original** (default On), **Fold original**
+(default On), **Show translation echo** (default Off), **Send language** (default
+English), **Read language** (default Same as interface language) and **Translation
+model** (default TranslateGemma 4B; built-in choices `translategemma:4b`,
+`translategemma:12b`, `aya-expanse:8b`, `qwen3.5:9b`).
 
 There is no config file and no API URL/key setting. The endpoint and optional key
 come from `OPENAI_BASE_URL` / `OPENAI_API_BASE` (default
@@ -69,23 +77,26 @@ launcher recompiles the source against the build the player is playing.
 
 ### Verification
 
-- `cargo test`: 7 passed, 1 ignored (the live API test needs a local endpoint).
+- `cargo test`: 9 passed, 1 ignored (the live API test needs a local endpoint).
 - `python3 tools/verify_langs.py`: 145 language files pass.
-- `cargo horizon-mod build`, `check` and `fits`: pass; the package is 451,897 bytes
+- `cargo horizon-mod build`, `check` and `fits`: pass; the package is 460,560 bytes
   with the SHA-256 above.
 - **In-game on 26.4.1 (`0342a42`), two offscreen clients and a local offline
-  dedicated server:** six-setting page; Enable translation off leaves incoming
+  dedicated server:** seven-setting page; Enable translation off leaves incoming
   chat original and makes `/translate` report `[chat_translate] Chat Translate is
   off.`; Enable translation on restores translation; Show original off draws only
-  the translation; Show translation echo off shows only the server's normal echo,
-  and on adds `[translate] 你好，世界！ → Hello, world!`; French→English incoming
-  chat; `/translate 你好，世界！` → `Hello, world!`; Send language set to 简体中文
+  the translation; Fold original on draws the gray truncated original and normal
+  translation, and off draws the original with normal styling; Show translation
+  echo off shows only the server's normal echo, and on adds
+  `[translate] 你好，世界！ → Hello, world!`; `/ts 你好，世界！` behaves like
+  `/translate`; French→English incoming chat; `/translate 你好，世界！` →
+  `Hello, world!`; Send language set to 简体中文
   → `大家好`; Read language set to 简体中文 → `晚上好，朋友们`; `/say Serveur:
   Bonjour à tous les joueurs` → `Host: Hello everyone!` for sender and receiver; own
   ordinary chat not translated; join/leave not duplicated.
-- Six 1280×720 JPEG screenshots are in the repository and this PR's
-  `screenshots/chat_translate/`: settings, mod list, French→English chat,
-  `/translate` echo on and echo off, and a server `/say` translation. They were
+- Seven 1280×720 JPEG screenshots are in the repository and this PR's
+  `screenshots/chat_translate/`: settings, mod list, folded and unfolded incoming
+  chat, `/translate` echo on and echo off, and a server `/say` translation. They were
   captured in a local
   test world with a local offline dedicated server; in-game imagery belongs to its
   respective authors.

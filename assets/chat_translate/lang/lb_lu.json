@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "Hauptschalter fir d'Modul. Wann et ausgeschalt ass, bleiwen déi empfangene Moien an hire Ursprungssprooch, an d'Funktion \"/translate\" ass deaktivéiert.",
  "chat_translate.setting.show_original": "Wësteg",
  "chat_translate.setting.show_original.tooltip": "Zeien d'urslecht Message anzes esamt mat der Leesung.",
+ "chat_translate.setting.fold_original": "Originele Ausform",
+ "chat_translate.setting.fold_original.tooltip": "Zeien d'urspronum eng als engen grafeleche Liwwer iwer dem Übersetzungen.",
  "chat_translate.setting.show_echo": "Zeien",
  "chat_translate.setting.show_echo.tooltip": "Wëst d'Original- an d'Übersetzungslinn vun de Mod, wann Dir /translate benotzt.",
  "chat_translate.setting.send_language": "Senden",

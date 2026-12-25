@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "Pääkytkin moduulille. Kun se on pois päältä, saapuvat viestit säilyvät alkuperäisessä kielessä ja käännöstoiminto on poistettu käytöstä.",
  "chat_translate.setting.show_original": "Näytä alkuperäinen",
  "chat_translate.setting.show_original.tooltip": "Esitä alkuperäinen viesti yhdessä käännöksen kanssa.",
+ "chat_translate.setting.fold_original": "Taita alkuperäinen",
+ "chat_translate.setting.fold_original.tooltip": "Esitä alkuperäinen teksti ja käännös erillisinä, yhden harmaan viivan erottaen ne toisistaan.",
  "chat_translate.setting.show_echo": "Näytä käännös",
  "chat_translate.setting.show_echo.tooltip": "Näytä muokkauksen paikallinen \"alkuperäinen → käännetty\" -rivi, kun käytät komentoa `/translate`.",
  "chat_translate.setting.send_language": "Lähetä kieli",

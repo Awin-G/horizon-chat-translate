@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "Главна прекинувач за модулот. Кога е исклуен, новите пораки остануваат во оригиналниот јазик и функцијата /translate е исклуена.",
  "chat_translate.setting.show_original": "Покажи оригинал",
  "chat_translate.setting.show_original.tooltip": "Прикажите оригиналниот текст заедно со преводот.",
+ "chat_translate.setting.fold_original": "Свиткај оригиналниот",
+ "chat_translate.setting.fold_original.tooltip": "Покажите оригиналниот текст како една црна линија над преводот.",
  "chat_translate.setting.show_echo": "Покажи превод",
  "chat_translate.setting.show_echo.tooltip": "Покажите локалната линија во модот, која ги прикажува \"оригинал → преведено\" кога ја користите командата /translate.",
  "chat_translate.setting.send_language": "Изберете ја јазикот",

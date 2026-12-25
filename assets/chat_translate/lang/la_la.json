@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "Interruttore principalis pro modo. Cum est in statu \"off\", mensae advenientes manent in lingua originali et /translate est desactivatum.",
  "chat_translate.setting.show_original": "Ostende exemplum originale",
  "chat_translate.setting.show_original.tooltip": "Ostende nuntium originale, in consilio cum translatione.",
+ "chat_translate.setting.fold_original": "Plia exemplarium",
+ "chat_translate.setting.fold_original.tooltip": "Ostende originem sicut unam lineam graiam supra translationem.",
  "chat_translate.setting.show_echo": "Demonstrare sonum",
  "chat_translate.setting.show_echo.tooltip": "Ostende linem \"original → interpretatio\" quod modum specificat, dum /translate adhiberes.",
  "chat_translate.setting.send_language": "Transmite lingua",

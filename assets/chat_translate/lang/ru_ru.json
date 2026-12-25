@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "Основной переключатель для модуля. Когда он выключен, входящие сообщения остаются на исходном языке, а функция перевода отключена.",
  "chat_translate.setting.show_original": "Показать оригинал",
  "chat_translate.setting.show_original.tooltip": "Отобразите исходное сообщение вместе с переводом.",
+ "chat_translate.setting.fold_original": "Сложить оригинал",
+ "chat_translate.setting.fold_original.tooltip": "Отобразите оригинал и перевод рядом, один над другим, в виде одной серой линии.",
  "chat_translate.setting.show_echo": "Показать перевод эхо",
  "chat_translate.setting.show_echo.tooltip": "Отобразите строку «оригинал → перевод» для конкретного модуля, когда используете команду /translate.",
  "chat_translate.setting.send_language": "Перевод",

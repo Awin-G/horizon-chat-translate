@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "இந்த மாற்றத்திற்கான முக்கிய சுவிட்ச். இது அணைக்கப்பட்ட நிலையில், வரும் செய்திகள் அவற்றின் அசல் மொழியிலேயே இருக்கும், மேலும் /translate அம்சம் செயலிழந்துவிடும்.",
  "chat_translate.setting.show_original": "அசல் பதிவைக் காட்டு",
  "chat_translate.setting.show_original.tooltip": "அசல் செய்தியை, மொழிபெயர்ப்புடன் சேர்த்து காண்பிக்கவும்.",
+ "chat_translate.setting.fold_original": "அசல் ஆவணத்தை மடிக்கவும்",
+ "chat_translate.setting.fold_original.tooltip": "மூல உரையை, மொழிபெயர்ப்பு உரையின் மேல் ஒரு சாம்பல் நிற கோடுடன் ஒப்பிட்டுக் காட்டுங்கள்.",
  "chat_translate.setting.show_echo": "\"எக்கோ\" என்பதைக் காட்டு",
  "chat_translate.setting.show_echo.tooltip": "நீங்கள் `/translate` கட்டளையைப் பயன்படுத்தும் போது, ​​மாடின் உள்ளூர் 'அசல் → மொழிபெயர்ப்பு' வரிசையை காண்பிக்கவும்.",
  "chat_translate.setting.send_language": "மொழி விருப்பத்தை அனுப்பவும்",

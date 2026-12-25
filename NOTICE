@@ -53,7 +53,7 @@ endpoint; the default is a local Ollama server at
 ## Language text
 
 The 145 `assets/chat_translate/lang/*.json` files are original text for this
-mod's own interface strings: six setting labels, their tooltips, the "same as
+mod's own interface strings: seven setting labels, their tooltips, the "same as
 interface language" option and the language chooser. They were written or
 machine-translated for this project. They do not contain Minecraft's own
 language files or game data. Joke languages and small languages intentionally

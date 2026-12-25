@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "دکمه اصلی برای فعال یا غیرفعال کردن حالت. وقتی این دکمه خاموش باشد، پیام‌های دریافتی به زبان اصلی خود باقی می‌مانند و قابلیت ترجمه غیرفعال می‌شود.",
  "chat_translate.setting.show_original": "نمایش اصلی",
  "chat_translate.setting.show_original.tooltip": "متن اصلی را همراه با ترجمه ارائه دهید.",
+ "chat_translate.setting.fold_original": "اصل را تا کنید",
+ "chat_translate.setting.fold_original.tooltip": "متن اصلی را به صورت یک خط خاکستری بالای ترجمه نشان دهید.",
  "chat_translate.setting.show_echo": "نمایش ترجمه",
  "chat_translate.setting.show_echo.tooltip": "هنگام استفاده از دستور `/translate`، خط \"original → ترجمه شده\" مربوط به نسخه محلی ماژول را نمایش دهید.",
  "chat_translate.setting.send_language": "زبان مورد نظر را مشخص کنید.",

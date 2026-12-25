@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "Ակտիվացնող կոճակ։ Եթե անհակտիվ է, մուղված հաղորդագրությունները պահպանում են իրենց սկզբնական լեզուն և «/translate» գործառույթը անհակտիվ է։",
  "chat_translate.setting.show_original": "Ցույց տվեք սկզբնական",
  "chat_translate.setting.show_original.tooltip": "Ցույց տվեք սկզբնական հաղորդագրությունը և նրա թարգմանությունը միասին։",
+ "chat_translate.setting.fold_original": "Սեղմեք սկզբնական",
+ "chat_translate.setting.fold_original.tooltip": "Ցույց տվեք սկզբնական տեքստը, ինչպես մեկ գույնի գիծ, որ գտնվում է թարգմանության տեքստի վրա։",
  "chat_translate.setting.show_echo": "Անշարագրեք",
  "chat_translate.setting.show_echo.tooltip": "Ցույց տվեք մոդուլի տեղական «կաղաղ → թարգմանված» գիծը, երբ օգտագործում եք `/translate` հրամանը։",
  "chat_translate.setting.send_language": "Վերցնել ինքնաբերության ունեցողությունը",

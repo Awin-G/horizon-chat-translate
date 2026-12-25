@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.1.2 — 2026-12-25
+
+### Features
+
+- **Short command `/ts`**: `/ts <message>` is an alias of `/translate <message>`, with the same
+  Send/Read language behavior, echo setting and master switch.
+- **New setting: Fold original**, default **ON**, in **Options > Mods > Chat Translate >
+  Config**. While Show original is on, the original is drawn as one gray line above the
+  translation; line breaks become spaces and long originals are truncated to about 56 Latin
+  characters (wide CJK characters count double) with `…`. Turn it off for the original's normal
+  styling and full wrapping. It applies to incoming player chat and server announcements. Show
+  original off still shows only the translation.
+- **145 language files** carry the new label and tooltip. French, Spanish, Japanese, Korean and
+  Simplified/Traditional Chinese labels/tooltips were corrected by hand after the local
+  machine-translation pass.
+
+### Documentation and packaging
+
+- README documents `/ts`, Fold original, the 56-unit fold limit and the GitHub release
+  install path.
+- Settings and mod-list screenshots updated; the incoming-chat screenshot now shows the folded
+  original and a separate fold-off screenshot was added. The registry kit has seven screenshots.
+- The registry entry gains a 0.1.2 version block and keeps 0.1.1 and 0.1.0 for history.
+
+### Verification
+
+- `cargo test`: 9 passed, 1 ignored (the live API test needs a local endpoint); the new tests
+  cover line collapsing/the 56-unit fold limit and the chat-type body extraction.
+- `python3 tools/verify_langs.py`: 145 language files pass with the new keys.
+- `cargo horizon-mod build` and `check`: package passes.
+- `cargo horizon-mod fits` against `ee172b7` and `0342a42`: both fit.
+- Two offscreen clients + local offline dedicated server, 26.4.1 (`0342a42`): `/ts` behaves like
+  `/translate`; Fold original on draws the gray truncated original and normal translation; off
+  draws the normal original; the master switch, Show original and echo settings still work.
+- Package: **460,560 bytes**, SHA-256
+  `7504da49314f2f5936b057f1bdb47d37c64a5819806ece39f377b8dc76c66e37`.
+
 ## 0.1.1 — 2026-12-25
 
 ### Features

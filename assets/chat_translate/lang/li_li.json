@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "Hoofdschakelaar voor de modus. Wanneer deze uitgeschakeld is, blijven de ontvangen berichten in hun oorspronkelijke taal en is de vertaalfunctie uitgeschakeld.",
  "chat_translate.setting.show_original": "Toon origineel",
  "chat_translate.setting.show_original.tooltip": "Toon het oorspronkelijke bericht naast de vertaling.",
+ "chat_translate.setting.fold_original": "Vouwen",
+ "chat_translate.setting.fold_original.tooltip": "Toon de originele tekst als één grijze regel boven de vertaling.",
  "chat_translate.setting.show_echo": "Toon vertaling",
  "chat_translate.setting.show_echo.tooltip": "Toon de lokale 'origineel → vertaling' regel van het mod wanneer je het commando `/translate` gebruikt.",
  "chat_translate.setting.send_language": "Taal",

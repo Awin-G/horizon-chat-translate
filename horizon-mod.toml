@@ -4,8 +4,8 @@
 # any server and needs no server-side install.
 id = "chat_translate"
 name = "Chat Translate"
-version = "0.1.1"
-description = "Local chat translation through an OpenAI-compatible API. /translate <message> sends a translated message; incoming chat and server /say announcements are translated into your reading language. Client-only, works on any server. Includes a master switch and an off-by-default echo setting. API URL and key come from OPENAI_BASE_URL / OPENAI_API_KEY."
+version = "0.1.2"
+description = "Local chat translation through an OpenAI-compatible API. /translate (or /ts) <message> sends a translated message; incoming chat and server /say announcements are translated into your reading language. Client-only, works on any server. Includes a master switch, an off-by-default echo setting and a fold-original view. API URL and key come from OPENAI_BASE_URL / OPENAI_API_KEY."
 authors = ["Awin-G"]
 license = "MIT"
 license_url = "https://github.com/Awin-G/horizon-chat-translate/blob/main/LICENSE"

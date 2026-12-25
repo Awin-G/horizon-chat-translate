@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "Галоўны выключальнік для мадуля. Калі выключаны, ўваходныя паведамленні застаюцца на вызначанай мове, і функцыя «пераклад» не працуе.",
  "chat_translate.setting.show_original": "Паказаць арыгінальны",
  "chat_translate.setting.show_original.tooltip": "Пакажыце арыгінальны паведамленне разам з яго перакладам.",
+ "chat_translate.setting.fold_original": "Складзіце ў склад",
+ "chat_translate.setting.fold_original.tooltip": "Пакажыце арыгінальны тэкст і яго пераклад, размешчаныя адзін над другім, у адным сірым коле.",
  "chat_translate.setting.show_echo": "Пакажыце трансляцыю эха",
  "chat_translate.setting.show_echo.tooltip": "Пакажыце рад з мясцовай версіяй \"арыгінал → пераклад\", калі вы выкарыстоўваеце каманду /translate.",
  "chat_translate.setting.send_language": "Адправіць мову",

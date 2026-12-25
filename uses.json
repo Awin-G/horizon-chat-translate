@@ -71,6 +71,10 @@
       "hash": "81466e2b305cd0c8059ea2c6d1a46dde"
     },
     {
+      "id": "handle:SettingSpec::color",
+      "hash": "3aed3c69e20ae34fb134e8d70e08b3c1"
+    },
+    {
       "id": "handle:SettingSpec::read",
       "hash": "04109ac08f69e0ba8bda5cd33082aa5c"
     },
@@ -838,6 +842,10 @@
       "hash": "a90a0d2e4cfda7e91a550135932e425c"
     },
     {
+      "id": "type:text::Text.style",
+      "hash": "29b477c35cb684a710e5031fdceb3892"
+    },
+    {
       "id": "type:text::TextClick",
       "hash": "cc46ba3379a39866baa205212bc07b76",
       "impls": [
@@ -955,6 +963,10 @@
         "PartialEq"
       ],
       "built": "none"
+    },
+    {
+      "id": "type:text::TextStyle.color",
+      "hash": "9e2e62e8c2e1a71eb26ebe98b83582f7"
     }
   ]
 }

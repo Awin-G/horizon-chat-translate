@@ -3,6 +3,8 @@
  "chat_translate.setting.enabled.tooltip": "Glavni stik za modul. Ko je izklopljen, vstopne sporočila ostajajo v svojem izvornem jeziku in funkcija /translate je onemogočena.",
  "chat_translate.setting.show_original": "Pokaži original",
  "chat_translate.setting.show_original.tooltip": "Prikažite originalno sporočilo skupaj s prevodom.",
+ "chat_translate.setting.fold_original": "Zložite original",
+ "chat_translate.setting.fold_original.tooltip": "Prikažite izvirno besedilo in prevod, eden ob drugem, v obliki črne črte.",
  "chat_translate.setting.show_echo": "Pokaži prevod",
  "chat_translate.setting.show_echo.tooltip": "Prikažite lokalni stavek \"original → prevod\" za mod, ko uporabite ukaz /translate.",
  "chat_translate.setting.send_language": "Pošlji jezik",
