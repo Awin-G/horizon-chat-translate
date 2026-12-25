@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Aktifkan terjemahan",
+ "chat_translate.setting.enabled.tooltip": "Saklar utama untuk mode tersebut. Saat dimatikan, pesan yang masuk tetap dalam bahasa aslinya dan fitur /translate dinonaktifkan.",
  "chat_translate.setting.show_original": "Tampilkan aslinya",
  "chat_translate.setting.show_original.tooltip": "Tampilkan pesan asli bersama dengan terjemahannya.",
+ "chat_translate.setting.show_echo": "Tampilkan terjemahan",
+ "chat_translate.setting.show_echo.tooltip": "Tampilkan baris \"asli → diterjemahkan\" dari mod tersebut saat Anda menggunakan perintah \"/translate\".",
  "chat_translate.setting.send_language": "Bahasa",
  "chat_translate.setting.send_language.tooltip": "Bahasa yang digunakan untuk mengirim pesan.",
  "chat_translate.setting.read_language": "Baca bahasa",

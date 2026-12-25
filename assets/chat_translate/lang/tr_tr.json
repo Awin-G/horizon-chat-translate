@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Çeviriyi etkinleştirin",
+ "chat_translate.setting.enabled.tooltip": "Mod için ana anahtar. Kapalıyken, gelen mesajlar orijinal dillerinde kalır ve /translate özelliği devre dışıdır.",
  "chat_translate.setting.show_original": "Orijinal versiyonu göster",
  "chat_translate.setting.show_original.tooltip": "Orijinal mesajı, çevirisiyle birlikte gösterin.",
+ "chat_translate.setting.show_echo": "Çeviriyi göster",
+ "chat_translate.setting.show_echo.tooltip": "`/translate` komutunu kullanırken, modun yerel \"orijinal → çevrilmiş\" satırını gösterin.",
  "chat_translate.setting.send_language": "Dil seçimi",
  "chat_translate.setting.send_language.tooltip": "/translate komutunun hangi dilde mesaj gönderdiğini belirtir.",
  "chat_translate.setting.read_language": "Dil bilgisi",

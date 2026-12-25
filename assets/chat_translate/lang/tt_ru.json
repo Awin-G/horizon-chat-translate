@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Тәрҗемәне әрмә",
+ "chat_translate.setting.enabled.tooltip": "Модельнең төп переключатель. Көтулегендә, входячы хабарлар туган телгә кала һәм /translate функциясе активлана алмый.",
  "chat_translate.setting.show_original": "Оригиналны күр",
  "chat_translate.setting.show_original.tooltip": "Ориджинал мәсҗаны һәм тәрҗемәне бер рәсмедә күртегез.",
+ "chat_translate.setting.show_echo": "Транслировать",
+ "chat_translate.setting.show_echo.tooltip": "\"translate\" команданы колланданда, модның \"оригинал → тәрҗемә\" сызыгын күрәргә",
  "chat_translate.setting.send_language": "Язык",
  "chat_translate.setting.send_language.tooltip": "Төл, әл-әдәмлар арасында хәбәрләр җибәрү өчен кулланыла торган тел.",
  "chat_translate.setting.read_language": "Язык",

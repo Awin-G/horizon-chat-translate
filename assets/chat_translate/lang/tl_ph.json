@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "I-activate ang pagsasalin",
+ "chat_translate.setting.enabled.tooltip": "Pangunahing switch para sa mode. Kapag naka-off, ang mga papasok na mensahe ay mananatili sa orihinal na wika at hindi gagana ang /translate.",
  "chat_translate.setting.show_original": "Ipakita ang orihinal",
  "chat_translate.setting.show_original.tooltip": "Ipakita ang orihinal na mensahe kasama ang salin.",
+ "chat_translate.setting.show_echo": "Ipakita ang pagsasalin",
+ "chat_translate.setting.show_echo.tooltip": "Ipakita ang linya ng 'orihinal → naisalin' mula sa mod kapag ginamit mo ang /translate.",
  "chat_translate.setting.send_language": "Magpadala ng wika",
  "chat_translate.setting.send_language.tooltip": "Ang wika kung saan ipinapadala ang mga mensahe.",
  "chat_translate.setting.read_language": "Basahin ang wika",

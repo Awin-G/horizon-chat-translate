@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Ενεργοποίηση μετάφρασης",
+ "chat_translate.setting.enabled.tooltip": "Κύρια λειτουργία για τη λειτουργία. Όταν είναι απενεργοποιημένη, τα εισερχόμενα μηνύματα παραμένουν στην αρχική τους γλώσσα και η λειτουργία μετάφρασης είναι απενεργοποιημένη.",
  "chat_translate.setting.show_original": "Εμφάνιση αρχικού",
  "chat_translate.setting.show_original.tooltip": "Εμφανίστε το αρχικό μήνυμα μαζί με τη μετάφραση.",
+ "chat_translate.setting.show_echo": "Εμφάνιση μετάδοσης ήχου",
+ "chat_translate.setting.show_echo.tooltip": "Εμφανίστε τη γραμμή \"αρχικό → μεταφρασμένο\" του τρόπου (mod) όταν χρησιμοποιείτε την εντολή /translate.",
  "chat_translate.setting.send_language": "Αποστολή γλώσσας",
  "chat_translate.setting.send_language.tooltip": "Η γλώσσα στην οποία το /translate στέλνει μηνύματα.",
  "chat_translate.setting.read_language": "Κατανοήστε τη γλώσσα",

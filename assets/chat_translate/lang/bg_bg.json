@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Активирайте превода",
+ "chat_translate.setting.enabled.tooltip": "Основен превключвател за режима. Когато е изключен, входящите съобщения остават на оригиналния език и функцията за превод е деактивирана.",
  "chat_translate.setting.show_original": "Покажи оригиналната версия",
  "chat_translate.setting.show_original.tooltip": "Покажете оригиналното съобщение заедно с превода.",
+ "chat_translate.setting.show_echo": "Покажи превод",
+ "chat_translate.setting.show_echo.tooltip": "Покажете местната линия \"оригинал → преведено\" на мода, когато използвате командата /translate.",
  "chat_translate.setting.send_language": "Изпратете език",
  "chat_translate.setting.send_language.tooltip": "Езикът, в който „Translate“ изпраща съобщения.",
  "chat_translate.setting.read_language": "Прочетете езика",

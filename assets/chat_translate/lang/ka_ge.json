@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "აქტივირება",
+ "chat_translate.setting.enabled.tooltip": "მოდულის ძირითადი გადამრთველი. როდესაც გამორთულია, შემოსული შეტყობნეები შენარჩენილა თავდადებულ ენაში და /translate ფუნქცია ჩართული არ არის.",
  "chat_translate.setting.show_original": "แสดง ორიგინალ",
  "chat_translate.setting.show_original.tooltip": "แสดง அசல் செய்தას, ასევე, თარგმნილი ვერსიას.",
+ "chat_translate.setting.show_echo": "แสดง ტექსტს",
+ "chat_translate.setting.show_echo.tooltip": "แสดง მოდაში არსებული \"ორიგინალური → თარგმნილი\" სტრინგს, როდესაც გამოიყენებთ `/translate` კომანდს.",
  "chat_translate.setting.send_language": "გადამტანი ენა",
  "chat_translate.setting.send_language.tooltip": "ენა, რომლითაც /translate უგზავნის შეტყობ-გ truyềnებს.",
  "chat_translate.setting.read_language": "კითხულ კითხვა",

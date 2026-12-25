@@ -9,7 +9,7 @@ into your reading language through an OpenAI-compatible API.
 | | |
 |---|---|
 | Mod id | `chat_translate` |
-| Version | `0.1.0` |
+| Version | `0.1.1` |
 | Horizon | 26.3, native API 0.2; pinned to `c666da0ce8ba97d5542e9d321d40f9df10455e29` and Mixins `e59da9094f0c2fdda6c627fe9eff22dec6a906f0` |
 | Side | `client`; no server install, no join-time mod check |
 | Licence | MIT |
@@ -19,21 +19,26 @@ into your reading language through an OpenAI-compatible API.
 > “发送语言”（默认英语），再作为普通聊天发出去；收到的聊天、服务端 `/say` 公告也会翻译成
 > “阅读语言”（默认跟随界面语言）。支持 145 个 Minecraft 语言，默认模型是本地
 > `translategemma:4b`，通过 OpenAI 兼容 API（默认 Ollama）调用。服务端不需要装模组；API 地址
-> 和密钥只从 `OPENAI_BASE_URL` / `OPENAI_API_KEY` 环境变量读取。
+> 和密钥只从 `OPENAI_BASE_URL` / `OPENAI_API_KEY` 环境变量读取。总开关“启用翻译”默认开启，
+> 关闭后收到的消息保持原文且 `/translate` 不可用；`/translate` 的模组本地回显默认关闭，可在
+> 设置中打开。
 
 ## Screenshots
 
 | | |
 |---|---|
 | ![Chat Translate settings](screenshots/01-settings.jpg) | ![Chat Translate in the mod list](screenshots/02-mods-page.jpg) |
-| Settings page: Show original, Send language, Read language and Translation model | The mod in Horizon's native mod list |
+| Settings page: Enable translation, Show original, Show translation echo, Send language, Read language and Translation model | The mod in Horizon's native mod list |
 | ![French chat translated to English](screenshots/03-chat-fr-en.jpg) | ![A /translate message being sent](screenshots/04-translate-zh-en.jpg) |
-| A French message with the original and the English translation | `/translate 你好，世界！` locally echoed as `[translate] 你好，世界！ → Hello, world!` |
-| ![A server /say message translated](screenshots/05-server-say.jpg) | |
-| A server `/say` announcement translated for the receiving player | |
+| A French message with the original and the English translation | `/translate` with Show translation echo on: the mod adds the local `[translate] 你好，世界！ → Hello, world!` line |
+| ![A server /say message translated](screenshots/05-server-say.jpg) | ![A /translate message with echo off](screenshots/06-translate-echo-off.jpg) |
+| A server `/say` announcement translated for the receiving player | `/translate` with the default Show translation echo off: only the server's normal chat echo appears |
 
 ## What it does
 
+- **Enable translation** is the master switch, on by default. When it is off, incoming chat is
+  left in its original language, no translation requests are made, and `/translate` reports
+  `[chat_translate] Chat Translate is off.` instead of sending.
 - **`/translate <message>`** is a client command. It translates the message into your **Send
   language** (English by default) and sends it as ordinary chat. The server sees a normal chat
   message, not the `/translate` command, so it works in single-player, on LAN, on a dedicated
@@ -46,9 +51,13 @@ into your reading language through an OpenAI-compatible API.
   output does not loop.
 - **Join/leave lines are left alone.** Horizon localizes `multiplayer.player.*` itself in the
   player's own language; translating them only adds a paraphrase.
-- **Show original** is on by default: the original line is shown first and the translation
-  follows. Turn it off to replace the message body with the translation in place. If the
-  translation fails, the original is still shown.
+- **Show original** applies to incoming messages and is on by default: the original line is
+  shown first and the translation follows. Turn it off to replace the message body with the
+  translation in place. If the translation fails, the original is still shown.
+- **Show translation echo** is off by default. `/translate` sends the translated message and
+  the server's normal chat echo appears; turn this on to also show the mod's local
+  `[translate] original → translated` line. This is separate from Show original, which applies
+  to incoming messages.
 - **No client wait.** Translation requests run on a worker thread; the client tick only
   collects finished results and never blocks on the API.
 - **Language files** for the mod's own labels, tooltips and language chooser are included for
@@ -62,7 +71,9 @@ The settings are registered in the normal native settings page:
 
 | Setting | Default | Meaning |
 |---|---|---|
+| Enable translation | `ON` | Master switch for the mod. When off, incoming messages stay in their original language, no translation requests are made, and `/translate` is disabled. |
 | Show original | `ON` | Show the original message alongside the translation. `OFF` replaces the body in place. |
+| Show translation echo | `OFF` | Show the mod's local `[translate] original → translated` line when `/translate` sends a message. The server's normal chat echo still appears when this is off. |
 | Send language | `English` | Language that `/translate` sends messages in. All 145 Minecraft languages are listed. |
 | Read language | `Same as interface language` | Language incoming messages are translated into. The first option follows the game's current language. |
 | Translation model | `TranslateGemma 4B` | The OpenAI-compatible model used for translation. Built-in choices: `translategemma:4b`, `translategemma:12b`, `aya-expanse:8b`, `qwen3.5:9b`. |
@@ -171,6 +182,19 @@ SDK and a rebuild are needed, not a code rewrite.
 
 ## Install
 
+### From GitHub (no registry)
+
+Use **Add from GitHub** with the repository URL
+<https://github.com/Awin-G/horizon-chat-translate> or the release URL
+<https://github.com/Awin-G/horizon-chat-translate/releases/tag/v0.1.1>. The launcher resolves the
+latest release and installs its `.hmod` asset, which carries `uses.json`; the build is not
+reviewed by the Horizon registry.
+
+Use a repository or release URL, not a `.../commit/...` or `.../tree/...` link. With no release
+asset, the launcher downloads the source archive and packs it itself; that source packer does
+not carry the project's `uses.json`, so the launcher reports that the package was made by an
+older tool. This is a launcher source-pack path, not a missing file in this repository.
+
 ### From the Horizon mod registry (after it is published)
 
 1. Open the launcher's **Mods** page and choose the **Horizon** catalogue.
@@ -219,12 +243,17 @@ leaves it out of a newer build.
 Tested with two offscreen clients and a local offline dedicated server on the `0342a42`
 Nightly (`26.4.1`), using the official launcher's native build of this mod:
 
-- **Settings page:** Options > Mods > Chat Translate > Config shows Show original, Send
-  language, Read language and Translation model.
+- **Settings page:** Options > Mods > Chat Translate > Config shows Enable translation, Show
+  original, Show translation echo, Send language, Read language and Translation model.
+- **Master switch:** with Enable translation off, incoming chat stayed untranslated and
+  `/translate` reported `[chat_translate] Chat Translate is off.`; turning it back on restored
+  translation.
 - **Incoming chat:** a French line from `Awin_x` appeared for `Bob` as the original followed by
   the English translation `Hello Alice, how are you?`.
 - **`/translate`:** `Bob` sent `/translate 你好，世界！`; the server received `Hello, world!` and
-  `Awin_x` saw it. Bob's local echo read `[translate] 你好，世界！ → Hello, world!`.
+  `Awin_x` saw it. With Show translation echo on, Bob's local echo read
+  `[translate] 你好，世界！ → Hello, world!`; with the default off, only the server's normal
+  `<Bob> Hello, world!` echo appeared.
 - **Send language:** with Send language set to 简体中文, `/translate Hello everyone` sent
   `大家好`.
 - **Read language:** with Read language set to 简体中文, `Good evening, friends` appeared as

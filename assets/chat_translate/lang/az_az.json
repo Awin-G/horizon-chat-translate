@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Aktiv edin",
+ "chat_translate.setting.enabled.tooltip": "Mod üçün ana düymə. Ənənə, mesajlar orijinal dillərində qalacaq və /translate funksiyası sıfırlanacaq.",
  "chat_translate.setting.show_original": "göstərin",
  "chat_translate.setting.show_original.tooltip": "göstərin orijinal mesajı, eyni zamanda tərcümə edilmiş versiyasını.",
+ "chat_translate.setting.show_echo": "göstər",
+ "chat_translate.setting.show_echo.tooltip": "Kullanma zamanı \"/translate\" komandası, modun yerli \"müəllif → tərcümə\" səttini göstərməyə zəmanət verin.",
  "chat_translate.setting.send_language": "Göndər dili",
  "chat_translate.setting.send_language.tooltip": "Dil,lə yaqın göndərildik.",
  "chat_translate.setting.read_language": "Oxu",

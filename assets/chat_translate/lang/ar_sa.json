@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "تمكين الترجمة",
+ "chat_translate.setting.enabled.tooltip": "مفتاح التشغيل/الإيقاف الرئيسي للمود. عند إيقافه، تبقى الرسائل الواردة في لغتها الأصلية ويتم تعطيل وظيفة الترجمة.",
  "chat_translate.setting.show_original": "اعرض الأصل",
  "chat_translate.setting.show_original.tooltip": "اعرض الرسالة الأصلية جنبًا إلى جنب مع الترجمة.",
+ "chat_translate.setting.show_echo": "اعرض الترجمة",
+ "chat_translate.setting.show_echo.tooltip": "اعرض السطر المحلي الخاص بالـ \"الأصلي ← المترجم\" الخاص بالمود عند استخدام الأمر \"/translate\".",
  "chat_translate.setting.send_language": "إرسال اللغة",
  "chat_translate.setting.send_language.tooltip": "اللغة التي يرسل بها /translate الرسائل.",
  "chat_translate.setting.read_language": "اقرأ",

@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Anotañ ar c'hrenñ",
+ "chat_translate.setting.enabled.tooltip": "Switchen prensipal ar modul. D'ar bein, ar c'hrenn evit ar c'hrenn sevel a vez en e gwerzh a ran, ha /translate a vez dezhi.",
  "chat_translate.setting.show_original": "Montrer l'original",
  "chat_translate.setting.show_original.tooltip": "Aoz aras ar mesaj orañ evez ar tradukadur.",
+ "chat_translate.setting.show_echo": "Montrer la tradución",
+ "chat_translate.setting.show_echo.tooltip": "N'arwelk ar « original → traduction » d'ar mod, er c'hrenn heñ, ha gant ar kommand « /translate ».",
  "chat_translate.setting.send_language": "Envoie la langue",
  "chat_translate.setting.send_language.tooltip": "Lenga eo ar yezh, ennañ e vez embannet ar missioù.",
  "chat_translate.setting.read_language": "Lerezh",

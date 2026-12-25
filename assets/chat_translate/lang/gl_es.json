@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Activar a tradución",
+ "chat_translate.setting.enabled.tooltip": "Interruptor principal para o modo. Cando este está desactivado, os mensaxes que chegan permanecerán no seu idioma orixinal e a función de tradución estará desactivada.",
  "chat_translate.setting.show_original": "Mostrar a versión orixinal",
  "chat_translate.setting.show_original.tooltip": "Mostre o texto orixinal xunto coa tradución.",
+ "chat_translate.setting.show_echo": "Mostra a tradución",
+ "chat_translate.setting.show_echo.tooltip": "Muestra a liña local do mod 'orixinal → traducido' cando utilices o comando /translate.",
  "chat_translate.setting.send_language": "Envía a lingua",
  "chat_translate.setting.send_language.tooltip": "Idioma no que /translate envía mensaxes.",
  "chat_translate.setting.read_language": "Ler a lingua",

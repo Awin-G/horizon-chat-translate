@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "번역 기능을 활성화",
+ "chat_translate.setting.enabled.tooltip": "모드의 전원 스위치입니다. 꺼져 있으면 수신된 메시지는 원래 언어로 유지되고 /translate 기능이 비활성화됩니다.",
  "chat_translate.setting.show_original": "원래 내용 보기",
  "chat_translate.setting.show_original.tooltip": "원래 메시지와 번역본을 함께 보여주세요.",
+ "chat_translate.setting.show_echo": "번역 표시",
+ "chat_translate.setting.show_echo.tooltip": "`/translate` 명령어를 사용할 때, 모드의 '원래 → 번역' 라인을 표시합니다.",
  "chat_translate.setting.send_language": "언어 설정",
  "chat_translate.setting.send_language.tooltip": "/translate가 사용하는 언어.",
  "chat_translate.setting.read_language": "언어 이해",

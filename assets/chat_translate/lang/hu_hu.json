@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Engedje meg a fordítást",
+ "chat_translate.setting.enabled.tooltip": "A módhoz tartozó fő kapcsoló. Ha kikapcsolva van, az érkező üzenetek eredeti nyelven maradnak, és a fordítás nem aktiválódik.",
  "chat_translate.setting.show_original": "Mutassa meg az eredeti változatot",
  "chat_translate.setting.show_original.tooltip": "Mutassa meg az eredeti üzenetet a fordítás mellett.",
+ "chat_translate.setting.show_echo": "Mutassa meg a fordítást",
+ "chat_translate.setting.show_echo.tooltip": "A mód helyi \"eredeti → fordított\" sorát megjelenítve, ha a `/translate` parancsot használod.",
  "chat_translate.setting.send_language": "Fordítás",
  "chat_translate.setting.send_language.tooltip": "Az a nyelv, amelyben a /translate üzeneteket küld.",
  "chat_translate.setting.read_language": "Olvassuk",

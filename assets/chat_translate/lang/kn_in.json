@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "ಅನುಮತಿಸಿ",
+ "chat_translate.setting.enabled.tooltip": "ಈ ಮೋಡ್‌ನ ಮುಖ್ಯ ಸ್ವಿಚ್. ಇದು ಆಫ್ ಆಗಿರುವಾಗ, ಬರುವ ಸಂದೇಶಗಳು ಅವುಗಳ ಮೂಲ ಭಾಷೆಯಲ್ಲಿಯೇ ಇರುತ್ತವೆ ಮತ್ತು /translate ಎಂಬುದು ನಿಷ್ಕ್ರಿಯವಾಗಿರುತ್ತದೆ.",
  "chat_translate.setting.show_original": "ಅಡಚೆ",
  "chat_translate.setting.show_original.tooltip": "ಅಪರಿಚಿತ ಸಂದೇಶವನ್ನು, ಅದರ ಅನುವಾದದೊಂದಿಗೆ ಪ್ರಸ್ತುತಪಡಿಸಿ.",
+ "chat_translate.setting.show_echo": "ಈ ಅನುವಾದವನ್ನು ತೋರಿಸು",
+ "chat_translate.setting.show_echo.tooltip": "ನೀವು `/translate` ಅನ್ನು ಬಳಸುವಾಗ, ಮೋಡ್‌ನ ಸ್ಥಳೀಯ 'ಓరిಜಿinal → ಅನುವಾದ' ಸಾಲನ್ನು ತೋರಿಸಿ.",
  "chat_translate.setting.send_language": "ಭಾಷೆಯನ್ನು ಕಳುಹಿಸಿ",
  "chat_translate.setting.send_language.tooltip": "ಅವು ಸಂದೇಶಗಳನ್ನು ಕಳುಹಿಸಲು ಬಳಸುವ ಭಾಷೆ.",
  "chat_translate.setting.read_language": "ಭಾಷೆಯನ್ನು ಓದಿ",

@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Üлге үлгеләп алыр",
+ "chat_translate.setting.enabled.tooltip": "Модульдың төҙөлөшүсе алы. Аны өҫкә күргәндә, килеүсе хабарҙар башҡа телдә ҡала һәм /translate функцияһы аҡҡа төҙөлмәй.",
  "chat_translate.setting.show_original": "Оригинал күрәте",
  "chat_translate.setting.show_original.tooltip": "Оригинал мәсләни һәм тәрҗемәни бергә күртегез.",
+ "chat_translate.setting.show_echo": "Төсел",
+ "chat_translate.setting.show_echo.tooltip": "`/translate` команданы ҡулланырҙа, модтың «оригинал → тәржемә» сызын күрһетергә.",
  "chat_translate.setting.send_language": "Язык",
  "chat_translate.setting.send_language.tooltip": "\"Әл-язы, оны /translate, хәбәрләр и җитергә куллады.\"",
  "chat_translate.setting.read_language": "Язык уҡыр",

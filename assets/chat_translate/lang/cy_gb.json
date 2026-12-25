@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Cynllunio cyfieithiad",
+ "chat_translate.setting.enabled.tooltip": "Swit swydd gyfarwydd ar gyfnod. Pan fydd, yr mesylliadau sy'n dyddio gellwn eu gweld yn y iaith penwir, a'r gwe fyddan anghoes.",
  "chat_translate.setting.show_original": "Gwefyn y gwres gyfarwydd",
  "chat_translate.setting.show_original.tooltip": "Gwneud yr arddgwn gyfarwydd ac y cyfarwyddiad yn unol.",
+ "chat_translate.setting.show_echo": "Gwefyn y cyfarwyddiad",
+ "chat_translate.setting.show_echo.tooltip": "Gwybod llinell \"oriignal → cyfieithiad\" o'r mod yn eich awditor, pan ddefnyddiwch /translate.",
  "chat_translate.setting.send_language": "Gwneud ceir",
  "chat_translate.setting.send_language.tooltip": "Llinnau sy'n defnyddio'r system i gyflwyno missiwn.",
  "chat_translate.setting.read_language": "Greadio sefyllfa",

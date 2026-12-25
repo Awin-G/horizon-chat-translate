@@ -19,8 +19,12 @@ MODEL = os.environ.get("TRANSLATE_MODEL", "translategemma:4b")
 URL = os.environ.get("TRANSLATE_URL", "http://127.0.0.1:11434/api/chat")
 
 STRINGS = {
+    "chat_translate.setting.enabled": "Enable translation",
+    "chat_translate.setting.enabled.tooltip": "Master switch for the mod. When off, incoming messages stay in their original language and /translate is disabled.",
     "chat_translate.setting.show_original": "Show original",
     "chat_translate.setting.show_original.tooltip": "Show the original message alongside the translation.",
+    "chat_translate.setting.show_echo": "Show translation echo",
+    "chat_translate.setting.show_echo.tooltip": "Show the mod's local 'original → translated' line when you use /translate.",
     "chat_translate.setting.send_language": "Send language",
     "chat_translate.setting.send_language.tooltip": "Language that /translate sends messages in.",
     "chat_translate.setting.read_language": "Read language",

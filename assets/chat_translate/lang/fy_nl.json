@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Aktivear de oersetting",
+ "chat_translate.setting.enabled.tooltip": "Hoofskerm foar it mode. As it útstut, kommende berichten bliuwe yn it oarspronjen taal en /translate is útstut.",
  "chat_translate.setting.show_original": "Toan",
  "chat_translate.setting.show_original.tooltip": "Toan de oarspronkele ferspraak by de oersetting.",
+ "chat_translate.setting.show_echo": "Toefierende oerset",
+ "chat_translate.setting.show_echo.tooltip": "Toan de lokale 'oerspronklik → oerset' regel fan it mod sjen, as jo /translate brûke.",
  "chat_translate.setting.send_language": "Stjoer taal",
  "chat_translate.setting.send_language.tooltip": "De taal yn wêr't /translate beskjed send.",
  "chat_translate.setting.read_language": "Lese taal",

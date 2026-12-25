@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "ຊ່ວຍໃຫ້ການແປ",
+ "chat_translate.setting.enabled.tooltip": "สวิตช์ຫຼັກ ຂອງການປ່ຽນ. ຖ້າปิด, ຂໍ້ຄວາມທີ່ເຂົ້າມາຈະຢູ່ໃນພາສາຕົ້ນຕໍ ແລະ ຟังก์ชัน /translate ຈະຖືກປິດ.",
  "chat_translate.setting.show_original": "ສະແດງຕົ້ນສະບັບ",
  "chat_translate.setting.show_original.tooltip": "ສະແດງຂໍ້ຄວາມຕົ້ນສະບັບ ພ້ອມທັງການແປ",
+ "chat_translate.setting.show_echo": "ສະແດງການແປ",
+ "chat_translate.setting.show_echo.tooltip": "ເວລາ ໃຊ້ /translate, ສະແດງ ບັນຫາ \"ຕົ້ນສະບັບ → ບառສະຫຼາດ\" ຂອງ module ໃຫ້ເຫັນ",
  "chat_translate.setting.send_language": "ສົ່ງ ພາສາ",
  "chat_translate.setting.send_language.tooltip": "ພາສາ ທີ່ ໃຊ້ ຮັບ ແລະ ສົ່ງຂໍ້ຄວາມ",
  "chat_translate.setting.read_language": "ອ່ານພາສາ",

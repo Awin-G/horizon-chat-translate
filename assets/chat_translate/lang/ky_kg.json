@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Трансляцияны активдештирүү",
+ "chat_translate.setting.enabled.tooltip": "Модулдун башкы тутагы. Каттарды өчүргөн учурда, аларга тар которуу мүмкүн эмес болот, жана аларга тар которуу жеңилүү эмес болот.",
  "chat_translate.setting.show_original": "Оригиналды көрсөтүү",
  "chat_translate.setting.show_original.tooltip": "Оригиналдык маалыматты жана котормону бирге көрсөтүү.",
+ "chat_translate.setting.show_echo": "Котормо эхосун көрсөтүү",
+ "chat_translate.setting.show_echo.tooltip": "Команда /translate колду, \"Оригинал → которулган\" деген басымды көрсөтүү.",
  "chat_translate.setting.send_language": "Көрсөтүү",
  "chat_translate.setting.send_language.tooltip": "Орток, чээрде маалыматтарды жөнөтүү үчүн колдонулган тил.",
  "chat_translate.setting.read_language": "Кыскала",

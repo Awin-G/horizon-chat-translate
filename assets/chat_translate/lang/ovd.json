@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Aktivera översättning",
+ "chat_translate.setting.enabled.tooltip": "Huvudströmbrytare för modulen. När den är avstängd, förblir inkommande meddelanden på sitt ursprungliga språk och översättningsfunktionen är inaktiverad.",
  "chat_translate.setting.show_original": "Visa original",
  "chat_translate.setting.show_original.tooltip": "Visa det ursprungliga meddelandet tillsammans med översättningen.",
+ "chat_translate.setting.show_echo": "Visa översättning",
+ "chat_translate.setting.show_echo.tooltip": "Visa modets lokala \"original → översatt\"-rad när du använder kommandot /translate.",
  "chat_translate.setting.send_language": "Skicka språk",
  "chat_translate.setting.send_language.tooltip": "Språket som /translate använder för att skicka meddelanden.",
  "chat_translate.setting.read_language": "Läs språk",

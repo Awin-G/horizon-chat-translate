@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "启用翻译",
+ "chat_translate.setting.enabled.tooltip": "模组总开关。关闭后，收到的消息保持原文，/translate 也不可用。",
  "chat_translate.setting.show_original": "显示原始",
  "chat_translate.setting.show_original.tooltip": "同时展示原始消息和翻译版本。",
+ "chat_translate.setting.show_echo": "显示翻译回显",
+ "chat_translate.setting.show_echo.tooltip": "使用 `/translate` 时，显示模组添加的“原文 → 译文”本地行。",
  "chat_translate.setting.send_language": "发送语言",
  "chat_translate.setting.send_language.tooltip": "/translate 使用的语言。",
  "chat_translate.setting.read_language": "阅读语言",

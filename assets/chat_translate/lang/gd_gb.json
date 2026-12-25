@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Cuir a-mach an trùnaidh",
+ "chat_translate.setting.enabled.tooltip": "còmhlan mòr airson a chleachdadh. Agus nuair a tha e air, tha na teicistean a tha a' tullaich a' gach àb, agus tha a 'translate' air deigh.",
  "chat_translate.setting.show_original": "ت Spouse",
  "chat_translate.setting.show_original.tooltip": "تُعرض رسالة أصلية разар, còmhua leis an trùnscladh.",
+ "chat_translate.setting.show_echo": "تظهر ترجمة",
+ "chat_translate.setting.show_echo.tooltip": "Agus dèidh thu /translate a chleachdadh, gabh a-mach a lìne 'oigineal → dùilte' aig a' mod.",
  "chat_translate.setting.send_language": "تارغ",
  "chat_translate.setting.send_language.tooltip": "Àit a chaill a 'Language' fiosrachaidh.",
  "chat_translate.setting.read_language": "Read leis",

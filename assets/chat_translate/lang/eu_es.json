@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Aktibatzea",
+ "chat_translate.setting.enabled.tooltip": "Sakon bat, moduaren eragilea. Eginik dagoenean, atera den mezuen hizkuntza mantentzen da, eta /translate funtzioa desaktibatzen da.",
  "chat_translate.setting.show_original": "Erakiz originala",
  "chat_translate.setting.show_original.tooltip": "Erakizten, aipatutako itzulpenarekin, ahozko mezua.",
+ "chat_translate.setting.show_echo": "Erakizendu itzuli",
+ "chat_translate.setting.show_echo.tooltip": "Eragileen lokaleko «original → itzulpena» lerroa bistaratzen duenean, /translate komandoa erabiliz.",
  "chat_translate.setting.send_language": "Bidalkatu",
  "chat_translate.setting.send_language.tooltip": "Hala, hizkuntza horretan mezuak bidatzen ditu.",
  "chat_translate.setting.read_language": "Irrezie",

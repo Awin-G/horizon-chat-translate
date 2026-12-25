@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "אפשר פראָסטן",
+ "chat_translate.setting.enabled.tooltip": "הראשוני פֿונקציע פֿיר די מאָד. ווען עס איז אָף, קומענדיגע באַריכטן בלייבן אויף די אָריגינאַלע שפראָ און /translate איז אָנשטעל.",
  "chat_translate.setting.show_original": "ווײַזן אָריגינאַל",
  "chat_translate.setting.show_original.tooltip": "הערשט די אָריגינעל מייל, יחד מיט די תרגום.",
+ "chat_translate.setting.show_echo": "וויסן",
+ "chat_translate.setting.show_echo.tooltip": "וויסן די לעיין פון די מאד, וואָס לייט \"אויריגינעל → אונטערגעטערט\", ווען זי אָפּגעוויינט ווערט מיט \"/translate\".",
  "chat_translate.setting.send_language": "שליסן שפרא",
  "chat_translate.setting.send_language.tooltip": "די שפרא, אין וואס /translate באַריכט פראָסט.",
  "chat_translate.setting.read_language": "לערנען די שפֿון",

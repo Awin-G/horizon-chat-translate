@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Omogućite prijevod",
+ "chat_translate.setting.enabled.tooltip": "Glavni prekidač za modul. Kada je isključen, primljene poruke ostaju na svom izvornom jeziku, a funkcija prevođenja je isključena.",
  "chat_translate.setting.show_original": "Pokažite izvorni tekst",
  "chat_translate.setting.show_original.tooltip": "Pokažite izvorni tekst zajedno s prijevodom.",
+ "chat_translate.setting.show_echo": "Pokažite prijevod",
+ "chat_translate.setting.show_echo.tooltip": "Pokažite lokalnu liniju \"original → prijevod\" za mod kada koristite komandu /translate.",
  "chat_translate.setting.send_language": "Pošaljite jezik",
  "chat_translate.setting.send_language.tooltip": "Jezik kojim /translate šalje poruke.",
  "chat_translate.setting.read_language": "Pročitajte jezik",

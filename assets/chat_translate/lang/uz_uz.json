@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Транслигани амалга оширишни талаб қилиш",
+ "chat_translate.setting.enabled.tooltip": "Асосий тугма. Агар тугма олиб қўйилган бўлса, кирадиган хабарлар ўз истиқоматида қолган ва /translate функцияси ишламайди.",
  "chat_translate.setting.show_original": "Оригинални кўрсатинг",
  "chat_translate.setting.show_original.tooltip": "Оригинал хабарни, шунингдек, таржима билан бирга кўртин.",
+ "chat_translate.setting.show_echo": "Транслиatsiyaни кўрсатинг",
+ "chat_translate.setting.show_echo.tooltip": "\"translate\" buyutganda, моднинг \"оригинал → таржима\" қаторларини кўрattin.",
  "chat_translate.setting.send_language": "Язув тили",
  "chat_translate.setting.send_language.tooltip": "Транслиatsiya қилиш учун фойдаланаётган тилга.",
  "chat_translate.setting.read_language": "Язувчиликни ўрганиш",

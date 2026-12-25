@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Уключыць пераклад",
+ "chat_translate.setting.enabled.tooltip": "Галоўны выключальнік для мадуля. Калі выключаны, ўваходныя паведамленні застаюцца на вызначанай мове, і функцыя «пераклад» не працуе.",
  "chat_translate.setting.show_original": "Паказаць арыгінальны",
  "chat_translate.setting.show_original.tooltip": "Пакажыце арыгінальны паведамленне разам з яго перакладам.",
+ "chat_translate.setting.show_echo": "Пакажыце трансляцыю эха",
+ "chat_translate.setting.show_echo.tooltip": "Пакажыце рад з мясцовай версіяй \"арыгінал → пераклад\", калі вы выкарыстоўваеце каманду /translate.",
  "chat_translate.setting.send_language": "Адправіць мову",
  "chat_translate.setting.send_language.tooltip": "Язык, якім «Translate» адпраўляе паведамленні.",
  "chat_translate.setting.read_language": "Пачытаць мову",

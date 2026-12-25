@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Aktivi la tradukon",
+ "chat_translate.setting.enabled.tooltip": "Plando por la modo. Kiam la modo estas aktiva, la alvenintaj mesajoj restas en la originala lingvo, kaj la funkcio /translate estas malaktiva.",
  "chat_translate.setting.show_original": "Montri la originalan",
  "chat_translate.setting.show_original.tooltip": "Montru la originalan mesageton kune kun la traduko.",
+ "chat_translate.setting.show_echo": "Montru la tradukon",
+ "chat_translate.setting.show_echo.tooltip": "Montru la lokan linion de la modo, kiu indikas \"originalo → traduko\", kiam vi uzas la komandon /translate.",
  "chat_translate.setting.send_language": "Sendu lingvon",
  "chat_translate.setting.send_language.tooltip": "La lingvo, en kiu /translate sendas mesajojn.",
  "chat_translate.setting.read_language": "Legu la lingvon",

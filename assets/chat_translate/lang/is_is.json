@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Aktivera þýðingu",
+ "chat_translate.setting.enabled.tooltip": "Hlutlaus ávirki fyrir móðurnetinn. Þegar það er í laus, þegar nýtt skilaboð kemur, þá verður það í upprunalegu tungumáli og „/translate“ verður úr.",
  "chat_translate.setting.show_original": "Sýna upprunalega",
  "chat_translate.setting.show_original.tooltip": "Kynntu upprunalegu skilaboðinu ásamt því, sem er það í íslensku.",
+ "chat_translate.setting.show_echo": "Sýna útlínur",
+ "chat_translate.setting.show_echo.tooltip": "Sýnaðu línu í modinu sem sýnir „óreynd → þýðing“, þegar þú notar /translate.",
  "chat_translate.setting.send_language": "Sendi tungu",
  "chat_translate.setting.send_language.tooltip": "Lýsing sem /translate sendir skilaboð í.",
  "chat_translate.setting.read_language": "Lestu í þessu máli",

@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Aktivoi guovču",
+ "chat_translate.setting.enabled.tooltip": "Pääkytkin moduulille. Kun se on päällä, tulevat viestit säilyvät alkuperäisessä kielessä ja /translate on poistettu käytöstä.",
  "chat_translate.setting.show_original": "Näytä alku",
  "chat_translate.setting.show_original.tooltip": "Esitää alkuperäinen viesti yhdessä käännöksen toisessa",
+ "chat_translate.setting.show_echo": "Näytä käännös",
+ "chat_translate.setting.show_echo.tooltip": "Näytä muokkaan paikallinen 'alkuperäinen → käännös' rivi, kun käytät /translate.",
  "chat_translate.setting.send_language": "lähetá",
  "chat_translate.setting.send_language.tooltip": "Kieli, mi lea käytetty viestojen lähettämiseen.",
  "chat_translate.setting.read_language": "Lue",

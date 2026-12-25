@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Activează traducerea",
+ "chat_translate.setting.enabled.tooltip": "Comutator principal pentru modul. Când este dezactivat, mesajele primite rămân în limba originală și funcția de traducere este oprită.",
  "chat_translate.setting.show_original": "Afișează original",
  "chat_translate.setting.show_original.tooltip": "Prezentați mesajul original alături de traducere.",
+ "chat_translate.setting.show_echo": "Arată traducerea",
+ "chat_translate.setting.show_echo.tooltip": "Afișa linia locală a mod-ului, care indică „original → tradus”, atunci când folosești comanda /translate.",
  "chat_translate.setting.send_language": "Trimiteți limba",
  "chat_translate.setting.send_language.tooltip": "Limbajul în care aplicația /translate trimite mesaje.",
  "chat_translate.setting.read_language": "Înțelegeți limba",

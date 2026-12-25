@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Kích hoạt dịch thuật",
+ "chat_translate.setting.enabled.tooltip": "Công tắc chính cho chế độ. Khi tắt, các tin nhắn đến vẫn giữ nguyên ngôn ngữ gốc và chức năng dịch thuật bị vô hiệu hóa.",
  "chat_translate.setting.show_original": "Hiển thị bản gốc",
  "chat_translate.setting.show_original.tooltip": "Hiển thị bản gốc cùng với bản dịch.",
+ "chat_translate.setting.show_echo": "Hiển thị bản dịch",
+ "chat_translate.setting.show_echo.tooltip": "Hiển thị dòng \"bản gốc → bản dịch\" cục bộ của mod khi bạn sử dụng lệnh /translate.",
  "chat_translate.setting.send_language": "Gửi ngôn ngữ",
  "chat_translate.setting.send_language.tooltip": "Ngôn ngữ mà /translate sử dụng để gửi thông điệp.",
  "chat_translate.setting.read_language": "Đọc ngôn ngữ",

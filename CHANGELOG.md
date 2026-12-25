@@ -1,5 +1,45 @@
 # Changelog
 
+## 0.1.1 — 2026-12-25
+
+### Features
+
+- **New master switch: Enable translation**, default **ON**, at the top of **Options > Mods >
+  Chat Translate > Config**. When off, incoming chat is left in its original language, no
+  translation requests are made, and `/translate` reports that Chat Translate is off instead
+  of sending.
+- **New setting: Show translation echo**, default **OFF**, in **Options > Mods > Chat
+  Translate > Config**. `/translate` still sends the translated message and the server's
+  normal chat echo appears; turn this on to also show the mod's local
+  `[translate] original → translated` line.
+- **Show original is now separate from the `/translate` echo.** It still controls whether
+  incoming messages show the original alongside the translation; it no longer controls
+  whether `/translate` adds a local echo line.
+- **145 language files** include the new setting label and tooltip. The German, Simplified
+  Chinese, Traditional Chinese, Korean, Serbian, Somali and Kyrgyz labels/tooltips were
+  corrected by hand after the local machine-translation pass.
+
+### Documentation and packaging
+
+- README documents the new setting, the default, the GitHub release install path and the
+  source-archive caveat: use the repository or release URL, not a commit/tree URL, because
+  the launcher's source packer does not carry `uses.json`.
+- Settings and mod-list screenshots updated; an echo-off screenshot was added.
+- `NOTICE` and the registry submission kit are unchanged in scope; the registry entry gains
+  a 0.1.1 version block and keeps 0.1.0 for history.
+
+### Verification
+
+- `cargo test`: 7 passed, 1 ignored (the live API test needs a local endpoint).
+- `python3 tools/verify_langs.py`: 145 language files pass with the new keys.
+- `cargo horizon-mod build` and `check`: package passes.
+- `cargo horizon-mod fits` against `ee172b7` and `0342a42`: both fit.
+- Two offscreen clients + local offline dedicated server, 26.4.1 (`0342a42`): default echo
+  off shows only the server's normal chat echo; Show translation echo on adds the local
+  `[translate]` line; Show original still controls incoming messages.
+- Package: **451,897 bytes**, SHA-256
+  `a6ac2d1ec83978b450bf59f6ba530a66a8d23a814b426b56dd74ebc0e46865d0`.
+
 ## 0.1.0 — 2026-12-25
 
 First packaged release.

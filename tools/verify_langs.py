@@ -8,8 +8,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = json.load(open(os.path.join(ROOT, "tools", "languages.json"), encoding="utf-8"))
 LANG_DIR = os.path.join(ROOT, "assets", "chat_translate", "lang")
 KEYS = {
+    "chat_translate.setting.enabled",
+    "chat_translate.setting.enabled.tooltip",
     "chat_translate.setting.show_original",
     "chat_translate.setting.show_original.tooltip",
+    "chat_translate.setting.show_echo",
+    "chat_translate.setting.show_echo.tooltip",
     "chat_translate.setting.send_language",
     "chat_translate.setting.send_language.tooltip",
     "chat_translate.setting.read_language",

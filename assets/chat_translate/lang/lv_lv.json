@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Ievērojiet tulkošanu",
+ "chat_translate.setting.enabled.tooltip": "Galvenais slēdzi, lai atspēnotu režimu. Kad režims ir izslēgts, ievedotās ziņas paliek oriģinālajā valodā, un funkcija \"translate\" ir atspēta.",
  "chat_translate.setting.show_original": "Rādīt oriģinālo",
  "chat_translate.setting.show_original.tooltip": "Rādiet oriģinālo vēstuli kopā ar tās tulkojumu.",
+ "chat_translate.setting.show_echo": "Rādīt tulkoto tekstu",
+ "chat_translate.setting.show_echo.tooltip": "Rādiet modu lokālo \"Oriģināls → Tulkojums\" rindu, kad izmantojat komandu `/translate`.",
  "chat_translate.setting.send_language": "Nosūtīt valodu",
  "chat_translate.setting.send_language.tooltip": "Valoda, ko /translate izmanto, lai nosūtītu ziņojus.",
  "chat_translate.setting.read_language": "Izlasiet valodu",

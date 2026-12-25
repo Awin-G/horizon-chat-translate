@@ -49,7 +49,7 @@ enum Pending {
     Outgoing {
         tag: String,
         original: String,
-        show_original: bool,
+        show_echo: bool,
     },
 }
 
@@ -216,11 +216,11 @@ fn apply_result(host: &mut dyn ClientHost, result: TranslationResult) {
         Pending::Outgoing {
             tag,
             original,
-            show_original,
+            show_echo,
         } => match result.result {
             Ok(translated) => match host.send_chat(&translated) {
                 Ok(()) => {
-                    if show_original {
+                    if show_echo {
                         let line = format!("[translate] {original} → {translated}");
                         let _ = host.chat_line_tagged(&tag, Text::literal(line));
                     }
@@ -254,12 +254,20 @@ impl Hooks for ChatTranslate {
             .collect();
 
         let _ = registrar.register_setting(
+            SettingSpec::toggle("enabled", "chat_translate.setting.enabled", true)
+                .tooltip("chat_translate.setting.enabled.tooltip"),
+        );
+        let _ = registrar.register_setting(
             SettingSpec::toggle(
                 "show_original",
                 "chat_translate.setting.show_original",
                 true,
             )
             .tooltip("chat_translate.setting.show_original.tooltip"),
+        );
+        let _ = registrar.register_setting(
+            SettingSpec::toggle("show_echo", "chat_translate.setting.show_echo", false)
+                .tooltip("chat_translate.setting.show_echo.tooltip"),
         );
         let _ = registrar.register_setting(
             SettingSpec::choice(
@@ -310,6 +318,10 @@ impl Hooks for ChatTranslate {
         if invocation.literals.first().map(String::as_str) != Some("translate") {
             return Flow::Continue;
         }
+        if !host.setting_bool("enabled").unwrap_or(true) {
+            let _ = host.chat_line(Text::literal("[chat_translate] Chat Translate is off."));
+            return Flow::Cancel;
+        }
         let Some(CommandArgumentValue::String(message)) = invocation.argument("message") else {
             return Flow::Continue;
         };
@@ -321,13 +333,13 @@ impl Hooks for ChatTranslate {
         let target = send_target(&*host);
         let model = model_id(&*host);
         let tag = next_tag();
-        let show_original = host.setting_bool("show_original").unwrap_or(true);
+        let show_echo = host.setting_bool("show_echo").unwrap_or(false);
         pending().lock().unwrap().insert(
             tag.clone(),
             Pending::Outgoing {
                 tag: tag.clone(),
                 original: message.to_owned(),
-                show_original,
+                show_echo,
             },
         );
         spawn_translate(tag, message.to_owned(), target, model);
@@ -339,6 +351,9 @@ impl Hooks for ChatTranslate {
         host: &mut dyn ClientHost,
         event: &mut ClientChatReceivedEvent<'_>,
     ) -> Flow {
+        if !host.setting_bool("enabled").unwrap_or(true) {
+            return Flow::Continue;
+        }
         if event.overlay || event.cancelled {
             return Flow::Continue;
         }
@@ -407,6 +422,10 @@ impl Hooks for ChatTranslate {
             let receiver = channel().rx.lock().unwrap();
             receiver.try_iter().collect()
         };
+        if !host.setting_bool("enabled").unwrap_or(true) {
+            pending().lock().unwrap().clear();
+            return;
+        }
         for result in results {
             apply_result(host, result);
         }

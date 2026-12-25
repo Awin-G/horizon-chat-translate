@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Povolit překlad",
+ "chat_translate.setting.enabled.tooltip": "Hlavní přepínač pro modul. Pokud je vypnutý, příchozí zprávy zůstávají ve svém původním jazyce a funkce /translate je deaktivována.",
  "chat_translate.setting.show_original": "Zobrazit původní",
  "chat_translate.setting.show_original.tooltip": "Zobrazte původní zprávu spolu s jejím překladem.",
+ "chat_translate.setting.show_echo": "Zobrazit překlad",
+ "chat_translate.setting.show_echo.tooltip": "Zobrazte místní řádek modifikace, který ukazuje původní verzi a její překlad, když použijete příkaz /translate.",
  "chat_translate.setting.send_language": "Zaslat jazyk",
  "chat_translate.setting.send_language.tooltip": "Jazyk, ve kterém služba /translate posílá zprávy.",
  "chat_translate.setting.read_language": "Čtěte jazyk",

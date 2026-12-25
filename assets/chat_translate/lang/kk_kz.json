@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Транслацияны жүктеу",
+ "chat_translate.setting.enabled.tooltip": "Жабқыш түгеру. Жабқыш өшілгенде, келген хабарлар өздерінің түрінде қалады және /translate функциясы жұмыс істей бермейді.",
  "chat_translate.setting.show_original": "Оригиналды көрсету",
  "chat_translate.setting.show_original.tooltip": "Оригиналды және тілді бірге көрсетіңіз.",
+ "chat_translate.setting.show_echo": "Төсінді көрсету",
+ "chat_translate.setting.show_echo.tooltip": "«/translate» амалын қолданғанда, модиннің «алынған → аударған» тізбегін көрсетіңіз.",
  "chat_translate.setting.send_language": "Қолдану тілі",
  "chat_translate.setting.send_language.tooltip": "Ағылшын тілі, оның арқылы хабарлар жіберіледі.",
  "chat_translate.setting.read_language": "Қолдану",

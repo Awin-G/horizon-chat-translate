@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Aaktyvinkite vertimą",
+ "chat_translate.setting.enabled.tooltip": "Pagrindinis jungiklis, skirtas režisui. Kai išjungtas, nauji pranešimai išlieka originalioje kalboje, o funkcija „/translate“ yra išjungta.",
  "chat_translate.setting.show_original": "Parodyti originalą",
  "chat_translate.setting.show_original.tooltip": "Pateikiama originali pranešimo turinio ir jo vertimo versija.",
+ "chat_translate.setting.show_echo": "Parodykite atgarsą",
+ "chat_translate.setting.show_echo.tooltip": "Parodykite mod'o vietinį „Originalas → Vertimas“ įrašą, kai naudojate komandą /translate.",
  "chat_translate.setting.send_language": "Siųstina kalba",
  "chat_translate.setting.send_language.tooltip": "Kalba, kuria „Translate“ siunčia pranešimus.",
  "chat_translate.setting.read_language": "Sužinokite kalbą",

@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "सक्षम करा",
+ "chat_translate.setting.enabled.tooltip": "สวิตช์หลักสำหรับโหมด. เมื่อปิด, ข้อความที่เข้ามา จะยังคงอยู่ในภาษาเดิม และ /translate จะถูกปิด.",
  "chat_translate.setting.show_original": "दर्किन",
  "chat_translate.setting.show_original.tooltip": "दर्‍‍ल सन्देश आसाथ अनुवादను देखा।",
+ "chat_translate.setting.show_echo": "दर्ता",
+ "chat_translate.setting.show_echo.tooltip": "న δείξ τὴν 'मूळ → అనువదিত' வரிৰ পৰা, যি Mod ले ব্যৱহাৰ কৰাৰ সময়मा, कहिले तपाईं /translate ব্যৱহাৰ কৰাৰ।",
  "chat_translate.setting.send_language": "పంప భాష",
  "chat_translate.setting.send_language.tooltip": "भाषा چې /translate प्रयोग गर्नका लागि सन्देशहरू पठाउँछ।",
  "chat_translate.setting.read_language": "पढ़",

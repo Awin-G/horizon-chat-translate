@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Activar la traducció",
+ "chat_translate.setting.enabled.tooltip": "Interrupteur principal per al mòdul. Quan estigui desactivat, els missatges entrants romanen en la seva llengua original i la funció /translate està desactivada.",
  "chat_translate.setting.show_original": "Mostrar l'original",
  "chat_translate.setting.show_original.tooltip": "Mostra el missatge original juntament amb la traducció.",
+ "chat_translate.setting.show_echo": "Mostrar la traducció",
+ "chat_translate.setting.show_echo.tooltip": "Mostra la línia local del mòd \"original → tradut\" quan utilitzes /translate.",
  "chat_translate.setting.send_language": "Enviau la lenga",
  "chat_translate.setting.send_language.tooltip": "La lenga en la qual /translate envia missatges.",
  "chat_translate.setting.read_language": "Llegir la lenga",

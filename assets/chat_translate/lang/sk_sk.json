@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Aktivujte preklad",
+ "chat_translate.setting.enabled.tooltip": "Hlavný prepínač pre modul. Keď je vypnutý, prichádzajúce správy zostávajú v pôvodnom jazyku a funkcia /translate je vypnutá.",
  "chat_translate.setting.show_original": "Zobrať pôvodnú verziu",
  "chat_translate.setting.show_original.tooltip": "Zobrazte pôvodnú správu spolu s jej prekladom.",
+ "chat_translate.setting.show_echo": "Zobrazte preklad",
+ "chat_translate.setting.show_echo.tooltip": "Zobrazte riadok s miestnou verziou \"originálny → preložený\" pre daný mod, keď používate príkaz /translate.",
  "chat_translate.setting.send_language": "Pošlite jazyk",
  "chat_translate.setting.send_language.tooltip": "Jazyk, ktorým /translate posiela správy.",
  "chat_translate.setting.read_language": "Čítanie jazyka",

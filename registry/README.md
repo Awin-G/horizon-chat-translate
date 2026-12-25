@@ -6,14 +6,14 @@ Files for a future pull request to `horizon-rust/horizon-mods`:
 |---|---|
 | `mods/chat_translate.toml.txt` | `mods/chat_translate.toml` |
 | `icons/chat_translate.png` | `icons/chat_translate.png` |
-| `screenshots/chat_translate/01..05-*.jpg` | `screenshots/chat_translate/01..05-*.jpg` |
+| `screenshots/chat_translate/01..06-*.jpg` | `screenshots/chat_translate/01..06-*.jpg` |
 | `pr-body.md` | Pull request description |
 
-The entry's `sha256` and the PR body match the **`v0.1.0`** release asset
-`chat_translate-0.1.0.hmod` (**426,131 bytes**, SHA-256
-`2f4b520290620912117dcf96ae2cb2dcaadba9d3d5394465d9c34226e6b35564`). `v0.1.0` is
-tagged and the release asset is published; the release workflow built it from the
-tag. The build is deterministic and `cargo horizon-mod check` passes on it.
+The entry's current `sha256` and the PR body match the **`v0.1.1`** release asset
+`chat_translate-0.1.1.hmod` (**451,897 bytes**, SHA-256
+`a6ac2d1ec83978b450bf59f6ba530a66a8d23a814b426b56dd74ebc0e46865d0`). The entry also
+keeps the `0.1.0` version block for history (`chat_translate-0.1.0.hmod`, SHA-256
+`2f4b520290620912117dcf96ae2cb2dcaadba9d3d5394465d9c34226e6b35564`).
 
 No registry pull request has been opened yet. This kit is prepared for review and
 for the later submission after the project has had its review passes.
@@ -22,8 +22,8 @@ for the later submission after the project has had its review passes.
 
 The release asset is the supported GitHub install path. Use the repository URL
 `https://github.com/Awin-G/horizon-chat-translate` (or its
-`.../releases/tag/v0.1.0` URL): the launcher resolves the latest release and
-installs `chat_translate-0.1.0.hmod`, which carries `uses.json`.
+`.../releases/tag/v0.1.1` URL): the launcher resolves the latest release and
+installs `chat_translate-0.1.1.hmod`, which carries `uses.json`.
 
 Do **not** use a commit or branch URL for an API-only native mod. With no release
 asset, the launcher downloads the source archive and packs it itself; that source
@@ -45,12 +45,15 @@ switch to the release asset.
   or game-code tables. The 145 language files are the mod's own UI strings.
 - **No bundled model/server:** TranslateGemma, Ollama, LM Studio, vLLM and other
   models/servers are external projects; the README and NOTICE say so.
+- **Settings:** Enable translation (master switch, default On), Show original
+  (default On), Show translation echo (default Off), Send language, Read language
+  and Translation model.
 - **Privacy:** message text goes to the endpoint the player configures; the default
   is `127.0.0.1:11434`. No API key or configured remote endpoint is in the package;
   the default localhost URL is built into the code.
 - **Limitations:** OpenAI-compatible chat-completions APIs only, `http://` only, no
   bundled model/server, no per-server toggle or custom prompt.
-- **Screenshots:** five 1280×720 JPEGs, 112–176 KB each, captured in a local Horizon
+- **Screenshots:** six 1280×720 JPEGs, 90–166 KB each, captured in a local Horizon
   test world with a local offline dedicated server. In-game imagery belongs to its
   respective authors.
 
@@ -82,12 +85,13 @@ switch to the release asset.
 
 | File | Content |
 |---|---|
-| `01-settings.jpg` | Options > Mods > Chat Translate > Config: Show original, Send language, Read language, Translation model. |
+| `01-settings.jpg` | Options > Mods > Chat Translate > Config: Enable translation, Show original, Show translation echo, Send language, Read language, Translation model. |
 | `02-mods-page.jpg` | The mod in Horizon's native mod list (icon, license, authors, description). |
 | `03-chat-fr-en.jpg` | A French chat line with the original and the English translation. |
-| `04-translate-zh-en.jpg` | `/translate 你好，世界！` locally echoed and sent as `Hello, world!`. |
+| `04-translate-zh-en.jpg` | `/translate 你好，世界！` with Show translation echo on: the local `[translate]` line and the server's `Hello, world!` echo. |
 | `05-server-say.jpg` | A server `/say` announcement translated to `Host: Hello everyone!`. |
+| `06-translate-echo-off.jpg` | `/translate 晚安` with the default echo off: only the server's `Good night` echo. |
 
-All five are copies of the repository `screenshots/` files. The test server was
+All six are copies of the repository `screenshots/` files. The test server was
 `online-mode=false` on `127.0.0.1:25575`; the screenshots contain no API key or
 endpoint.

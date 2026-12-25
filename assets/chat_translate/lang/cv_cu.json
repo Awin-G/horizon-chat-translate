@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Трансляцине мĕнçĕ",
+ "chat_translate.setting.enabled.tooltip": "Модульăнă баш переключатель. Онта выклăнă, входячи месседжлар оригинальă шуачăнче каланă, та «перевод» функция выклăнă.",
  "chat_translate.setting.show_original": "Оригиналă куçарару",
  "chat_translate.setting.show_original.tooltip": "Оригиналă выляма çапла çапла переводы çыласа",
+ "chat_translate.setting.show_echo": "Транслировать",
+ "chat_translate.setting.show_echo.tooltip": "«/translate» командинă вылама, модинăн «оригинал → переведён» строкă вытăнă.",
  "chat_translate.setting.send_language": "Тыл яра",
  "chat_translate.setting.send_language.tooltip": "Тыл, в каря, сообщения.",
  "chat_translate.setting.read_language": "Чыла",

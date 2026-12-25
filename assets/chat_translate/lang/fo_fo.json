@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Aktivera oversettning",
+ "chat_translate.setting.enabled.tooltip": "Huvudbryggja fyrir móðurin. Når den er av, vil innkomandi meldingar vera í sitt opprinnilega språk og /translate vil vera deaktivert.",
  "chat_translate.setting.show_original": "Vis upp",
  "chat_translate.setting.show_original.tooltip": "Vis orígginsembod saman við oversetningina.",
+ "chat_translate.setting.show_echo": "Vis overføring",
+ "chat_translate.setting.show_echo.tooltip": "Vis linjan í mod-en, som viser «opphavleg → oversett», når du brukar /translate.",
  "chat_translate.setting.send_language": "Send språk",
  "chat_translate.setting.send_language.tooltip": "Språket som /translate brukar til at senda meldings í.",
  "chat_translate.setting.read_language": "Lesa",

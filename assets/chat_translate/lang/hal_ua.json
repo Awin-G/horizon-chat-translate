@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Увімкнути переклад",
+ "chat_translate.setting.enabled.tooltip": "Основний перемикач для модуля. Коли вимкнено, отримані повідомлення залишаються в оригінальній мові, а функція перекладу вимкнена.",
  "chat_translate.setting.show_original": "Показати оригінал",
  "chat_translate.setting.show_original.tooltip": "Покажіть оригінальне повідомлення разом із перекладом.",
+ "chat_translate.setting.show_echo": "Покажіть переклад",
+ "chat_translate.setting.show_echo.tooltip": "Покажіть місцеву лінію \"оригінал → переклад\" для модуля, коли ви використовуєте команду /translate.",
  "chat_translate.setting.send_language": "Надіслати мову",
  "chat_translate.setting.send_language.tooltip": "Мова, якою служба перекладу надсилає повідомлення.",
  "chat_translate.setting.read_language": "Вивчення мови",

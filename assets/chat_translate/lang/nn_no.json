@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Aktiver oversettelse",
+ "chat_translate.setting.enabled.tooltip": "Hovedbryter for modusen. Når den er av, vil innkommande meldings bli halde att i originalspråket, og /translate-funksjonen vil vere deaktivert.",
  "chat_translate.setting.show_original": "Vis original",
  "chat_translate.setting.show_original.tooltip": "Vis det opprinnelige meldingen ved sidan av oversettelsen.",
+ "chat_translate.setting.show_echo": "Vis oversettelse",
+ "chat_translate.setting.show_echo.tooltip": "Vis linja «original → oversett» frå mod-en når du brukar /translate.",
  "chat_translate.setting.send_language": "Send språk",
  "chat_translate.setting.send_language.tooltip": "Språket som /translate brukar til å sende meldinger i.",
  "chat_translate.setting.read_language": "Les språk",

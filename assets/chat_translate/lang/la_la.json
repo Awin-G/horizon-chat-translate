@@ -1,6 +1,10 @@
 {
+ "chat_translate.setting.enabled": "Permitte traductio",
+ "chat_translate.setting.enabled.tooltip": "Interruttore principalis pro modo. Cum est in statu \"off\", mensae advenientes manent in lingua originali et /translate est desactivatum.",
  "chat_translate.setting.show_original": "Ostende exemplum originale",
  "chat_translate.setting.show_original.tooltip": "Ostende nuntium originale, in consilio cum translatione.",
+ "chat_translate.setting.show_echo": "Demonstrare sonum",
+ "chat_translate.setting.show_echo.tooltip": "Ostende linem \"original → interpretatio\" quod modum specificat, dum /translate adhiberes.",
  "chat_translate.setting.send_language": "Transmite lingua",
  "chat_translate.setting.send_language.tooltip": "Lingua in quam /translate mittit nuntia.",
  "chat_translate.setting.read_language": "Legere linguam",
