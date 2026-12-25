@@ -1,0 +1,10 @@
+/target/
+/.horizon/
+/review/
+
+__pycache__/
+/uses.generated.json
+/package-files.txt
+/*.hmod
+/*.hmod.sha256
+.DS_Store

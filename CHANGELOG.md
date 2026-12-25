@@ -1,0 +1,76 @@
+# Changelog
+
+## 0.1.0 — 2026-12-25
+
+First packaged release.
+
+### Features
+
+- **Client-only native mod** for Horizon 26.3, pinned to `c666da0ce8ba97d5542e9d321d40f9df10455e29`
+  with Mixins `e59da9094f0c2fdda6c627fe9eff22dec6a906f0`. Uses only the public mod API;
+  no mixins, modules or game internals.
+- **`/translate <message>`** client command: translates into the Send language (English by
+  default) and sends the result as ordinary chat. Works in single-player, LAN, a Horizon
+  dedicated server and a server without the mod.
+- **Incoming chat translation**: player chat, server `/say` announcements and other server
+  chat lines are translated into the Read language (interface language by default). Player
+  names, click/hover components and the original formatting are preserved.
+- **Server `/say` announcements** are translated for the receiving player and for the player
+  who sent them. Ordinary chat from the local player is not translated back.
+- **Join/leave lines** (`multiplayer.player.*`) are left to Horizon's own localization and
+  are not translated again.
+- **Show original** setting: on by default (original + translation); off replaces the body in
+  place. A failed or empty translation falls back to the original.
+- **Worker-thread requests**: the client tick only collects finished results and never waits
+  on the API.
+- **Four settings** in the native settings page, **Options > Mods > Chat Translate > Config**:
+  Show original, Send language, Read language and Translation model.
+- **145 Minecraft languages** in the chooser, with original UI label/tooltip language files
+  for all of them. Language names are native names.
+- **OpenAI-compatible API** with default `http://127.0.0.1:11434/v1`; endpoint and optional
+  key come from `OPENAI_BASE_URL` / `OPENAI_API_BASE` and `OPENAI_API_KEY`. No config file and
+  no bundled key.
+- **Built-in model choices**: `translategemma:4b` (default), `translategemma:12b`,
+  `aya-expanse:8b`, `qwen3.5:9b`.
+- **Cross-version fit**: `cargo horizon-mod fits` reports `ee172b7` (2026-12-24) and
+  `0342a42` (2026-12-25) fit the single `c666da0` package; the launcher recompiles the source
+  against the build being played.
+
+### Packaging and documentation
+
+- README with screenshots, settings, environment variables, model choices, language
+  fallbacks, compatibility, install steps, privacy notes and known limitations.
+- `NOTICE` with third-party model/server credits, language-text provenance and contact
+  information. `LICENSE` is MIT.
+- Registry submission kit in `registry/`: `mods/chat_translate.toml.txt`,
+  `icons/chat_translate.png`, five 1280x720 screenshots and `pr-body.md`.
+- CI checks language files, `cargo fmt`, `cargo clippy`, `cargo test`, the pinned SDK,
+  package build/check and the `uses.json` project-root copy. The release workflow builds
+  `chat_translate-0.1.0.hmod` from the tag and publishes it with a SHA-256 file.
+
+### Verification
+
+- `cargo test`: 7 passed, 1 ignored (the live API test needs a local endpoint).
+- `python3 tools/verify_langs.py`: 145 language files pass.
+- `cargo horizon-mod build` and `cargo horizon-mod check`: package passes.
+- `cargo horizon-mod fits` against `ee172b7` and `0342a42`: both fit.
+- **In-game, 26.4.1 (`0342a42`), two offscreen clients + local offline dedicated server:**
+  settings page, French→English incoming translation, `/translate 你好，世界！`→`Hello, world!`,
+  Send language set to 简体中文 (`大家好`), Read language set to 简体中文
+  (`晚上好，朋友们`), Show original off, server `/say` announcement translated for sender and
+  receiver, own ordinary chat not translated, join/leave not duplicated.
+- Screenshots are five 1280x720 JPEGs captured in the local test world.
+
+### Known limitations
+
+- OpenAI-compatible chat-completions APIs only; traditional MT APIs (for example MyMemory)
+  are not supported in v1.
+- `http://` endpoints only; use a local server or a local HTTP reverse proxy for TLS.
+- The mod does not bundle, download, start or manage Ollama or any model.
+- Translation quality, including the UI label translations, is the model's; not reviewed by
+  native speakers.
+- Message text goes to the configured endpoint. The default local Ollama keeps it on the same
+  machine; a remote endpoint receives it.
+- No per-server toggle and no custom prompt setting in v1.
+- Some client-localized system lines other than `multiplayer.player.*` can still receive a
+  paraphrase when already in the target language.

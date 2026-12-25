@@ -1,0 +1,76 @@
+# Registry submission kit
+
+Files for a future pull request to `horizon-rust/horizon-mods`:
+
+| File | Destination in the registry PR |
+|---|---|
+| `mods/chat_translate.toml.txt` | `mods/chat_translate.toml` |
+| `icons/chat_translate.png` | `icons/chat_translate.png` |
+| `screenshots/chat_translate/01..05-*.jpg` | `screenshots/chat_translate/01..05-*.jpg` |
+| `pr-body.md` | Pull request description |
+
+The entry's `sha256` and the PR body match the **`v0.1.0`** release asset
+`chat_translate-0.1.0.hmod` (**426,076 bytes**, SHA-256
+`bac19b26004d9332fad40d93a523980276f22171b3ae7d90f0a1daf3b7cbe84c`). The release
+workflow builds the package from the `v0.1.0` tag; the exact build is deterministic
+and `cargo horizon-mod check` passes on it.
+
+No registry pull request has been opened yet. This kit is prepared for review and
+for the later submission after the project has had its review passes.
+
+## What the entry says
+
+- **Kind:** `native-mod`, source-only; `game = "26.3"`, package pinned to Horizon
+  `c666da0ce8ba97d5542e9d321d40f9df10455e29` and Mixins
+  `e59da9094f0c2fdda6c627fe9eff22dec6a906f0`.
+- **Side:** `client`; no server install, no join-time mod check. The mod talks to an
+  OpenAI-compatible API configured by the player, defaulting to local Ollama.
+- **No bundled data:** no Minecraft/Mojang jars, assets, language files, world data
+  or game-code tables. The 145 language files are the mod's own UI strings.
+- **No bundled model/server:** TranslateGemma, Ollama, LM Studio, vLLM and other
+  models/servers are external projects; the README and NOTICE say so.
+- **Privacy:** message text goes to the endpoint the player configures; the default
+  is `127.0.0.1:11434`. No API key or endpoint is in the package.
+- **Limitations:** OpenAI-compatible chat-completions APIs only, `http://` only, no
+  bundled model/server, no per-server toggle or custom prompt.
+- **Screenshots:** five 1280×720 JPEGs, 112–176 KB each, captured in a local Horizon
+  test world with a local offline dedicated server. In-game imagery belongs to its
+  respective authors.
+
+## Policy notes for reviewers
+
+- **Original mod, not a port or translation.** The Rust code is original work by
+  Awin-G. No upstream mod code, assets or language text is included. The name and
+  icon are original.
+- **No Mojang data.** The mod's UI translations are original AI-assisted text; the
+  package contains no Minecraft language file, asset, data-pack file or jar.
+- **External API is opt-in.** The player supplies the endpoint/key through the
+  environment. The default Ollama endpoint is local; a remote endpoint receives the
+  message text. The key is sent only when non-empty and is never logged.
+- **Source-only native package.** The registry check may inspect it without
+  compiling; the launcher compiles it against the exact signed SDK when the player
+  installs it. `uses.json` is included in the package and kept in the project root
+  for the launcher's `native-build`.
+- **No server-side code.** The package is `side = "client"`; nothing is executed on
+  a server and no server content is required.
+- **AI-assisted UI translations.** The 145 language files are machine-generated
+  (local `translategemma:4b` for translation of the mod's own labels) and not
+  reviewed by native speakers; the README and entry say so. Corrections are welcome.
+- **Verification limits.** In-game testing covered 26.4.1 (`0342a42`) with two
+  clients, a local offline dedicated server and the default model. The other three
+  model choices and remote/TLS endpoints were not separately tested; the README
+  and entry list the known limitations.
+
+## Screenshots
+
+| File | Content |
+|---|---|
+| `01-settings.jpg` | Options > Mods > Chat Translate > Config: Show original, Send language, Read language, Translation model. |
+| `02-mods-page.jpg` | The mod in Horizon's native mod list (icon, license, authors, description). |
+| `03-chat-fr-en.jpg` | A French chat line with the original and the English translation. |
+| `04-translate-zh-en.jpg` | `/translate 你好，世界！` locally echoed and sent as `Hello, world!`. |
+| `05-server-say.jpg` | A server `/say` announcement translated to `Host: Hello everyone!`. |
+
+All five are copies of the repository `screenshots/` files. The test server was
+`online-mode=false` on `127.0.0.1:25575`; the screenshots contain no API key or
+endpoint.

@@ -1,0 +1,72 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Install cargo-horizon-mod for the pinned Horizon commit
+        run: |
+          REV="$(python3 -c 'import tomllib; print(tomllib.load(open("horizon-mod.toml", "rb"))["native"]["horizon"])')"
+          cargo install --locked --git https://github.com/horizon-rust/horizon --rev "$REV" cargo-horizon-mod
+
+      - name: Verify languages, build, check and name the package
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/verify_langs.py
+          ID="$(python3 -c 'import tomllib; print(tomllib.load(open("horizon-mod.toml", "rb"))["id"])')"
+          NAME="$(python3 -c 'import tomllib; print(tomllib.load(open("horizon-mod.toml", "rb"))["name"])')"
+          VER="$(python3 -c 'import tomllib; print(tomllib.load(open("horizon-mod.toml", "rb"))["version"])')"
+          # cargo-horizon-mod writes the source-only .hmod first and then builds a
+          # local native test library from the prebuilt SDK slices. The package
+          # does not contain that library, so a missing SDK runtime mirror must
+          # not block publishing the package that was already built.
+          if ! cargo horizon-mod build; then
+            if [ ! -f "target/horizon-mod/${ID}.hmod" ]; then
+              echo "::error::cargo horizon-mod build failed before writing the package"
+              exit 1
+            fi
+            echo "::warning::native test-library build failed (SDK runtime slice unavailable); continuing with the .hmod built above"
+          fi
+          test -f "target/horizon-mod/${ID}.hmod"
+          # The launcher's native-build reads this table from the project root.
+          unzip -p "target/horizon-mod/${ID}.hmod" uses.json > uses.generated.json
+          diff -u uses.json uses.generated.json
+          unzip -l "target/horizon-mod/${ID}.hmod" | tee package-files.txt
+          # Source-only native package: no game data, no jar and no unrelated
+          # screenshots or submission-kit files.
+          BAD_FILES="$(grep -E '(^|/)data/|\.jar$|(^|/)screenshots/|(^|/)registry/' package-files.txt || true)"
+          if [ -n "$BAD_FILES" ]; then
+            echo "::error::the package contains bundled game data, a jar or non-source files"
+            printf '%s\n' "$BAD_FILES"
+            exit 1
+          fi
+          cargo horizon-mod check "target/horizon-mod/${ID}.hmod"
+          cp "target/horizon-mod/${ID}.hmod" "${ID}-${VER}.hmod"
+          ls -l "${ID}-${VER}.hmod"
+          sha256sum "${ID}-${VER}.hmod" | tee "${ID}-${VER}.hmod.sha256"
+          echo "ASSET=${ID}-${VER}.hmod" >> "$GITHUB_ENV"
+          echo "TAG=v${VER}" >> "$GITHUB_ENV"
+          echo "TITLE=${NAME} ${VER}" >> "$GITHUB_ENV"
+
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 && gh release upload "$TAG" "$ASSET" --clobber \
+            || gh release create "$TAG" "$ASSET" --title "$TITLE" --notes-file CHANGELOG.md
+          gh release view "$TAG" --json tagName,url,assets

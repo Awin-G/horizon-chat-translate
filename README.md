@@ -1,0 +1,271 @@
+# Chat Translate
+
+Local chat translation for **Horizon 26.3**. A **client-only native mod** that works on any
+server: `/translate <message>` sends a translated chat line, and incoming chat is translated
+into your reading language through an OpenAI-compatible API.
+
+<p align="center"><img src="icon.png" width="128" alt="Chat Translate icon"></p>
+
+| | |
+|---|---|
+| Mod id | `chat_translate` |
+| Version | `0.1.0` |
+| Horizon | 26.3, native API 0.2; pinned to `c666da0ce8ba97d5542e9d321d40f9df10455e29` and Mixins `e59da9094f0c2fdda6c627fe9eff22dec6a906f0` |
+| Side | `client`; no server install, no join-time mod check |
+| Licence | MIT |
+| Source | <https://github.com/Awin-G/horizon-chat-translate> |
+
+> 中文简介：Chat Translate 是一个纯客户端聊天翻译模组。`/translate <消息>` 会先把消息翻译成
+> “发送语言”（默认英语），再作为普通聊天发出去；收到的聊天、服务端 `/say` 公告也会翻译成
+> “阅读语言”（默认跟随界面语言）。支持 145 个 Minecraft 语言，默认模型是本地
+> `translategemma:4b`，通过 OpenAI 兼容 API（默认 Ollama）调用。服务端不需要装模组；API 地址
+> 和密钥只从 `OPENAI_BASE_URL` / `OPENAI_API_KEY` 环境变量读取。
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Chat Translate settings](screenshots/01-settings.jpg) | ![Chat Translate in the mod list](screenshots/02-mods-page.jpg) |
+| Settings page: Show original, Send language, Read language and Translation model | The mod in Horizon's native mod list |
+| ![French chat translated to English](screenshots/03-chat-fr-en.jpg) | ![A /translate message being sent](screenshots/04-translate-zh-en.jpg) |
+| A French message with the original and the English translation | `/translate 你好，世界！` locally echoed as `[translate] 你好，世界！ → Hello, world!` |
+| ![A server /say message translated](screenshots/05-server-say.jpg) | |
+| A server `/say` announcement translated for the receiving player | |
+
+## What it does
+
+- **`/translate <message>`** is a client command. It translates the message into your **Send
+  language** (English by default) and sends it as ordinary chat. The server sees a normal chat
+  message, not the `/translate` command, so it works in single-player, on LAN, on a dedicated
+  server and even when the server has no Chat Translate.
+- **Incoming chat** is translated into your **Read language** (the interface language by
+  default). Player names, click/hover components and the original formatting are preserved.
+- **Server announcements are translated too.** A `/say` line (chat type
+  `minecraft:say_command`) is translated for the receiving player **and** for the player who
+  sent it. Ordinary chat sent by the local player is not translated back, so the translated
+  output does not loop.
+- **Join/leave lines are left alone.** Horizon localizes `multiplayer.player.*` itself in the
+  player's own language; translating them only adds a paraphrase.
+- **Show original** is on by default: the original line is shown first and the translation
+  follows. Turn it off to replace the message body with the translation in place. If the
+  translation fails, the original is still shown.
+- **No client wait.** Translation requests run on a worker thread; the client tick only
+  collects finished results and never blocks on the API.
+- **Language files** for the mod's own labels, tooltips and language chooser are included for
+  all 145 Minecraft languages. They are original AI-assisted text; no Minecraft language file
+  is copied into the package.
+
+## Settings
+
+The settings are registered in the normal native settings page:
+**Options > Mods > Chat Translate > Config**.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| Show original | `ON` | Show the original message alongside the translation. `OFF` replaces the body in place. |
+| Send language | `English` | Language that `/translate` sends messages in. All 145 Minecraft languages are listed. |
+| Read language | `Same as interface language` | Language incoming messages are translated into. The first option follows the game's current language. |
+| Translation model | `TranslateGemma 4B` | The OpenAI-compatible model used for translation. Built-in choices: `translategemma:4b`, `translategemma:12b`, `aya-expanse:8b`, `qwen3.5:9b`. |
+
+There is no config file and no API URL/key setting. The endpoint and key are read from the
+environment.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `OPENAI_BASE_URL` (or `OPENAI_API_BASE`) | `http://127.0.0.1:11434/v1` | Base URL of an OpenAI-compatible API. The mod POSTs to `<base>/chat/completions`. |
+| `OPENAI_API_KEY` | empty | Optional bearer token. It is sent only when non-empty and is never logged. |
+
+Launchers usually let you set environment variables for the game process; you can also set
+them system-wide before starting the launcher. The default URL is Ollama's OpenAI-compatible
+endpoint. LM Studio, vLLM and similar local servers work the same way with their own `/v1`
+URL.
+
+Only `http://` endpoints are supported by this build. For a TLS endpoint, point the variable
+at a local HTTP reverse proxy or use a local server. This keeps the native mod free of a second
+bundled TLS provider.
+
+## Models
+
+The default is **`translategemma:4b`** (Ollama, Q4_K_M, about 3.3 GB, 128K context). It is
+small enough for an 8 GB laptop GPU and translates a short chat line in roughly a quarter of a
+second once loaded.
+
+| Model ID | Notes |
+|---|---|
+| `translategemma:4b` | Default. Translation-specific, small, fast. |
+| `translategemma:12b` | Translation-specific, higher quality, about 8.1 GB; heavier on an 8 GB GPU. |
+| `aya-expanse:8b` | Cohere multilingual model, about 5.1 GB. |
+| `qwen3.5:9b` | General multilingual model, about 6.6 GB. |
+
+Pull a model with `ollama pull <id>` (or load it in your OpenAI-compatible server) before
+translating with it. More models can be added to the built-in list in `src/lang.rs` later.
+
+## Languages
+
+All 145 Minecraft language files are available in the language settings. Each maps to a
+TranslateGemma language code in `src/lang.rs` and `tools/languages.json`:
+
+- Supported languages translate directly, for example `zh_cn → zh-Hans`, `zh_tw → zh-Hant`,
+  `pt_br → pt`.
+- Joke languages fall back to their parent language: LOLCAT, Pirate Speak, Shakespearean
+  English, Upside-down English and Anglish use English; Klingon, Toki Pona, Lojban and Quenya
+  use English; Interslavic uses Polish; and so on.
+- Small languages the model does not cover directly fall back to a nearby/parent language, for
+  example Asturian → Spanish, Bavarian → German, Lombard → Italian, Friulian → Italian and
+  Silesian → Polish.
+
+The original Minecraft language name is still shown in the language choice, so you can pick
+the language you play in even when translation falls back. The mod's own labels, tooltips and
+the "Same as interface language" option are translated into all 145 languages; language names
+are native names. Those translations are machine-generated with a local model and are not
+reviewed by native speakers. Joke and very small languages intentionally reuse the parent
+language's text. Mistakes are expected.
+
+## Server messages and multiplayer
+
+- **Client-only.** The manifest declares `side = "client"`; the mod is not compared in
+  Horizon's join-time mod list, so a client with it joins a server without it, and a server
+  does not need it. Nothing is relayed through the server.
+- **`/translate` output is ordinary chat.** The server receives the translated text from the
+  local player, so server chat rules, logs and other players see the same message a normal
+  chat line would produce.
+- **`/say` and similar server announcements** are translated from the final text the client
+  receives. The translation is local to that client.
+- **Messages already in the target language** are left alone when the API returns the same
+  text; an unsuccessful or empty translation falls back to the original. A model may still
+  return a paraphrase for a message already in the target language, in which case both the
+  original and the paraphrase are shown while Show original is on.
+- **Privacy:** message text is sent to the API configured by the player. The default is
+  Ollama on `127.0.0.1`, so the default setup keeps text on the same machine. If you point it
+  at a remote service, that service receives the message text. No API key or endpoint is
+  bundled, and the key is never logged.
+
+## Cross-version compatibility
+
+The mod uses only the public mod API: no mixins, modules or game internals. The same `.hmod`
+package therefore fits later builds as long as the API items it uses are unchanged. The
+launcher still compiles the source for the build it is playing, so the binary is exact to that
+build.
+
+Checked with `cargo horizon-mod fits`:
+
+| Build | Result |
+|---|---|
+| `c666da0` (26.3, the pinned build) | made for |
+| `ee172b7` (nightly 2026-12-24, 26.4.1) | fits |
+| `0342a42` (nightly 2026-12-25, 26.4.1) | fits |
+
+```sh
+cargo horizon-mod fits target/horizon-mod/chat_translate.hmod --build ee172b7
+cargo horizon-mod fits target/horizon-mod/chat_translate.hmod --build 0342a42
+```
+
+A test copy pinned to `ee172b7` was also compiled successfully with `cargo horizon-mod build`;
+the update reported that none of the 160 API items the mod uses had changed. That is why the
+single `c666da0` package is kept: it is the oldest build and the launcher recompiles it
+against the build actually being played.
+
+If a later Nightly changes an API item this mod uses, `fits` names it; normally only the pinned
+SDK and a rebuild are needed, not a code rewrite.
+
+## Install
+
+### From the Horizon mod registry (after it is published)
+
+1. Open the launcher's **Mods** page and choose the **Horizon** catalogue.
+2. Find **Chat Translate** and install it. The launcher verifies the package SHA-256 and builds
+   the native source against the exact game build your instance plays.
+3. Start an OpenAI-compatible endpoint. For the default setup:
+
+   ```sh
+   ollama serve
+   ollama pull translategemma:4b
+   ```
+
+4. Set `OPENAI_BASE_URL` and `OPENAI_API_KEY` if you do not use the default local Ollama
+   endpoint. Start the game and open **Options > Mods > Chat Translate > Config**.
+
+The mod is client-only: a server does not need it, and installing it does not change what a
+server accepts.
+
+### From this repository
+
+```sh
+cargo horizon-mod build
+cargo horizon-mod check target/horizon-mod/chat_translate.hmod
+# The launcher reads the cross-version uses table from the project root:
+unzip -p target/horizon-mod/chat_translate.hmod uses.json > uses.json
+```
+
+Install the built `.hmod` through the Horizon launcher, or let the launcher build the folder
+with `horizon-launcher native-build`. The launcher's `native-build` reads `uses.json` from the
+project folder; without it the launcher assumes the package was made by an older tool and
+leaves it out of a newer build.
+
+## Verification
+
+- `cargo test` covers the HTTP URL parser, the chunked response decoder and the message
+  replacement helpers.
+- `python3 tools/verify_langs.py` checks that all 145 language files exist and carry the
+  setting keys.
+- `cargo horizon-mod build` and `check` build and validate the package.
+- `cargo horizon-mod fits` checks `ee172b7` and `0342a42` against the package's `uses.json`.
+- A live translation smoke test against `translategemma:4b` through the OpenAI-compatible
+  endpoint verifies the request path.
+
+### In-game verification (26.4.1)
+
+Tested with two offscreen clients and a local offline dedicated server on the `0342a42`
+Nightly (`26.4.1`), using the official launcher's native build of this mod:
+
+- **Settings page:** Options > Mods > Chat Translate > Config shows Show original, Send
+  language, Read language and Translation model.
+- **Incoming chat:** a French line from `Awin_x` appeared for `Bob` as the original followed by
+  the English translation `Hello Alice, how are you?`.
+- **`/translate`:** `Bob` sent `/translate 你好，世界！`; the server received `Hello, world!` and
+  `Awin_x` saw it. Bob's local echo read `[translate] 你好，世界！ → Hello, world!`.
+- **Send language:** with Send language set to 简体中文, `/translate Hello everyone` sent
+  `大家好`.
+- **Read language:** with Read language set to 简体中文, `Good evening, friends` appeared as
+  `Good evening, friends` plus `晚上好，朋友们`.
+- **Show original:** turning it off showed only the translation in drawn chat.
+- **Server message:** `/say Serveur: Bonjour à tous les joueurs` appeared for the sender and
+  the other player with the English translation `Host: Hello everyone!`.
+- **Own chat:** the player's own ordinary chat is not translated back; their own `/say`
+  announcement is translated for them too.
+- **Join/leave:** `Bob joined the game` is not translated or duplicated while the client
+  already localizes it.
+
+The `horizon-ctl messages` command's `chat` array can show canceled original lines from the
+connection history; the `styled` array is the chat actually drawn.
+
+## Known limitations (v1)
+
+- The translation backend is an **OpenAI-compatible chat-completions API** only. Traditional
+  machine-translation APIs such as MyMemory are deliberately out of scope for v1; they use a
+  different request/response shape, need their own language-code map and (for MyMemory) HTTPS,
+  so they would be a separate provider rather than another model ID. The HTTP call lives in
+  `src/http.rs`, so a second provider can be added later without touching the chat and settings
+  code.
+- Only `http://` endpoints are supported. Use a local endpoint or a local HTTP reverse proxy for
+  a TLS service.
+- The model is a user choice; the mod does not download, start or manage Ollama. A missing
+  model or an unreachable endpoint falls back to the original message.
+- Translation quality is the model's; short chat lines, names and slang can be mistranslated.
+  The UI labels and language names are machine-translated and have not been reviewed by native
+  speakers.
+- There is no per-server translation switch and no custom prompt setting in v1.
+- The client sends the message text to the configured API. With the default localhost Ollama,
+  nothing leaves the machine; a remote endpoint receives the text.
+- The join/leave filter covers Horizon's `multiplayer.player.*` localization. Other
+  client-localized system lines (for example some modded status lines that are already in the
+  target language) may still receive a paraphrase while Show original is on.
+
+## Credits and licence
+
+Code and original UI translations: **MIT**, by Awin-G. See `LICENSE` and `NOTICE`.
+
+`TranslateGemma` is a Google model built on Gemma 3; it is not included or bundled. Ollama,
+LM Studio, vLLM and other servers are separate projects. This mod is unofficial and not
+affiliated with them, Google, Mojang or the Horizon project. Screenshots were captured in a
+local test world; in-game imagery belongs to its respective authors.
