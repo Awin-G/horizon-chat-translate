@@ -12,11 +12,13 @@ Files for a future pull request to `horizon-rust/horizon-mods`:
 The entry's `sha256` and the PR body match the **`v0.1.0`** release asset
 `chat_translate-0.1.0.hmod` (**426,076 bytes**, SHA-256
 `bac19b26004d9332fad40d93a523980276f22171b3ae7d90f0a1daf3b7cbe84c`). The release
-workflow builds the package from the `v0.1.0` tag; the exact build is deterministic
-and `cargo horizon-mod check` passes on it.
+workflow is set up to build the package from the `v0.1.0` tag once the tag is
+pushed; the exact build is deterministic and `cargo horizon-mod check` passes on
+it.
 
-No registry pull request has been opened yet. This kit is prepared for review and
-for the later submission after the project has had its review passes.
+No registry pull request has been opened yet, and `v0.1.0` has not been tagged yet.
+This kit is prepared for review and for the later submission after the project has
+had its review passes.
 
 ## What the entry says
 
