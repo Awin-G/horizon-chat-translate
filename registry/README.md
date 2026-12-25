@@ -1,6 +1,6 @@
 # Registry submission kit
 
-Files for a future pull request to `horizon-rust/horizon-mods`:
+Files for the pull request to `horizon-rust/horizon-mods`:
 
 | File | Destination in the registry PR |
 |---|---|
@@ -17,8 +17,9 @@ keeps `0.1.1` (`chat_translate-0.1.1.hmod`, 451,897 bytes, SHA-256
 (`chat_translate-0.1.0.hmod`, SHA-256
 `2f4b520290620912117dcf96ae2cb2dcaadba9d3d5394465d9c34226e6b35564`) for history.
 
-No registry pull request has been opened yet. This kit is prepared for review and
-for the later submission after the project has had its review passes.
+Pull request [#4085](https://github.com/horizon-rust/horizon-mods/pull/4085) is
+open. The `stage`, `fetch`, `rerun`, `check` and CodeRabbit checks pass; registry
+review is pending.
 
 ## Install from GitHub note
 

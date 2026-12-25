@@ -1,6 +1,19 @@
 **Project:** `chat_translate` — **new entry**
 
-**File:** https://github.com/Awin-G/horizon-chat-translate/releases/download/v0.1.2/chat_translate-0.1.2.hmod
+**Files** (three new `[[versions]]` records):
+
+- https://github.com/Awin-G/horizon-chat-translate/releases/download/v0.1.2/chat_translate-0.1.2.hmod
+- https://github.com/Awin-G/horizon-chat-translate/releases/download/v0.1.1/chat_translate-0.1.1.hmod
+- https://github.com/Awin-G/horizon-chat-translate/releases/download/v0.1.0/chat_translate-0.1.0.hmod
+
+- [x] I made it, or I am allowed to publish it, under the licence the entry names.
+- [ ] If it ports or translates another mod, the original's licence allows it (or its authors agreed), and my page credits and links the original.
+- [x] It has no code, assets or data from Minecraft, Mojang or Microsoft, and nothing that harms players.
+- [x] I read and accept the [mod policy](https://github.com/horizon-rust/horizon-mods/blob/main/MOD-POLICY.md): I am this project's author or publisher and responsible for it; the Horizon project is not.
+- [x] The `source` link has the code this file was built from.
+- [x] I ran `cargo horizon-mod check <file>` and it passed.
+
+The port/translation box is unticked because this is original work, not a port or translation of another mod; no upstream code, assets or language text is used.
 
 > **New native mod for Horizon 26.3.** `chat_translate` 0.1.2 is a client-only
 > chat translation mod. The current release asset is `chat_translate-0.1.2.hmod`
@@ -21,7 +34,7 @@
   `/translate` reports that Chat Translate is off instead of sending.
 - `/translate <message>` and its short alias `/ts <message>` are client commands:
   they translate into the player's
-  **Send language** (English by default) and sends the result as ordinary chat, so
+  **Send language** (English by default) and send the result as ordinary chat, so
   the server sees a normal chat line. It works in single-player, on LAN, on a
   Horizon dedicated server and on a server without the mod.
 - Incoming chat is translated into the player's **Read language** (the interface
@@ -100,6 +113,24 @@ launcher recompiles the source against the build the player is playing.
   captured in a local
   test world with a local offline dedicated server; in-game imagery belongs to its
   respective authors.
+
+### Build proof
+
+- Built with `cargo-horizon-mod` at the manifest's pinned Horizon
+  `c666da0ce8ba97d5542e9d321d40f9df10455e29` (Mixins
+  `e59da9094f0c2fdda6c627fe9eff22dec6a906f0`): `cargo horizon-mod build` produced
+  `chat_translate-0.1.2.hmod`, **460,560 bytes**, SHA-256
+  `7504da49314f2f5936b057f1bdb47d37c64a5819806ece39f377b8dc76c66e37`; the release
+  workflow built the same digest from tag `v0.1.2`. `uses.json` is in the package;
+  the source contains no `unsafe` code.
+- The registry-pinned checker at Horizon
+  `ee172b7b26ebc080a62d0914363e5e3c4de68c84` runs `cargo horizon-mod check` cleanly
+  on all three release assets at their entry SHAs: 0.1.2 (460,560 B,
+  `7504da49…`), 0.1.1 (451,897 B, `a6ac2d1e…`) and 0.1.0 (426,131 B,
+  `2f4b5202…`). `cargo horizon-mod fits` reports `ee172b7` and `0342a42` fit the
+  0.1.2 package. Local checks: `cargo fmt -- --check`, `cargo clippy --all-targets
+  -- -D warnings`, `cargo test` (9 passed, 1 ignored), `python3
+  tools/verify_langs.py` (145 languages × 28 setting keys).
 
 ### Policy notes
 
