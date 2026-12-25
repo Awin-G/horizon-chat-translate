@@ -103,3 +103,21 @@ overfit the glossary.
 
 The glossary is a prompt, not bundled game data. It should stay generic and avoid
 server-specific rules or private information.
+
+## Hybrid and gated hybrid
+
+The hybrid shape was then tested: a small always-on core (`mb`, `gm`, `dc`, `js`,
+`we cooked`, `goat`, BedWars/bw) plus domain terms matched in the current message.
+Without context it fixed many domain cases, but the first wording echoed the prompt
+once for a short `funnels` message and translated `agent` as 特工. Adding a clear
+"Message to translate:" delimiter and a "do not repeat the term list" instruction
+removed the prompt echo.
+
+The runtime-friendly variant is **gated**: use the Minecraft framing + core +
+matched domain terms only when at least one known term appears; otherwise use the
+original generic prompt. On the same 16-case rubric, this no-context gated prompt
+scored **26/32** versus **16/32** for the baseline. It fixed term-heavy cases
+(`chunks`, `mace`, `creeper`, `spawn`, `BedWars`, `solos`/`doubles`, `funnels`)
+while leaving general/context-only messages such as `agent`, `i see` and `flaying`
+on the baseline prompt. This is the variant selected for the runtime; full context
+remains a separate follow-up.

@@ -51,4 +51,6 @@ the player's current read language in the log. The model is the local
   current message plus 4 context messages (`mc4sc`) both scored 28/32, below the static
   glossary's 32/32. The idea reduces prompt size but did not improve accuracy in this small
   sample; a hybrid test is suggested in [RESULTS.md](RESULTS.md).
-- Runtime change: not made; see [RESULTS.md](RESULTS.md) before changing the prompt.
+- Hybrid/gated test: the no-context gated hybrid (`mc0hg`) scored 26/32 vs 16/32 for the
+  baseline and was selected for the runtime prompt; see [RESULTS.md](RESULTS.md).
+- Runtime change: implementing the gated hybrid for Simplified Chinese.

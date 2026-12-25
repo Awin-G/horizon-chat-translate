@@ -97,6 +97,30 @@ MC_SELECTIVE_CONTEXT = (
     "additional explanations or commentary.\n\n{terms}"
     "Recent chat (oldest to newest):\n{context}\n\nCurrent message:\n{message}"
 )
+MC_HYBRID_BASE = (
+    "You are a professional translator for Minecraft multiplayer chat. Minecraft "
+    "is a sandbox game about mining, crafting, building, exploring, fighting "
+    "mobs, and redstone. Translate the following message into {target_name} "
+    "({target_code}), using natural Chinese and standard Minecraft terminology. "
+    "Produce only the translation of the message below, without any additional "
+    "explanations, commentary, or the term list itself.\n\n"
+    "Common Minecraft and server terms (use these when they fit the context):\n"
+    "{terms}.\n\nMessage to translate:\n{message}"
+)
+MC_HYBRID_CONTEXT = (
+    "You are a professional translator for Minecraft multiplayer chat. Minecraft "
+    "is a sandbox game about mining, crafting, building, exploring, fighting "
+    "mobs, and redstone. Translate the current message into {target_name} "
+    "({target_code}), using natural Chinese and standard Minecraft terminology. "
+    "Use the recent chat below to understand the current message, but translate "
+    "only the current message. Produce only the translation of the current "
+    "message, without any additional explanations, commentary, or the term list "
+    "itself.\n\n"
+    "Common Minecraft and server terms (use these when they fit the context):\n"
+    "{terms}.\n\n"
+    "Recent chat (oldest to newest):\n{context}\n\n"
+    "Current message to translate:\n{message}"
+)
 
 # One entry per glossary fact. The patterns are matched case-insensitively with
 # word boundaries so the prompt only carries terms that occur in the chat.
@@ -132,14 +156,71 @@ GLOSSARY_ENTRIES = [
     (r"\bsharpness\b", "Sharpness = 锋利"),
 ]
 
+# The runtime hybrid: a small always-on core plus terms matched in the current
+# message. These core entries are deliberately short and high-frequency; the
+# longer list stays selective so it can grow without bloating every request.
+HYBRID_CORE = [
+    "mb = 我的错",
+    "gm = 早上好",
+    "dc = 掉线",
+    "js = just/只是",
+    "we cooked = 我们赢了/干得漂亮",
+    "goat = GOAT/大神",
+    "BedWars = 起床战争 (or BedWars); bw = BedWars",
+]
+HYBRID_CORE_PATTERNS = [
+    r"\bmb\b",
+    r"\bgm\b",
+    r"\bdc\b",
+    r"\bjs\b",
+    r"\bwe cooked\b",
+    r"\bgoat\b",
+    r"\bbedwars\b|\bbed wars\b|\bbw\b",
+]
+HYBRID_DOMAIN_ENTRIES = [
+    (r"\bcreeper(?:s)?\b", "creeper = 苦力怕"),
+    (r"\bmace(?:s)?\b", "mace = 重锤"),
+    (r"\bchunks?\b", "chunks = 区块"),
+    (
+        r"\bspawn point\b|\bsmp spawn\b|\bthe spawn\b|\bgo to (?:the )?spawn\b"
+        r"|\bspawn(?:s)?\b|\bspawning\b",
+        "spawn point = 出生点; spawning = 生成",
+    ),
+    (
+        r"\bmob grinder(?:s)?\b|\bgrinder(?:s)?\b|\bmob farm(?:s)?\b|\bfarm(?:s)?\b",
+        "mob grinder/farm = 刷怪塔/农场",
+    ),
+    (r"\bhoppers?\b|\bfunnels?\b", "hopper (funnel) = 漏斗"),
+    (r"\bnautilus(?: armor)?\b", "nautilus armor = 鹦鹉螺盔甲"),
+    (r"\bmending\b", "Mending = 经验修补"),
+    (r"\bunbreaking\b", "Unbreaking = 耐久"),
+    (r"\bfortune\b", "Fortune = 时运"),
+    (r"\befficiency\b", "Efficiency = 效率"),
+    (r"\bsharpness\b", "Sharpness = 锋利"),
+    (r"\btoast(?:s)?\b", "toast (notification) = 提示/通知"),
+    (r"\bsolos?\b", "solos = 单人模式"),
+    (r"\bdoubles?\b", "doubles = 双人模式"),
+]
 
-def matched_glossary(texts: list[str]) -> list[str]:
+
+def matched_entries(texts: list[str], entries=GLOSSARY_ENTRIES) -> list[str]:
     joined = "\n".join(texts)
     return [
         label
-        for pattern, label in GLOSSARY_ENTRIES
+        for pattern, label in entries
         if re.search(pattern, joined, re.IGNORECASE)
     ]
+
+
+def matched_glossary(texts: list[str]) -> list[str]:
+    return matched_entries(texts, GLOSSARY_ENTRIES)
+
+
+def has_hybrid_terms(text: str) -> bool:
+    return any(
+        re.search(pattern, text, re.IGNORECASE)
+        for pattern in HYBRID_CORE_PATTERNS
+    ) or bool(matched_entries([text], HYBRID_DOMAIN_ENTRIES))
 
 
 def terms_section(entries: list[str]) -> str:
@@ -160,6 +241,16 @@ def context_count(variant: str, available: int) -> int:
         suffix = "sc" if variant.endswith("sc") else "s"
         try:
             return min(int(variant[2 : -len(suffix)]), available)
+        except ValueError:
+            raise SystemExit(f"unknown variant: {variant}")
+    if variant.startswith("mc") and variant.endswith("h"):
+        try:
+            return min(int(variant[2:-1]), available)
+        except ValueError:
+            raise SystemExit(f"unknown variant: {variant}")
+    if variant.startswith("mc") and variant.endswith("hg"):
+        try:
+            return min(int(variant[2:-2]), available)
         except ValueError:
             raise SystemExit(f"unknown variant: {variant}")
     if variant.endswith("g") and variant.startswith("mc"):
@@ -216,6 +307,65 @@ def variant_contexts(message: dict, variants: list[str], max_context: int) -> di
                     target_name=TARGET_NAME,
                     target_code=TARGET_CODE,
                     terms=terms,
+                    message=message["message"],
+                )
+            continue
+        if variant.startswith("mc") and variant.endswith("h"):
+            count = context_count(variant, max_context)
+            context = message["context"][-count:] if count else []
+            terms = HYBRID_CORE + matched_entries(
+                [message["message"]], HYBRID_DOMAIN_ENTRIES
+            )
+            terms_text = "; ".join(terms)
+            if context:
+                context_text = "\n".join(
+                    f"{item['prefix']}: {item['message']}" for item in context
+                )
+                prompts[variant] = MC_HYBRID_CONTEXT.format(
+                    target_name=TARGET_NAME,
+                    target_code=TARGET_CODE,
+                    terms=terms_text,
+                    context=context_text,
+                    message=message["message"],
+                )
+            else:
+                prompts[variant] = MC_HYBRID_BASE.format(
+                    target_name=TARGET_NAME,
+                    target_code=TARGET_CODE,
+                    terms=terms_text,
+                    message=message["message"],
+                )
+            continue
+        if variant.startswith("mc") and variant.endswith("hg"):
+            count = context_count(variant, max_context)
+            if has_hybrid_terms(message["message"]):
+                terms = HYBRID_CORE + matched_entries(
+                    [message["message"]], HYBRID_DOMAIN_ENTRIES
+                )
+                terms_text = "; ".join(terms)
+                context = message["context"][-count:] if count else []
+                if context:
+                    context_text = "\n".join(
+                        f"{item['prefix']}: {item['message']}" for item in context
+                    )
+                    prompts[variant] = MC_HYBRID_CONTEXT.format(
+                        target_name=TARGET_NAME,
+                        target_code=TARGET_CODE,
+                        terms=terms_text,
+                        context=context_text,
+                        message=message["message"],
+                    )
+                else:
+                    prompts[variant] = MC_HYBRID_BASE.format(
+                        target_name=TARGET_NAME,
+                        target_code=TARGET_CODE,
+                        terms=terms_text,
+                        message=message["message"],
+                    )
+            else:
+                prompts[variant] = BASELINE.format(
+                    target_name=TARGET_NAME,
+                    target_code=TARGET_CODE,
                     message=message["message"],
                 )
             continue
