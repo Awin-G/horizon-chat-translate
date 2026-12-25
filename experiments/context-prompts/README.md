@@ -44,6 +44,7 @@ the player's current read language in the log. The model is the local
   30-minute recording unnecessary.
 - Challenge set: 41 recent messages (Minecraft terms, context-dependent replies, slang and
   typos), with up to 16 preceding messages each and 34 paired current translations.
-- Prompt comparison: script ready; waiting to run the baseline / Minecraft-context /
-  context-length sweep.
-- Runtime change: not made; evaluate first.
+- Prompt comparison: **done** (two sweeps, 16-case targeted rubric). `mc4g` (Minecraft
+  framing + compact glossary + the last 4 previous messages) scored best; 8+ context messages
+  regressed on several cases.
+- Runtime change: not made; see [RESULTS.md](RESULTS.md) before changing the prompt.

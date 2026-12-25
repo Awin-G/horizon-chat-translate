@@ -46,6 +46,54 @@ MC_CONTEXT = (
     "without any additional explanations or commentary.\n\n"
     "Recent chat (oldest to newest):\n{context}\n\nCurrent message:\n{message}"
 )
+MC_GLOSSARY_BASE = (
+    "You are a professional translator for Minecraft multiplayer chat. Minecraft "
+    "is a sandbox game about mining, crafting, building, exploring, fighting "
+    "mobs, and redstone. Translate the following message into {target_name} "
+    "({target_code}), using natural Chinese and standard Minecraft terminology. "
+    "Produce only the translation, without any additional explanations or "
+    "commentary.\n\n"
+    "Common Minecraft and server terms (use these when they fit the context):\n"
+    "creeper = 苦力怕; mace = 重锤; chunks = 区块; spawn point = 出生点; "
+    "spawning = 生成; mob grinder/farm = 刷怪塔/农场; hopper (funnel) = 漏斗; "
+    "BedWars = 起床战争 (or BedWars); bw = BedWars; mb = 我的错; gm = 早上好; "
+    "dc = 掉线; js = just/只是; we cooked = 我们赢了/干得漂亮; goat = GOAT/大神; "
+    "nautilus armor = 鹦鹉螺盔甲; Mending = 经验修补; Unbreaking = 耐久; "
+    "Fortune = 时运; Efficiency = 效率; Sharpness = 锋利.\n\n{message}"
+)
+MC_GLOSSARY = (
+    "You are a professional translator for Minecraft multiplayer chat. Minecraft "
+    "is a sandbox game about mining, crafting, building, exploring, fighting "
+    "mobs, and redstone. Translate the current message into {target_name} "
+    "({target_code}), using natural Chinese and standard Minecraft terminology. "
+    "Use the recent chat below to understand the current message, but translate "
+    "only the current message. Produce only the translation, without any "
+    "additional explanations or commentary.\n\n"
+    "Common Minecraft and server terms (use these when they fit the context):\n"
+    "creeper = 苦力怕; mace = 重锤; chunks = 区块; spawn point = 出生点; "
+    "spawning = 生成; mob grinder/farm = 刷怪塔/农场; hopper (funnel) = 漏斗; "
+    "BedWars = 起床战争 (or BedWars); bw = BedWars; mb = 我的错; gm = 早上好; "
+    "dc = 掉线; js = just/只是; we cooked = 我们赢了/干得漂亮; goat = GOAT/大神; "
+    "nautilus armor = 鹦鹉螺盔甲; Mending = 经验修补; Unbreaking = 耐久; "
+    "Fortune = 时运; Efficiency = 效率; Sharpness = 锋利.\n\n"
+    "Recent chat (oldest to newest):\n{context}\n\nCurrent message:\n{message}"
+)
+
+
+def context_count(variant: str, available: int) -> int:
+    if variant == "baseline" or variant == "mc0":
+        return 0
+    if variant.endswith("g") and variant.startswith("mc"):
+        try:
+            return min(int(variant[2:-1]), available)
+        except ValueError:
+            raise SystemExit(f"unknown variant: {variant}")
+    if variant.startswith("mc"):
+        try:
+            return min(int(variant[2:]), available)
+        except ValueError:
+            raise SystemExit(f"unknown variant: {variant}")
+    raise SystemExit(f"unknown variant: {variant}")
 
 
 def variant_contexts(message: dict, variants: list[str], max_context: int) -> dict[str, str]:
@@ -65,9 +113,29 @@ def variant_contexts(message: dict, variants: list[str], max_context: int) -> di
                 message=message["message"],
             )
             continue
+        if variant.startswith("mc") and variant.endswith("g"):
+            count = context_count(variant, max_context)
+            context = message["context"][-count:] if count else []
+            context_text = "\n".join(
+                f"{item['prefix']}: {item['message']}" for item in context
+            )
+            if context_text:
+                prompts[variant] = MC_GLOSSARY.format(
+                    target_name=TARGET_NAME,
+                    target_code=TARGET_CODE,
+                    context=context_text,
+                    message=message["message"],
+                )
+            else:
+                prompts[variant] = MC_GLOSSARY_BASE.format(
+                    target_name=TARGET_NAME,
+                    target_code=TARGET_CODE,
+                    message=message["message"],
+                )
+            continue
         if not variant.startswith("mc"):
             raise SystemExit(f"unknown variant: {variant}")
-        count = int(variant[2:])
+        count = context_count(variant, max_context)
         if count < 1 or count > max_context:
             raise SystemExit(f"context length outside the prepared data: {variant}")
         context = message["context"][-count:]
@@ -196,7 +264,7 @@ def main() -> None:
                 "current_translation": row.get("current_translation"),
                 "outputs": outputs,
                 "context_counts": {
-                    v: (0 if v == "baseline" else min(int(v[2:]) if v.startswith("mc") and v != "mc0" else 0, len(row["context"])))
+                    v: context_count(v, len(row["context"]))
                     for v in variants
                 },
             }
