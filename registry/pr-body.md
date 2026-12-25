@@ -4,8 +4,8 @@
 
 > **New native mod for Horizon 26.3.** `chat_translate` 0.1.0 is a client-only
 > chat translation mod. The release asset is `chat_translate-0.1.0.hmod`
-> (**426,076 bytes**, SHA-256
-> `bac19b26004d9332fad40d93a523980276f22171b3ae7d90f0a1daf3b7cbe84c`). It is built
+> (**426,131 bytes**, SHA-256
+> `2f4b520290620912117dcf96ae2cb2dcaadba9d3d5394465d9c34226e6b35564`). It is built
 > by the repository's release workflow from tag `v0.1.0`; the package is
 > source-only and passes `cargo horizon-mod check`.
 
@@ -59,7 +59,7 @@ launcher recompiles the source against the build the player is playing.
 
 - `cargo test`: 7 passed, 1 ignored (the live API test needs a local endpoint).
 - `python3 tools/verify_langs.py`: 145 language files pass.
-- `cargo horizon-mod build`, `check` and `fits`: pass; the package is 426,076 bytes
+- `cargo horizon-mod build`, `check` and `fits`: pass; the package is 426,131 bytes
   with the SHA-256 above.
 - **In-game on 26.4.1 (`0342a42`), two offscreen clients and a local offline
   dedicated server:** settings page; French→English incoming chat; `/translate
@@ -83,7 +83,8 @@ launcher recompiles the source against the build the player is playing.
   language files are the mod's own UI strings.
 - **External API is opt-in.** The player supplies the endpoint/key. The default
   Ollama endpoint is local; a remote endpoint receives the message text. No API key,
-  endpoint, account, model weights or server implementation is bundled.
+  remote endpoint, account, model weights or server implementation is bundled; the
+  default localhost URL is built into the code.
 - **Source-only native package.** `side = "client"`; no server-side code. `uses.json`
   is in the package and kept at the project root for the launcher's `native-build`.
 - **Limitations:** OpenAI-compatible chat-completions APIs only; traditional MT APIs

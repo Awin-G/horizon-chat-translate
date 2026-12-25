@@ -137,8 +137,9 @@ language's text. Mistakes are expected.
   original and the paraphrase are shown while Show original is on.
 - **Privacy:** message text is sent to the API configured by the player. The default is
   Ollama on `127.0.0.1`, so the default setup keeps text on the same machine. If you point it
-  at a remote service, that service receives the message text. No API key or endpoint is
-  bundled, and the key is never logged.
+  at a remote service, that service receives the message text. No API key or configured remote
+  endpoint is bundled; the default localhost URL is built into the code, and the key is never
+  logged.
 
 ## Cross-version compatibility
 

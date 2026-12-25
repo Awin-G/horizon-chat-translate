@@ -18,7 +18,7 @@ any API/model provider.
 - **Screenshots** in `screenshots/`: captured in a local Horizon test world with
   this mod and a local offline dedicated server. In-game imagery belongs to its
   respective authors (Mojang/Microsoft). The screenshots show no other mod's
-  content and no API key or endpoint.
+  content and no API key or configured remote endpoint.
 
 The repository and package include no Mojang game jars, assets, language files,
 data-pack files, world data or game-code tables. They include no model weights,
@@ -44,9 +44,10 @@ separate projects; this mod neither bundles them nor claims affiliation with
 them.
 
 The player supplies the API endpoint through `OPENAI_BASE_URL` /
-`OPENAI_API_BASE` and, optionally, a key through `OPENAI_API_KEY`. No endpoint,
-key, account or token is bundled in the repository or package. Message text is
-sent to that endpoint; the default is a local Ollama server at
+`OPENAI_API_BASE` and, optionally, a key through `OPENAI_API_KEY`. No remote
+endpoint, key, account or token is bundled in the repository or package; the
+default localhost URL is built into the code. Message text is sent to that
+endpoint; the default is a local Ollama server at
 `http://127.0.0.1:11434/v1`. The mod does not log the key.
 
 ## Language text

@@ -10,8 +10,8 @@ Files for a future pull request to `horizon-rust/horizon-mods`:
 | `pr-body.md` | Pull request description |
 
 The entry's `sha256` and the PR body match the **`v0.1.0`** release asset
-`chat_translate-0.1.0.hmod` (**426,076 bytes**, SHA-256
-`bac19b26004d9332fad40d93a523980276f22171b3ae7d90f0a1daf3b7cbe84c`). The release
+`chat_translate-0.1.0.hmod` (**426,131 bytes**, SHA-256
+`2f4b520290620912117dcf96ae2cb2dcaadba9d3d5394465d9c34226e6b35564`). The release
 workflow is set up to build the package from the `v0.1.0` tag once the tag is
 pushed; the exact build is deterministic and `cargo horizon-mod check` passes on
 it.
@@ -32,7 +32,8 @@ had its review passes.
 - **No bundled model/server:** TranslateGemma, Ollama, LM Studio, vLLM and other
   models/servers are external projects; the README and NOTICE say so.
 - **Privacy:** message text goes to the endpoint the player configures; the default
-  is `127.0.0.1:11434`. No API key or endpoint is in the package.
+  is `127.0.0.1:11434`. No API key or configured remote endpoint is in the package;
+  the default localhost URL is built into the code.
 - **Limitations:** OpenAI-compatible chat-completions APIs only, `http://` only, no
   bundled model/server, no per-server toggle or custom prompt.
 - **Screenshots:** five 1280×720 JPEGs, 112–176 KB each, captured in a local Horizon
