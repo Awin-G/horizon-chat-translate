@@ -47,4 +47,8 @@ the player's current read language in the log. The model is the local
 - Prompt comparison: **done** (two sweeps, 16-case targeted rubric). `mc4g` (Minecraft
   framing + compact glossary + the last 4 previous messages) scored best; 8+ context messages
   regressed on several cases.
+- Selective glossary A/B: matching only terms in the current message (`mc4s`) or the
+  current message plus 4 context messages (`mc4sc`) both scored 28/32, below the static
+  glossary's 32/32. The idea reduces prompt size but did not improve accuracy in this small
+  sample; a hybrid test is suggested in [RESULTS.md](RESULTS.md).
 - Runtime change: not made; see [RESULTS.md](RESULTS.md) before changing the prompt.

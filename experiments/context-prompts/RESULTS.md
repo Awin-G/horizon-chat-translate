@@ -69,6 +69,30 @@ in-sample evaluation, not a held-out benchmark or a statistical significance tes
 | mace time :D | 玛奇时间：D | 重锤时间：D |
 | goat | 山羊 | 大神 |
 
+## Selective glossary A/B
+
+After the static-glossary sweep, two selective variants were tested on the same 41
+messages:
+
+- `mc4s`: match glossary terms from the **current message only**, plus the last 4
+  messages of context.
+- `mc4sc`: match glossary terms from the current message **and** the last 4 context
+  messages.
+
+On the same 16-case rubric, both scored **28/32**, versus **32/32** for the static
+glossary (`mc4g`). Selective matching did fix some cases the static prompt missed
+(for example `Mending` became 经验修补), but it lost `mace time` (开始工作了 instead of
+重锤时间) and `flaying` (使用飞翼 instead of 继续玩). Matching the context in `mc4sc`
+also added unrelated terms such as `dc`, `js` and `we cooked` to messages where they
+were not relevant; it did not improve the score.
+
+This is a small in-sample A/B, so it does not prove selective matching is worse in
+general. It does show that for this 4B model, a shorter matched list is not
+automatically more accurate: the model is sensitive to prompt format and to the
+presence of a few priming terms. A hybrid worth testing is a small always-on core
+of high-frequency server slang/abbreviations plus selectively matched domain terms,
+using the same semicolon format as the static glossary.
+
 ## Recommendation
 
 For the next runtime prompt iteration, try **Minecraft framing + a compact Minecraft

@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
@@ -78,11 +79,89 @@ MC_GLOSSARY = (
     "Fortune = 时运; Efficiency = 效率; Sharpness = 锋利.\n\n"
     "Recent chat (oldest to newest):\n{context}\n\nCurrent message:\n{message}"
 )
+MC_SELECTIVE_BASE = (
+    "You are a professional translator for Minecraft multiplayer chat. Minecraft "
+    "is a sandbox game about mining, crafting, building, exploring, fighting "
+    "mobs, and redstone. Translate the following message into {target_name} "
+    "({target_code}), using natural Chinese and standard Minecraft terminology. "
+    "Produce only the translation, without any additional explanations or "
+    "commentary.\n\n{terms}{message}"
+)
+MC_SELECTIVE_CONTEXT = (
+    "You are a professional translator for Minecraft multiplayer chat. Minecraft "
+    "is a sandbox game about mining, crafting, building, exploring, fighting "
+    "mobs, and redstone. Translate the current message into {target_name} "
+    "({target_code}), using natural Chinese and standard Minecraft terminology. "
+    "Use the recent chat below to understand the current message, but translate "
+    "only the current message. Produce only the translation, without any "
+    "additional explanations or commentary.\n\n{terms}"
+    "Recent chat (oldest to newest):\n{context}\n\nCurrent message:\n{message}"
+)
+
+# One entry per glossary fact. The patterns are matched case-insensitively with
+# word boundaries so the prompt only carries terms that occur in the chat.
+GLOSSARY_ENTRIES = [
+    (r"\bcreeper(?:s)?\b", "creeper = 苦力怕"),
+    (r"\bmace(?:s)?\b", "mace = 重锤"),
+    (r"\bchunks?\b", "chunks = 区块"),
+    (
+        r"\bspawn point\b|\bsmp spawn\b|\bthe spawn\b|\bgo to (?:the )?spawn\b",
+        "spawn point = 出生点",
+    ),
+    (r"\bspawning\b", "spawning = 生成"),
+    (
+        r"\bmob grinder(?:s)?\b|\bgrinder(?:s)?\b|\bmob farm(?:s)?\b|\bfarm(?:s)?\b",
+        "mob grinder/farm = 刷怪塔/农场",
+    ),
+    (r"\bhoppers?\b|\bfunnels?\b", "hopper (funnel) = 漏斗"),
+    (
+        r"\bbedwars\b|\bbed wars\b|\bbw\b",
+        "BedWars = 起床战争 (or BedWars); bw = BedWars",
+    ),
+    (r"\bmb\b", "mb = 我的错"),
+    (r"\bgm\b", "gm = 早上好"),
+    (r"\bdc\b", "dc = 掉线"),
+    (r"\bjs\b", "js = just/只是"),
+    (r"\bwe cooked\b", "we cooked = 我们赢了/干得漂亮"),
+    (r"\bgoat\b", "goat = GOAT/大神"),
+    (r"\bnautilus(?: armor)?\b", "nautilus armor = 鹦鹉螺盔甲"),
+    (r"\bmending\b", "Mending = 经验修补"),
+    (r"\bunbreaking\b", "Unbreaking = 耐久"),
+    (r"\bfortune\b", "Fortune = 时运"),
+    (r"\befficiency\b", "Efficiency = 效率"),
+    (r"\bsharpness\b", "Sharpness = 锋利"),
+]
+
+
+def matched_glossary(texts: list[str]) -> list[str]:
+    joined = "\n".join(texts)
+    return [
+        label
+        for pattern, label in GLOSSARY_ENTRIES
+        if re.search(pattern, joined, re.IGNORECASE)
+    ]
+
+
+def terms_section(entries: list[str]) -> str:
+    if not entries:
+        return ""
+    return (
+        "Common Minecraft and server terms matched in this chat "
+        "(use these when they fit the context):\n"
+        + "\n".join(f"- {entry}" for entry in entries)
+        + "\n\n"
+    )
 
 
 def context_count(variant: str, available: int) -> int:
     if variant == "baseline" or variant == "mc0":
         return 0
+    if variant.startswith("mc") and (variant.endswith("s") or variant.endswith("sc")):
+        suffix = "sc" if variant.endswith("sc") else "s"
+        try:
+            return min(int(variant[2 : -len(suffix)]), available)
+        except ValueError:
+            raise SystemExit(f"unknown variant: {variant}")
     if variant.endswith("g") and variant.startswith("mc"):
         try:
             return min(int(variant[2:-1]), available)
@@ -112,6 +191,33 @@ def variant_contexts(message: dict, variants: list[str], max_context: int) -> di
                 target_code=TARGET_CODE,
                 message=message["message"],
             )
+            continue
+        if variant.startswith("mc") and (variant.endswith("s") or variant.endswith("sc")):
+            count = context_count(variant, max_context)
+            context = message["context"][-count:] if count else []
+            select_from_context = variant.endswith("sc")
+            texts = [message["message"]]
+            if select_from_context:
+                texts.extend(item["message"] for item in context)
+            terms = terms_section(matched_glossary(texts))
+            if context:
+                context_text = "\n".join(
+                    f"{item['prefix']}: {item['message']}" for item in context
+                )
+                prompts[variant] = MC_SELECTIVE_CONTEXT.format(
+                    target_name=TARGET_NAME,
+                    target_code=TARGET_CODE,
+                    terms=terms,
+                    context=context_text,
+                    message=message["message"],
+                )
+            else:
+                prompts[variant] = MC_SELECTIVE_BASE.format(
+                    target_name=TARGET_NAME,
+                    target_code=TARGET_CODE,
+                    terms=terms,
+                    message=message["message"],
+                )
             continue
         if variant.startswith("mc") and variant.endswith("g"):
             count = context_count(variant, max_context)
@@ -266,6 +372,23 @@ def main() -> None:
                 "context_counts": {
                     v: context_count(v, len(row["context"]))
                     for v in variants
+                },
+                "glossary_terms": {
+                    v: matched_glossary(
+                        [row["message"]]
+                        + (
+                            [
+                                item["message"]
+                                for item in row["context"][
+                                    -context_count(v, len(row["context"])) :
+                                ]
+                            ]
+                            if v.endswith("sc")
+                            else []
+                        )
+                    )
+                    for v in variants
+                    if v.startswith("mc") and (v.endswith("s") or v.endswith("sc"))
                 },
             }
             handle.write(json.dumps(record, ensure_ascii=False) + "\n")
