@@ -11,8 +11,20 @@
       "hash": "2d511d9adee14cb3f84921d93b664c15"
     },
     {
+      "id": "handle:BlockKey::id",
+      "hash": "26da8cdb0b1a5223b09d47ae1f48653c"
+    },
+    {
       "id": "handle:Command::new",
       "hash": "0435243be9cad58632efd16d6bef045e"
+    },
+    {
+      "id": "handle:DimensionKey::id",
+      "hash": "b8c71e623edc120b35b520e419dc7a50"
+    },
+    {
+      "id": "handle:EntityRef::id",
+      "hash": "deb543bed578006f818bfc89a626fb5f"
     },
     {
       "id": "handle:EntityRef::kind",
@@ -43,12 +55,24 @@
       "hash": "233087d8bbae0981940407ea8a361490"
     },
     {
+      "id": "handle:EntityTypeKey::id",
+      "hash": "c3cca26f02486d5f991f9efe4f2edd67"
+    },
+    {
       "id": "handle:Identifier::parse",
       "hash": "f6847573940392b21cfa1b45b4b7ebaf"
     },
     {
       "id": "handle:Identifier::path",
       "hash": "2fa178a7c023badbc9750a9666f46055"
+    },
+    {
+      "id": "handle:ItemKey::id",
+      "hash": "243ae413f163c597d8f150188027b933"
+    },
+    {
+      "id": "handle:LevelRef::block",
+      "hash": "8c3219a59cbcf42175a135dcabdca388"
     },
     {
       "id": "handle:PlayerRef::address",
@@ -89,6 +113,10 @@
     {
       "id": "handle:Tag::get",
       "hash": "5958dbb7983d487db910843aaccdc62e"
+    },
+    {
+      "id": "handle:Tag::id",
+      "hash": "0b402448a1e313ac2e52b2bcad8d7915"
     },
     {
       "id": "handle:command::CommandArgument::new",
@@ -258,6 +286,10 @@
       ]
     },
     {
+      "id": "method:item::item_stack::Component::id",
+      "hash": "132586f5592abd99fc10ba106b753ce4"
+    },
+    {
       "id": "method:prelude::ConfigClientHost::setting_bool",
       "hash": "f1f07add510cd13559e412f4ec6ef461",
       "reached_from": [
@@ -337,6 +369,10 @@
       ]
     },
     {
+      "id": "part:block",
+      "hash": "b01d711e4da4a88887ab44f5b3e392b3"
+    },
+    {
       "id": "trait:ClientHost",
       "hash": "61a7d7c2aae004ff03e2ad1c845b864d"
     },
@@ -399,6 +435,19 @@
     {
       "id": "trait:prelude::ServicesServerHost",
       "hash": "f180869612de98e207238ace823c8407"
+    },
+    {
+      "id": "type:BlockKey",
+      "hash": "4ea2ff897957788f427a70b5ebcd6910",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "Hash",
+        "PartialEq"
+      ],
+      "built": "none"
     },
     {
       "id": "type:ChatFilter",
@@ -932,6 +981,10 @@
         "PartialEq"
       ],
       "built": "none"
+    },
+    {
+      "id": "type:text::TextProfile.id",
+      "hash": "182eaa8715eddb0fe452e4b945717576"
     },
     {
       "id": "type:text::TextProfile.name",

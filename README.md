@@ -9,7 +9,7 @@ chat is translated into your reading language through an OpenAI-compatible API.
 | | |
 |---|---|
 | Mod id | `chat_translate` |
-| Version | `0.1.4` |
+| Version | `0.1.5` |
 | Horizon | 26.3, native API 0.2; pinned to `c666da0ce8ba97d5542e9d321d40f9df10455e29` and Mixins `e59da9094f0c2fdda6c627fe9eff22dec6a906f0` |
 | Side | `client`; no server install, no join-time mod check |
 | Licence | MIT |
@@ -24,6 +24,7 @@ chat is translated into your reading language through an OpenAI-compatible API.
 > 设置中打开。默认“折叠原文”会把原文显示为一行灰色文字，长原文会截断并加省略号。
 > “翻译系统消息”开关默认开启，关闭后服务器和系统消息（包括 `/say` 公告）保持原文，普通玩家聊天仍然翻译。
 > 翻译到简体中文时，如果消息里出现已知的 Minecraft/服务器术语，会附加 Minecraft 提示词、常用服务器缩写和当前消息命中的术语解释；没有命中术语的普通聊天继续使用原来的通用提示词。
+> 0.1.5 起，收到聊天和 `/translate` 都会在内存里保留最近 4 条玩家聊天和近期活跃玩家 ID 作为上下文（10 分钟内有效，退出登录清空），提示词里要求玩家名、ID 缩写和 `/命令` 原样保留。始终附带的上下文只含一行可调的 Minecraft 关键词，不附完整 Minecraft 框架。也可以用 `CHAT_TRANSLATE_MODEL` 环境变量临时指定模型（例如 `hy-mt3-1.8b:q8_0`），内置模型列表不变。
 
 ## Screenshots
 
@@ -55,6 +56,21 @@ chat is translated into your reading language through an OpenAI-compatible API.
   abbreviations, and only the domain terms matched in that message. Messages without a known
   term keep the generic prompt. The table lives in `src/glossary.rs`; it is original text, not
   bundled game data. Other target languages keep the generic prompt.
+- **Recent chat and player-ID context.** Incoming chat and `/translate` / `/ts` requests
+  include up to **4 previous player-chat lines** (`Sender: original text`, oldest first) and
+  a list of **recently active player IDs** (from the last 8 player-chat lines, within a
+  10-minute TTL). The prompt tells the model to translate only the current message and keep
+  player names, shorthand forms, `/commands` and Minecraft identifiers verbatim. Context is
+  in memory only, capped at 200 characters per line, drops consecutive exact duplicates and
+  is cleared on logout. Join/leave lines, system announcements, overlays and cancelled
+  messages are not recorded. The local player's own chat is kept as context but is not
+  translated back.
+- **Tunable context keywords.** The always-on context block uses a short activation line
+  (`Game context: ...`), not the full Minecraft framing prompt. The keywords are one
+  constant, `CONTEXT_KEYWORDS` in `src/http.rs`; the 0.1.5 value
+  (`Minecraft 方块 服务器 玩家 生存 物品 生物 聊天`) is a placeholder meant to be tuned later.
+  When the Simplified Chinese glossary is activated, the full framing plus matched terms are
+  still used together with the context block. Without context the 0.1.4 prompts are unchanged.
 - **Server announcements are translated while Translate system messages is on.** A `/say` line (chat type
   `minecraft:say_command`) is translated for the receiving player **and** for the player who
   sent it. Ordinary chat sent by the local player is not translated back, so the translated
@@ -106,6 +122,7 @@ environment.
 |---|---|---|
 | `OPENAI_BASE_URL` (or `OPENAI_API_BASE`) | `http://127.0.0.1:11434/v1` | Base URL of an OpenAI-compatible API. The mod POSTs to `<base>/chat/completions`. |
 | `OPENAI_API_KEY` | empty | Optional bearer token. It is sent only when non-empty and is never logged. |
+| `CHAT_TRANSLATE_MODEL` | empty | Optional model ID override and development/test hook. When non-empty it takes precedence over the settings list without changing the built-in model choices. For example `hy-mt3-1.8b:q8_0`. |
 
 Launchers usually let you set environment variables for the game process; you can also set
 them system-wide before starting the launcher. The default URL is Ollama's OpenAI-compatible
@@ -131,6 +148,17 @@ second once loaded.
 
 Pull a model with `ollama pull <id>` (or load it in your OpenAI-compatible server) before
 translating with it. More models can be added to the built-in list in `src/lang.rs` later.
+
+The built-in model list is unchanged in 0.1.5. To try another local Ollama model without
+editing the settings, set `CHAT_TRANSLATE_MODEL` for the game process:
+
+```sh
+CHAT_TRANSLATE_MODEL=hy-mt3-1.8b:q8_0
+OPENAI_BASE_URL=http://127.0.0.1:11434/v1
+```
+
+Both variables are inherited by the game when exported before launching, or can be placed
+in front of the launcher/game command.
 
 ## Languages
 
@@ -171,7 +199,9 @@ language's text. Mistakes are expected.
   Ollama on `127.0.0.1`, so the default setup keeps text on the same machine. If you point it
   at a remote service, that service receives the message text. No API key or configured remote
   endpoint is bundled; the default localhost URL is built into the code, and the key is never
-  logged.
+  logged. With context enabled, the recent chat lines and player IDs in the context block are
+  also sent to that API. Context is memory-only, kept for at most 10 minutes of recent player
+  chat and cleared on logout.
 
 ## Cross-version compatibility
 
@@ -193,10 +223,9 @@ cargo horizon-mod fits target/horizon-mod/chat_translate.hmod --build ee172b7
 cargo horizon-mod fits target/horizon-mod/chat_translate.hmod --build 0342a42
 ```
 
-A test copy pinned to `ee172b7` was also compiled successfully with `cargo horizon-mod build`;
-the update reported that none of the 160 API items the mod uses had changed. That is why the
-single `c666da0` package is kept: it is the oldest build and the launcher recompiles it
-against the build actually being played.
+The 0.1.5 package (178 API items in `uses.json`) reports fits against both later Nightlies.
+That is why the single `c666da0` package is kept: it is the oldest build and the launcher
+recompiles it against the build actually being played.
 
 If a later Nightly changes an API item this mod uses, `fits` names it; normally only the pinned
 SDK and a rebuild are needed, not a code rewrite.
@@ -207,7 +236,7 @@ SDK and a rebuild are needed, not a code rewrite.
 
 Use **Add from GitHub** with the repository URL
 <https://github.com/Awin-G/horizon-chat-translate> or the release URL
-<https://github.com/Awin-G/horizon-chat-translate/releases/tag/v0.1.4>. The launcher resolves the
+<https://github.com/Awin-G/horizon-chat-translate/releases/tag/v0.1.5>. The launcher resolves the
 latest release and installs its `.hmod` asset, which carries `uses.json`; the build is not
 reviewed by the Horizon registry.
 
@@ -250,22 +279,25 @@ leaves it out of a newer build.
 
 ## Verification
 
-- `cargo test` (20 passed, 2 ignored) covers the HTTP URL parser, the chunked response decoder,
-  the message replacement/fold helpers, the system-message classification, glossary matching
-  and prompt construction. The two ignored tests need a local OpenAI-compatible endpoint.
+- `cargo test` (27 passed, 3 ignored) covers the HTTP URL parser, the chunked response decoder,
+  the message replacement/fold helpers, the system-message classification, glossary matching,
+  chat sender extraction, the 4-message context snapshot/active IDs, prompt construction and
+  prompt-echo detection. The three ignored tests need a local OpenAI-compatible endpoint.
 - `python3 tools/verify_langs.py` checks that all 145 language files exist and carry the
   setting keys.
 - `cargo horizon-mod build` and `check` build and validate the package.
 - `cargo horizon-mod fits` checks `ee172b7` and `0342a42` against the package's `uses.json`.
-- A live translation smoke test against `translategemma:4b` through the OpenAI-compatible
-  endpoint verifies the request path. A second ignored test translates
-  `The creeper is in the chunks.` to Simplified Chinese and checks that the glossary terms
-  `苦力怕`/`区块` appear.
+- Live translation smoke tests against `translategemma:4b` verify the generic and glossary
+  request paths. A third ignored test runs `hy-mt3-1.8b:q8_0` with context
+  (`2Lost4Minecraft: 2 keys`, etc.) and checks that `2Lost` is preserved and the output is
+  not `我输了`.
 
 ### In-game verification (0.1.3 UI/system-toggle checks, 26.4.1)
 
-The in-game checks below cover the UI and system-toggle behavior; 0.1.4 changes the
-translation prompt, covered by the unit tests and live API smoke tests above.
+The in-game checks below cover the UI and system-toggle behavior; 0.1.4 and 0.1.5 change the
+translation prompt/context, covered by the unit tests and live API smoke tests above. The
+official-server end-to-end context run is still pending (the isolated test client could not
+complete Mojang login without a working proxy).
 
 Tested with two offscreen clients and a local offline dedicated server on the `0342a42`
 Nightly (`26.4.1`), using the official launcher's native build of this mod:
@@ -325,9 +357,14 @@ connection history; the `styled` array is the chat actually drawn.
   v1. The built-in glossary is a static Rust table in `src/glossary.rs`, currently used only
   for Simplified Chinese; edit it and rebuild to add terms. Other target languages use the
   generic prompt.
-- The runtime does not keep recent-message context. The 4-message context experiments on
-  `experiment/minecraft-context-prompts` are research only; this release still translates each
-  message independently.
+- Context is fixed at the last 4 player-chat lines (active IDs from up to 8 recent lines,
+  10-minute TTL, 200 characters per line) and is not user-configurable. The activation
+  keyword line is a single tunable constant (`CONTEXT_KEYWORDS`), currently a placeholder.
+  Context is in memory only and does not survive a restart; it is not sent in `/translate`
+  echo text, only inside the request prompt.
+- The built-in translation model list still has the four 0.1.4 choices; use
+  `CHAT_TRANSLATE_MODEL` to test another local model until the fine-tuned context-aware model
+  is ready and added.
 - The client sends the message text to the configured API. With the default localhost Ollama,
   nothing leaves the machine; a remote endpoint receives the text.
 - The join/leave filter covers Horizon's `multiplayer.player.*` localization. Other

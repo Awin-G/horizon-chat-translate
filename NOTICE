@@ -48,7 +48,17 @@ The player supplies the API endpoint through `OPENAI_BASE_URL` /
 endpoint, key, account or token is bundled in the repository or package; the
 default localhost URL is built into the code. Message text is sent to that
 endpoint; the default is a local Ollama server at
-`http://127.0.0.1:11434/v1`. The mod does not log the key.
+`http://127.0.0.1:11434/v1`. The mod does not log the key. An optional
+`CHAT_TRANSLATE_MODEL` environment variable can override the model ID without
+changing the built-in choices; any model it names is supplied by the player's
+own server, not bundled here.
+
+When translating, the request may also include recent in-memory chat context:
+up to the last 4 player-chat lines and recently active player IDs (from the
+last 8 player-chat lines within 10 minutes). Those lines are sent to the same
+configured API as the message being translated. Context is never written to
+disk by the mod and is cleared on logout; it is not included in `/translate`
+local echo lines.
 
 ## Language text
 

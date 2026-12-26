@@ -1,5 +1,50 @@
 # Changelog
 
+## 0.1.5 — 2026-12-27
+
+### Features
+
+- **Recent chat context for translations.** Incoming chat and `/translate` / `/ts`
+  now carry up to **4 previous player-chat lines** (`Sender: original text`, oldest
+  first) plus a list of **recently active player IDs** in the prompt. Requests carry
+  a short `Recent chat` block, the active player IDs and an ID-preservation rule:
+  player names, shorthand forms, `/commands` and Minecraft identifiers stay verbatim.
+- Context is kept **in memory only**: last 8 player-chat lines for active IDs, a
+  10-minute TTL, 200-character cap per line, consecutive duplicates dropped, and
+  history cleared on logout. Join/leave lines, system announcements, overlays and
+  cancelled messages never enter the history. The local player's own chat is kept
+  as context but is still not translated back.
+- The always-on context block uses only a short Minecraft/game **activation keyword**
+  line, not the full Minecraft framing prompt. The keywords live in one tunable
+  Rust constant (`CONTEXT_KEYWORDS` in `src/http.rs`); the current value is a short
+  placeholder meant to be tuned later.
+- When Simplified Chinese is the target and the current message hits the glossary,
+  the full Minecraft framing and matched terms are still used, now together with
+  the context block. Messages with no context keep the 0.1.4 prompts unchanged.
+- `CHAT_TRANSLATE_MODEL` environment override selects the model without changing
+  the settings model list (still `translategemma:4b`, `12b`, `aya-expanse:8b`,
+  `qwen3.5:9b`). Useful for testing a locally fine-tuned model such as
+  `hy-mt3-1.8b:q8_0` while the built-in list is frozen.
+- Prompt-echo detection now also rejects echoed context blocks.
+
+### Privacy
+
+- The recent chat lines and player IDs in the context block are sent to the same
+  configured API as the message being translated. The default endpoint is local
+  Ollama on `127.0.0.1`; a remote endpoint receives that recent chat too. History is
+  not written to disk and is cleared on logout.
+
+### Documentation and verification
+
+- `cargo test`: 27 passed, 3 ignored (sender parsing, context snapshot/ring,
+  prompt construction, echo detection and existing behavior), plus the three live
+  ignored tests passed against local Ollama (`translategemma:4b` generic and
+  glossary paths, and `hy-mt3-1.8b:q8_0` with context preserving `2Lost`).
+- `cargo horizon-mod build` produces the `.hmod` package; `cargo fmt` and the
+  project language check are clean.
+- The translator-model fine-tuning data is not yet regenerated against this prompt;
+  the context keyword placeholder is intentionally tunable before that step.
+
 ## 0.1.4 — 2026-12-25
 
 ### Features
