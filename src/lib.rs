@@ -11,10 +11,11 @@
 //!   endpoint. No config file is used.
 //! * Requests run on a worker thread; the client tick only collects results.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, VecDeque};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::mpsc::{self, Receiver, Sender};
 use std::sync::{Mutex, OnceLock};
+use std::time::{Duration, Instant};
 
 use mod_api::text::TextContent;
 use mod_api::*;
@@ -25,6 +26,115 @@ mod lang;
 
 const MAX_CHAT_CHARS: usize = 1000;
 const FOLDED_ORIGINAL_UNITS: usize = 56;
+const CONTEXT_MESSAGES: usize = 4;
+const ACTIVE_WINDOW_MESSAGES: usize = 8;
+const CONTEXT_TTL_SECS: u64 = 600;
+const CONTEXT_MESSAGE_CHARS: usize = 200;
+
+#[derive(Clone)]
+struct ContextEntry {
+    sender: String,
+    message: String,
+    at: Instant,
+}
+
+#[derive(Clone, Default)]
+struct ContextSnapshot {
+    recent: Vec<(String, String)>,
+    active_ids: Vec<String>,
+}
+
+impl ContextSnapshot {
+    fn is_empty(&self) -> bool {
+        self.recent.is_empty() && self.active_ids.is_empty()
+    }
+}
+
+fn history() -> &'static Mutex<VecDeque<ContextEntry>> {
+    static HISTORY: OnceLock<Mutex<VecDeque<ContextEntry>>> = OnceLock::new();
+    HISTORY.get_or_init(|| Mutex::new(VecDeque::new()))
+}
+
+fn prune_history(history: &mut VecDeque<ContextEntry>) {
+    let ttl = Duration::from_secs(CONTEXT_TTL_SECS);
+    history.retain(|entry| entry.at.elapsed() <= ttl);
+}
+
+/// Extract the sender name from a decorated chat line (for example
+/// `2Lost4Minecraft » 2 keys`, `<Alex> hello` or `[VIP] Notch: hi`) by taking
+/// the token right before the translated message body.
+fn extract_sender(plain: &str, source: &str) -> Option<String> {
+    let before_source = plain.rsplit_once(source)?.0.trim_end();
+    let prefix = before_source.trim_end_matches(|c: char| {
+        c.is_whitespace() || matches!(c, '»' | '>' | ':' | '-' | '|' | '→')
+    });
+    let token = prefix.split_whitespace().last()?;
+    let name = token.trim_matches(|c: char| {
+        matches!(
+            c,
+            '<' | '>' | '[' | ']' | '(' | ')' | '«' | '»' | '"' | '\'' | ':' | ','
+        )
+    });
+    if name.is_empty()
+        || name.chars().count() > 32
+        || !name
+            .chars()
+            .all(|c| c.is_alphanumeric() || matches!(c, '_' | '-' | '.'))
+    {
+        return None;
+    }
+    Some(name.to_owned())
+}
+
+fn record_history(sender: &str, message: &str) {
+    let mut history = history().lock().unwrap();
+    prune_history(&mut history);
+    if let Some(last) = history.back()
+        && last.sender == sender
+        && last.message == message
+    {
+        return;
+    }
+    history.push_back(ContextEntry {
+        sender: sender.to_owned(),
+        message: message.to_owned(),
+        at: Instant::now(),
+    });
+    while history.len() > ACTIVE_WINDOW_MESSAGES {
+        history.pop_front();
+    }
+}
+
+fn snapshot_from(
+    history: &VecDeque<ContextEntry>,
+    current_sender: Option<&str>,
+) -> ContextSnapshot {
+    let recent: Vec<(String, String)> = history
+        .iter()
+        .rev()
+        .take(CONTEXT_MESSAGES)
+        .rev()
+        .map(|entry| (entry.sender.clone(), entry.message.clone()))
+        .collect();
+    let mut active_ids: Vec<String> = Vec::new();
+    for entry in history.iter().rev() {
+        if !active_ids.contains(&entry.sender) {
+            active_ids.push(entry.sender.clone());
+        }
+    }
+    if let Some(sender) = current_sender
+        && !active_ids.iter().any(|id| id == sender)
+    {
+        active_ids.insert(0, sender.to_owned());
+    }
+    ContextSnapshot { recent, active_ids }
+}
+
+fn snapshot_context(current_sender: Option<&str>) -> ContextSnapshot {
+    let mut history = history().lock().unwrap();
+    prune_history(&mut history);
+    snapshot_from(&history, current_sender)
+}
 
 fn char_units(c: char) -> usize {
     let cp = c as u32;
@@ -199,14 +309,41 @@ fn read_target(host: &dyn ClientHost) -> Target {
 }
 
 fn model_id(host: &dyn ClientHost) -> String {
+    // Development/test override; the settings model list stays unchanged.
+    if let Ok(model) = std::env::var("CHAT_TRANSLATE_MODEL")
+        && !model.trim().is_empty()
+    {
+        return model.trim().to_owned();
+    }
     let index = host.setting_choice("model_id").unwrap_or(0) as usize;
     lang::model_id(index).to_owned()
 }
 
-fn spawn_translate(tag: String, text: String, target: Target, model: String) {
+fn spawn_translate(
+    tag: String,
+    text: String,
+    target: Target,
+    model: String,
+    context: ContextSnapshot,
+) {
     let config = http::ApiConfig::from_env();
     std::thread::spawn(move || {
-        let result = http::translate(&config, &model, &target.name, &target.code, &text);
+        let chat_context = if context.is_empty() {
+            None
+        } else {
+            Some(http::ChatContext {
+                recent: &context.recent,
+                active_ids: &context.active_ids,
+            })
+        };
+        let result = http::translate(
+            &config,
+            &model,
+            &target.name,
+            &target.code,
+            &text,
+            chat_context.as_ref(),
+        );
         let _ = channel()
             .tx
             .lock()
@@ -442,6 +579,7 @@ impl Hooks for ChatTranslate {
         let target = send_target(&*host);
         let model = model_id(&*host);
         let tag = next_tag();
+        let context = snapshot_context(None);
         let show_echo = host.setting_bool("show_echo").unwrap_or(false);
         pending().lock().unwrap().insert(
             tag.clone(),
@@ -451,7 +589,7 @@ impl Hooks for ChatTranslate {
                 show_echo,
             },
         );
-        spawn_translate(tag, message.to_owned(), target, model);
+        spawn_translate(tag, message.to_owned(), target, model, context);
         Flow::Cancel
     }
 
@@ -473,6 +611,29 @@ impl Hooks for ChatTranslate {
             && key.starts_with("multiplayer.player.")
         {
             return Flow::Continue;
+        }
+        // Keep a short recent-history ring for later translation requests,
+        // including the local player's own chat (skipped for translation below).
+        let player_chat = event.player_message.map(|player| {
+            let source = player
+                .unsigned_content
+                .as_ref()
+                .map(Text::plain)
+                .unwrap_or_else(|| player.body.clone());
+            let source = source.trim().to_owned();
+            let sender = extract_sender(&event.message.plain(), &source);
+            (source, sender)
+        });
+        let current_sender = player_chat
+            .as_ref()
+            .and_then(|(_, sender)| sender.as_deref());
+        let context = snapshot_context(current_sender);
+        if let Some((source, Some(sender))) = &player_chat
+            && !source.is_empty()
+            && source.chars().any(char::is_alphabetic)
+        {
+            let clipped: String = source.chars().take(CONTEXT_MESSAGE_CHARS).collect();
+            record_history(sender, &clipped);
         }
         let own_server_message = is_server_announcement(event.chat_type);
         let system_message = is_system_message(event.chat_type, event.player_message.is_some());
@@ -527,7 +688,7 @@ impl Hooks for ChatTranslate {
                 player: event.player_message.is_some(),
             },
         );
-        spawn_translate(tag, source.to_owned(), target, model);
+        spawn_translate(tag, source.to_owned(), target, model, context);
         Flow::Cancel
     }
 
@@ -551,12 +712,71 @@ impl Hooks for ChatTranslate {
         _event: &mut ClientPlayerLoggingOutEvent,
     ) {
         pending().lock().unwrap().clear();
+        history().lock().unwrap().clear();
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn entry(sender: &str, message: &str) -> ContextEntry {
+        ContextEntry {
+            sender: sender.to_owned(),
+            message: message.to_owned(),
+            at: Instant::now(),
+        }
+    }
+
+    #[test]
+    fn extracts_senders_from_common_chat_formats() {
+        assert_eq!(
+            extract_sender("2Lost4Minecraft » 2 keys", "2 keys").as_deref(),
+            Some("2Lost4Minecraft")
+        );
+        assert_eq!(
+            extract_sender("<Alex> hello world", "hello world").as_deref(),
+            Some("Alex")
+        );
+        assert_eq!(
+            extract_sender("[VIP] Notch: hi there", "hi there").as_deref(),
+            Some("Notch")
+        );
+        assert_eq!(
+            extract_sender("[MVP+] Awin_x » näher", "näher").as_deref(),
+            Some("Awin_x")
+        );
+        assert_eq!(extract_sender("hello world", "hello world"), None);
+        assert_eq!(
+            extract_sender("[CHAT] 2Lost4Minecraft » 2 keys", "2 keys").as_deref(),
+            Some("2Lost4Minecraft")
+        );
+    }
+
+    #[test]
+    fn snapshot_keeps_last_four_messages_and_active_ids() {
+        let mut h = VecDeque::new();
+        for (sender, message) in [
+            ("Old1", "one"),
+            ("Old2", "two"),
+            ("Alex", "three"),
+            ("Alex", "four"),
+            ("Notch", "five"),
+            ("Alex", "six"),
+        ] {
+            h.push_back(entry(sender, message));
+        }
+        let snap = snapshot_from(&h, Some("NewPlayer"));
+        assert_eq!(snap.recent.len(), 4);
+        assert_eq!(snap.recent[0], ("Alex".to_owned(), "three".to_owned()));
+        assert_eq!(snap.recent[3], ("Alex".to_owned(), "six".to_owned()));
+        assert_eq!(
+            snap.active_ids,
+            vec!["NewPlayer", "Alex", "Notch", "Old2", "Old1"]
+        );
+        let no_current = snapshot_from(&h, None);
+        assert_eq!(no_current.active_ids, vec!["Alex", "Notch", "Old2", "Old1"]);
+    }
 
     #[test]
     fn replacing_a_body_keeps_the_decoration() {

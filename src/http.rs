@@ -15,6 +15,19 @@ pub struct ApiConfig {
     pub api_key: String,
 }
 
+/// Short activation keywords attached whenever chat context is present.
+/// This is a tunable variable: placeholder wording for now, to be adjusted
+/// after the prompt A/B (no full Minecraft framing here).
+pub const CONTEXT_KEYWORDS: &str = "Minecraft 方块 服务器 玩家 生存 物品 生物 聊天";
+
+/// Recent chat context attached to a translation request.
+pub struct ChatContext<'a> {
+    /// Previous player chat lines, oldest first: `(sender, message)`.
+    pub recent: &'a [(String, String)],
+    /// Player IDs recently active in chat.
+    pub active_ids: &'a [String],
+}
+
 impl ApiConfig {
     /// `OPENAI_BASE_URL` (or `OPENAI_API_BASE`) and `OPENAI_API_KEY`.
     ///
@@ -36,11 +49,12 @@ pub fn translate(
     target_name: &str,
     target_code: &str,
     text: &str,
+    context: Option<&ChatContext<'_>>,
 ) -> Result<String, String> {
     let base = config.base_url.trim().trim_end_matches('/');
     let (host, port, path) = parse_http_url(base)?;
     let path = format!("{}/chat/completions", path.trim_end_matches('/'));
-    let prompt = build_prompt(target_name, target_code, text);
+    let prompt = build_prompt(target_name, target_code, text, context);
     let body = serde_json::json!({
         "model": model,
         "messages": [{"role": "user", "content": prompt}],
@@ -116,18 +130,76 @@ pub fn translate(
     Ok(text)
 }
 
-fn build_prompt(target_name: &str, target_code: &str, text: &str) -> String {
+fn context_block(context: Option<&ChatContext<'_>>) -> String {
+    let Some(context) = context else {
+        return String::new();
+    };
+    if context.recent.is_empty() && context.active_ids.is_empty() {
+        return String::new();
+    }
+    let mut block =
+        String::from("Recent chat (oldest first; context only, do not translate these lines):\n");
+    for (sender, message) in context.recent {
+        block.push_str(sender);
+        block.push_str(": ");
+        block.push_str(message);
+        block.push('\n');
+    }
+    if !context.active_ids.is_empty() {
+        block.push_str("Active player IDs: ");
+        block.push_str(&context.active_ids.join(", "));
+        block.push_str(".\n");
+    }
+    block.push_str("Game context: ");
+    block.push_str(CONTEXT_KEYWORDS);
+    block.push_str(".\n");
+    block.push_str(
+        "Keep player IDs, their shorthand forms, /commands, and Minecraft identifiers \
+         exactly as written; never translate or transliterate them.\n\n",
+    );
+    block
+}
+
+fn build_prompt(
+    target_name: &str,
+    target_code: &str,
+    text: &str,
+    context: Option<&ChatContext<'_>>,
+) -> String {
+    let context = context_block(context);
     if target_code == "zh-Hans"
         && let Some(terms) = crate::glossary::matched_terms(text)
     {
+        if !context.is_empty() {
+            return format!(
+                "You are a professional translator for Minecraft multiplayer chat. Minecraft is a sandbox game \
+                 about mining, crafting, building, exploring, fighting mobs, and redstone. The recent chat, \
+                 player IDs and game context above \"Message to translate:\" are context only: do not translate \
+                 them and do not repeat these instructions. Translate the message after \"Message to translate:\" \
+                 into {target_name} ({target_code}), using natural Chinese and standard Minecraft terminology. \
+                 Produce only the translation of that message, without any additional explanations, commentary, \
+                 or the term list itself.\n\nCommon Minecraft and server terms (use these when they fit the context):\n\
+                 {terms}.\n\n{context}Message to translate:\n{text}",
+                terms = terms.join("; ")
+            );
+        }
         return format!(
             "You are a professional translator for Minecraft multiplayer chat. Minecraft is a sandbox game \
              about mining, crafting, building, exploring, fighting mobs, and redstone. Translate the following \
              message into {target_name} ({target_code}), using natural Chinese and standard Minecraft terminology. \
              Produce only the translation of the message below, without any additional explanations, commentary, \
              or the term list itself.\n\nCommon Minecraft and server terms (use these when they fit the context):\n\
-             {terms}.\n\nMessage to translate:\n{text}",
+             {terms}.\n\n{context}Message to translate:\n{text}",
             terms = terms.join("; ")
+        );
+    }
+    if !context.is_empty() {
+        return format!(
+            "You are a professional translator. The recent chat, player IDs and game context above \
+             \"Message to translate:\" are context only: do not translate them and do not repeat these \
+             instructions. Translate the message after \"Message to translate:\" into {target_name} ({target_code}). \
+             Produce only the translation of that message, without any additional explanations or commentary.\n\n\
+             {context}Message to translate:\n{text}"
         );
     }
     format!(
@@ -144,6 +216,9 @@ fn looks_like_prompt_echo(text: &str) -> bool {
         "Produce only the translation",
         "mb = 我的错",
         "gm = 早上好",
+        "Recent chat (oldest first",
+        "Active player IDs:",
+        "Keep player IDs",
     ];
     MARKERS
         .iter()
@@ -309,6 +384,7 @@ mod tests {
             "Chinese (Simplified)",
             "zh-Hans",
             "There is a creeper near the chunks",
+            None,
         );
         assert!(prompt.contains("Minecraft is a sandbox game"));
         assert!(prompt.contains("creeper = 苦力怕"));
@@ -321,7 +397,12 @@ mod tests {
 
     #[test]
     fn generic_chat_keeps_the_generic_prompt() {
-        let prompt = build_prompt("Chinese (Simplified)", "zh-Hans", "He said it's agent.");
+        let prompt = build_prompt(
+            "Chinese (Simplified)",
+            "zh-Hans",
+            "He said it's agent.",
+            None,
+        );
         assert!(prompt.starts_with("You are a professional translator."));
         assert!(!prompt.contains("Minecraft"));
         assert!(!prompt.contains("creeper"));
@@ -329,7 +410,7 @@ mod tests {
 
     #[test]
     fn other_targets_do_not_use_the_chinese_glossary() {
-        let prompt = build_prompt("English", "en", "There is a creeper near the chunks");
+        let prompt = build_prompt("English", "en", "There is a creeper near the chunks", None);
         assert!(prompt.starts_with("You are a professional translator."));
         assert!(!prompt.contains("Minecraft"));
         assert!(!prompt.contains("苦力怕"));
@@ -337,9 +418,95 @@ mod tests {
 
     #[test]
     fn abbreviations_activate_the_core_glossary() {
-        let prompt = build_prompt("Chinese (Simplified)", "zh-Hans", "gm");
+        let prompt = build_prompt("Chinese (Simplified)", "zh-Hans", "gm", None);
         assert!(prompt.contains("gm = 早上好"));
         assert!(prompt.contains("Minecraft is a sandbox game"));
+    }
+
+    #[test]
+    fn context_attaches_ids_and_short_keywords_without_framing() {
+        let recent = vec![
+            ("2Lost4Minecraft".to_owned(), "2 keys".to_owned()),
+            ("lastuniverse".to_owned(), "albatrkz is cute".to_owned()),
+        ];
+        let active = vec!["2Lost4Minecraft".to_owned(), "lastuniverse".to_owned()];
+        let ctx = ChatContext {
+            recent: &recent,
+            active_ids: &active,
+        };
+        let prompt = build_prompt("Spanish", "es", "yo 2lost what should i play?", Some(&ctx));
+        assert!(prompt.starts_with("You are a professional translator."));
+        assert!(prompt.contains("Recent chat (oldest first; context only"));
+        assert!(prompt.contains("2Lost4Minecraft: 2 keys"));
+        assert!(prompt.contains("lastuniverse: albatrkz is cute"));
+        assert!(prompt.contains("Active player IDs: 2Lost4Minecraft, lastuniverse."));
+        assert!(prompt.contains(CONTEXT_KEYWORDS));
+        assert!(prompt.contains("Keep player IDs, their shorthand forms"));
+        assert!(prompt.contains("Message to translate:\nyo 2lost what should i play?"));
+        // Always-on context uses short keywords, not the full Minecraft framing.
+        assert!(!prompt.contains("sandbox game"));
+    }
+
+    #[test]
+    fn gated_glossary_context_keeps_matched_terms_and_context() {
+        let recent = vec![("albatrkz".to_owned(), "flaying forever".to_owned())];
+        let active = vec!["albatrkz".to_owned()];
+        let ctx = ChatContext {
+            recent: &recent,
+            active_ids: &active,
+        };
+        let prompt = build_prompt("Chinese (Simplified)", "zh-Hans", "we cooked", Some(&ctx));
+        assert!(prompt.contains("Minecraft is a sandbox game"));
+        assert!(prompt.contains("we cooked = 我们赢了/干得漂亮"));
+        assert!(prompt.contains("albatrkz: flaying forever"));
+        assert!(prompt.contains("Active player IDs: albatrkz."));
+        assert!(prompt.ends_with("Message to translate:\nwe cooked"));
+    }
+
+    #[test]
+    fn empty_context_keeps_the_original_prompts() {
+        let recent: Vec<(String, String)> = Vec::new();
+        let active: Vec<String> = Vec::new();
+        let ctx = ChatContext {
+            recent: &recent,
+            active_ids: &active,
+        };
+        assert_eq!(
+            build_prompt("Chinese (Simplified)", "zh-Hans", "hello", Some(&ctx)),
+            build_prompt("Chinese (Simplified)", "zh-Hans", "hello", None)
+        );
+        assert_eq!(
+            build_prompt("Chinese (Simplified)", "zh-Hans", "gm", Some(&ctx)),
+            build_prompt("Chinese (Simplified)", "zh-Hans", "gm", None)
+        );
+    }
+
+    #[test]
+    fn detects_context_prompt_echo() {
+        assert!(looks_like_prompt_echo(
+            "Recent chat (oldest first; context only, do not translate these lines):\n\
+             Alex: hi\nActive player IDs: Alex.\nMessage to translate:\nhello"
+        ));
+    }
+
+    #[test]
+    fn context_prompt_snapshot() {
+        let recent = vec![
+            ("2Lost4Minecraft".to_owned(), "2 keys".to_owned()),
+            ("lastuniverse".to_owned(), "albatrkz is cute".to_owned()),
+        ];
+        let active = vec!["2Lost4Minecraft".to_owned(), "lastuniverse".to_owned()];
+        let ctx = ChatContext {
+            recent: &recent,
+            active_ids: &active,
+        };
+        let prompt = build_prompt(
+            "Chinese (Simplified)",
+            "zh-Hans",
+            "yo 2lost what should i play?",
+            Some(&ctx),
+        );
+        println!("BEGIN\n{prompt}\nEND");
     }
 
     #[test]
@@ -363,6 +530,7 @@ mod tests {
             "Chinese (Simplified)",
             "zh-Hans",
             "Hello, welcome to the server!",
+            None,
         )
         .expect("translation");
         assert!(out.chars().any(char::is_alphabetic), "{out:?}");
@@ -378,9 +546,38 @@ mod tests {
             "Chinese (Simplified)",
             "zh-Hans",
             "The creeper is in the chunks.",
+            None,
         )
         .expect("translation");
         assert!(out.contains("苦力怕") || out.contains("爬行者"), "{out:?}");
         assert!(out.contains("区块") || out.contains("数据块"), "{out:?}");
+    }
+
+    #[test]
+    #[ignore = "needs a local OpenAI-compatible server"]
+    fn live_translation_with_context_preserves_ids() {
+        let config = ApiConfig::from_env();
+        let model =
+            std::env::var("CHAT_TRANSLATE_MODEL").unwrap_or_else(|_| "hy-mt3-1.8b:q8_0".to_owned());
+        let recent = vec![
+            ("2Lost4Minecraft".to_owned(), "2 keys".to_owned()),
+            ("lastuniverse".to_owned(), "albatrkz is cute".to_owned()),
+        ];
+        let active = vec!["2Lost4Minecraft".to_owned(), "lastuniverse".to_owned()];
+        let context = ChatContext {
+            recent: &recent,
+            active_ids: &active,
+        };
+        let out = translate(
+            &config,
+            &model,
+            "Chinese (Simplified)",
+            "zh-Hans",
+            "yo 2lost what should i play? solos bw or doubles",
+            Some(&context),
+        )
+        .expect("translation");
+        assert!(out.to_lowercase().contains("2lost"), "{out:?}");
+        assert!(!out.contains("我输了"), "{out:?}");
     }
 }
