@@ -1,8 +1,8 @@
 **Project:** `chat_translate` — **update existing entry**
 
-**File** (one new `[[versions]]` record):
+**File** (one new `[[versions]]` record on top of main's 0.1.5):
 
-- https://github.com/Awin-G/horizon-chat-translate/releases/download/v0.1.5/chat_translate-0.1.5.hmod
+- https://github.com/Awin-G/horizon-chat-translate/releases/download/v0.1.7/chat_translate-0.1.7.hmod
 
 - [x] I made it, or I am allowed to publish it, under the licence the entry names.
 - [ ] If it ports or translates another mod, the original's licence allows it (or its authors agreed), and my page credits and links the original.
@@ -11,33 +11,48 @@
 - [x] The `source` link has the code this file was built from.
 - [x] I ran `cargo horizon-mod check <file>` and it passed.
 
-The port/translation box is unticked because this is original work, not a port or translation of another mod; no upstream code, assets or language text is used.
+The port/translation box is unticked because this is original work, not a port or translation of another mod.
 
-This updates the existing `chat_translate` entry with **0.1.5**, keeping 0.1.4–0.1.0 for history.
+This supersedes the blocked 0.1.6 draft in this PR (0.1.6 was never published to the registry). The reviewer's blocking issue is fixed: `OPENAI_API_KEY` is now sent only to the configured `OPENAI_BASE_URL` / `OPENAI_API_BASE` endpoint; all other startup-discovery probe URLs (common local ports and `CHAT_TRANSLATE_SCAN_URLS`) receive no bearer token. A new unit test (`discovery_sends_the_api_key_only_to_the_configured_base_url`) covers it.
 
-> **New release:** `chat_translate-0.1.5.hmod` (**487,542 bytes**, SHA-256
-> `b75dd5db87263d6eff24bc6d969bbfef5a50294f5e6cee2d63f3560e49b764a3`), built by the
-> repository's release workflow and passing `cargo horizon-mod check`.
+> **New release:** `chat_translate-0.1.7.hmod` (**596,201 bytes**, SHA-256
+> `48d2ddc1eb8c43b47516ec1686fe296fa09daa31e403bb7284cbad8d702903f0`), built by the
+> repository's release workflow from tag `v0.1.7` and passing `cargo horizon-mod check`.
 
-### What's new in 0.1.5
+### What's new in 0.1.7
 
-- **Recent chat and player-ID context.** Incoming chat and `/translate` / `/ts` requests now carry up to **4 previous player-chat lines** (`Sender: original text`, oldest first) and a list of **recently active player IDs** from the last 8 player-chat lines within a 10-minute window. The prompt asks the model to translate only the current message and keep player names, shorthand forms (e.g. `2lost` for `2Lost4Minecraft`), `/commands` and Minecraft identifiers verbatim. Context is in memory only, 200 characters per line, drops consecutive exact duplicates and is cleared on logout; join/leave, system announcements, overlays and cancelled messages are not recorded. The local player's own chat is kept as context but is still not translated back.
-- **Short activation keywords, not full framing.** The always-on context block uses only a short tunable game-keyword line (`CONTEXT_KEYWORDS` in `src/http.rs`, a placeholder in 0.1.5). The full Minecraft framing prompt remains only in the gated Simplified Chinese glossary branch. Messages without context keep the 0.1.4 prompts unchanged.
-- **`CHAT_TRANSLATE_MODEL` environment override.** Selects a model ID without changing the built-in settings list (`translategemma:4b`, `translategemma:12b`, `aya-expanse:8b`, `qwen3.5:9b`).
-- **README recommendation.** The README now recommends Tencent **Hy-MT3-1.8B** (`tencent/Hy-MT3-1.8B-GGUF` on Hugging Face and ModelScope, Apache 2.0). It is not bundled; the local context tests used a Q8_0 Ollama import named `hy-mt3-1.8b:q8_0` selected with `CHAT_TRANSLATE_MODEL`.
-- Prompt-echo detection now also rejects echoed context blocks.
-- **Privacy note updated:** recent chat lines and player IDs in the context block are sent to the same configured API as the translated message (local Ollama by default). Context is memory-only and cleared on logout.
+- **`/ts` target languages and private messages.** `/translate` / `/ts` accept
+  `/ts [@player] [#language] <message>`: `#language` overrides the Send language and
+  `@player` sends the translation with `/msg <player> <translation>`. The rest of the line
+  is the message with internal spaces preserved; `--` escapes a message starting with `@`/`#`.
+- **`#` language and `@` player completion.** A custom Greedy command argument completes
+  target languages by the current interface language's name or short code, and players from
+  the client Tab list (falling back to recent chat peers), replacing only the current token.
+- **UI-language language names.** All 145 language files now have CLDR/Babel-localized
+  settings labels with region (`英语 (美国)` / `English (United States)`) and shorter `/ts`
+  target names (`#西班牙语`, `#俄语`, `#繁体中文` / `#Chinese`, `#Spanish`,
+  `#Traditional Chinese`). Short codes and English aliases still work; joke/constructed
+  variants keep their native name when CLDR has none.
+- **Private-message translation with isolated context.** Incoming `/msg` lines translate
+  regardless of the Translate system messages toggle, keeping the sender prefix and styling;
+  Show original / Fold original still apply. Outgoing `/msg` lines are recorded but not
+  translated, and private context is per peer, separate from public chat.
+- **Recommended model and dynamic discovery.** Added `hy-mt3-1.8b-mc:q8_0` with friendly
+  localized labels, smallest-available first-run default, sorted/deduplicated `/v1/models`
+  discovery, one-line model tooltips, missing-model hint, and removal of the
+  `CHAT_TRANSLATE_MODEL` override so the visible choice is always sent.
+- **Scoped API key in startup discovery.** `OPENAI_API_KEY` is only sent to the configured
+  base URL; probe URLs receive no `Authorization` header.
 
 ### Verification
 
-- `cargo test`: **27 passed, 3 ignored**. The three ignored live tests passed against local Ollama: `translategemma:4b` generic round trip, `translategemma:4b` glossary prompt, and `hy-mt3-1.8b:q8_0` with context (`yo 2lost what should i play? solos bw or doubles` preserves `2Lost` and no longer returns `我输了`).
-- `python3 tools/verify_langs.py`: 145 language files x 30 setting keys pass.
-- `cargo horizon-mod build`, `check` and `fits` pass; the release asset is 487,542 bytes with the SHA above. `uses.json` is updated (178 API items); `cargo horizon-mod fits` reports `ee172b7` and `0342a42` both fit.
-- **0.1.5 context behavior is not separately in-game tested**; it is covered by unit tests (sender extraction, context snapshot/ring, prompt construction, echo detection) and live Ollama API tests. The official-server end-to-end context run is still pending. Earlier in-game checks (0.1.3 UI/system-toggle on 26.4.1 `0342a42`, two offscreen clients, local offline dedicated server) remain valid; the seven screenshots are unchanged and still accurate.
-
-### Build proof
-
-- Built with `cargo-horizon-mod` at the manifest's pinned Horizon `c666da0ce8ba97d5542e9d321d40f9df10455e29` (Mixins `e59da9094f0c2fdda6c627fe9eff22dec6a906f0`), using only the public mod API. The release workflow built the same asset from tag `v0.1.5`. `uses.json` is in the package and the source contains no `unsafe` code.
-- Local `cargo horizon-mod check` on `chat_translate-0.1.5.hmod` passes: 487,542 bytes, `b75dd5db...`.
-
-No other registry entry is changed.
+- `cargo fmt -- --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`:
+  **36 passed, 3 ignored** (new tests cover `/ts` parsing, language aliases/UI names,
+  `#`/`@` completion, private-message body/peer extraction, per-peer context isolation and
+  key-scoped discovery).
+- `python3 tools/verify_langs.py`: 145 languages x (31 setting keys + 145 localized
+  settings names + 83 localized target names).
+- `cargo horizon-mod build`, `check` and `fits` pass (`050b304 fits`); `uses.json` is synced
+  from the built package. Release workflow built and published the asset from tag `v0.1.7`.
+- In-game verification of the new `/ts` completion and private-chat paths is still pending;
+  the earlier 0.1.3 two-client checks remain valid for unchanged UI behavior.
