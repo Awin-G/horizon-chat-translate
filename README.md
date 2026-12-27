@@ -1,8 +1,10 @@
 # Chat Translate
 
 Local chat translation for **Horizon 26.3**. A **client-only native mod** that works on any
-server: `/translate <message>` (or `/ts <message>`) sends a translated chat line, and incoming
-chat is translated into your reading language through an OpenAI-compatible API.
+server: `/translate <message>` (or `/ts <message>`) sends a translated chat line,
+`/ts #<language> <message>` chooses the target language, and `/ts @<player> <message>` sends a
+private message. Incoming chat and private messages are translated into your reading language
+through an OpenAI-compatible API.
 
 <p align="center"><img src="icon.png" width="128" alt="Chat Translate icon"></p>
 
@@ -25,6 +27,7 @@ chat is translated into your reading language through an OpenAI-compatible API.
 > “翻译系统消息”开关默认开启，关闭后服务器和系统消息（包括 `/say` 公告）保持原文，普通玩家聊天仍然翻译。
 > 翻译到简体中文时，如果消息里出现已知的 Minecraft/服务器术语，会附加 Minecraft 提示词、常用服务器缩写和当前消息命中的术语解释；没有命中术语的普通聊天继续使用原来的通用提示词。
 > 0.1.5 起，收到聊天和 `/translate` 都会在内存里保留最近 4 条玩家聊天和近期活跃玩家 ID 作为上下文（10 分钟内有效，退出登录清空），提示词里要求玩家名、ID 缩写和 `/命令` 原样保留。始终附带的上下文只含一行可调的 Minecraft 关键词，不附完整 Minecraft 框架。模型在设置页选择；首次启动会优先选中已安装的最小常见翻译模型（推荐 `hy-mt3-1.8b-mc:q8_0`），`CHAT_TRANSLATE_MODEL` 环境变量不再覆盖选择。
+> `/ts`（`/translate` 同样）支持 `@玩家` 私聊目标和 `#语言` 目标语言覆盖，`@`/`#` 都有补全；目标语言既可用简写（`#es`、`#ru`、`#zh_tw`），也可用**当前界面语言里的名称**（中文界面 `#西班牙语`、`#俄语`、`#繁体中文`，英文界面 `#chinese`、`#spanish`）。消息从第一个普通词开始，内部空格原样保留；消息本身以 `@`/`#` 开头时用 `--` 转义。设置里的语言列表同样按当前界面语言本地化（CLDR），例如中文界面显示“英语 (美国)”“西班牙语 (西班牙)”。私聊消息会保留“某玩家悄悄对你说”前缀并单独按对端玩家保存上下文。
 
 ## Screenshots
 
@@ -44,10 +47,25 @@ chat is translated into your reading language through an OpenAI-compatible API.
 - **Enable translation** is the master switch, on by default. When it is off, incoming chat is
   left in its original language, no translation requests are made, and `/translate` reports
   `[chat_translate] Chat Translate is off.` instead of sending.
-- **`/translate <message>`** and its short alias **`/ts <message>`** are client commands. They
-  translate the message into your **Send language** (English by default) and send it as
-  ordinary chat. The server sees a normal chat message, not the command, so they work in
-  single-player, on LAN, on a dedicated server and even when the server has no Chat Translate.
+- **`/translate <message>`** and its short alias **`/ts`** are client commands. Syntax:
+  `/ts [@player] [#language] <message>`; the two options may appear in either order.
+  Without `#language` the message goes to your **Send language** (English by default).
+  With `@player` the translated text is sent with `/msg <player> <translation>` instead of
+  public chat. Everything after the leading options is the message, so spaces are preserved;
+  use `--` before a message that itself starts with `@` or `#`. A target language may be a
+  short code (`#es`, `#ja`, `#zh_tw`, `#zh-Hans`) or the name shown in the current interface
+  language (`#西班牙语`, `#俄语`, `#繁体中文`; in English `#chinese`, `#spanish`,
+  `#Simplified Chinese`). Names with spaces may be quoted as `#"Traditional Chinese"`.
+- **Completion.** `#` completes target languages from the current interface language (tooltip
+  shows the short code); `@` completes players from the client Tab list, falling back to recent
+  chat peers. Completion replaces only the token being typed and works for a client command
+  even though ordinary chat completion cannot see `/` commands.
+- **Private messages.** Incoming `/msg` lines are detected from Minecraft's
+  `commands.message.display.incoming` / `msg_command_incoming` format and translated even when
+  **Translate system messages** is off. The sender prefix and styling are kept, and Show
+  original / Fold original still apply. Outgoing vanilla `/msg` lines are left untranslated and
+  recorded for context. Private context is kept per peer, separately from public chat, with the
+  same 10-minute TTL and 8-line ring; it is cleared on logout.
 - **Incoming chat** is translated into your **Read language** (the interface language by
   default). Player names, click/hover components and the original formatting are preserved.
 - **Minecraft glossary for Simplified Chinese.** When the target is Simplified Chinese and
@@ -96,8 +114,9 @@ chat is translated into your reading language through an OpenAI-compatible API.
 - **No client wait.** Translation requests run on a worker thread; the client tick only
   collects finished results and never blocks on the API.
 - **Language files** for the mod's own labels, tooltips and language chooser are included for
-  all 145 Minecraft languages. They are original AI-assisted text; no Minecraft language file
-  is copied into the package.
+  all 145 Minecraft languages. The mod's UI labels are original AI-assisted text; localized
+  language names come from CLDR through Babel. No Minecraft language file is copied into the
+  package.
 
 ## Settings
 
@@ -111,8 +130,8 @@ The settings are registered in the normal native settings page:
 | Fold original | `ON` | With Show original on, show the original as one gray line above the translation. Long originals are truncated to about 56 Latin characters (wide characters count double) with `…`. |
 | Translate system messages | `ON` | Translate server and other non-player messages, including `/say` announcements. Turn off to leave them in their original language; ordinary player chat still translates. |
 | Show translation echo | `OFF` | Show the mod's local `[translate] original → translated` line when `/translate` sends a message. The server's normal chat echo still appears when this is off. |
-| Send language | `English` | Language that `/translate` sends messages in. All 145 Minecraft languages are listed. |
-| Read language | `Same as interface language` | Language incoming messages are translated into. The first option follows the game's current language. |
+| Send language | `English` | Default language that `/translate` / `/ts` sends messages in when no `#language` is given. All 145 Minecraft languages are listed with names localized into the current interface language plus their region. |
+| Read language | `Same as interface language` | Language incoming messages are translated into. The first option follows the game's current language; the other names are localized the same way as Send language. |
 | Translation model | Smallest available translation model | The OpenAI-compatible model used for translation. Built-in choices: **Hy-MT3 Minecraft 1.8B (Recommended)** (`hy-mt3-1.8b-mc:q8_0`), `translategemma:4b`, `translategemma:12b`, `aya-expanse:8b`, `qwen3.5:9b`, plus model IDs discovered at startup from `OPENAI_BASE_URL` and common local OpenAI-compatible gateways (Ollama, Magpie, CC Switch, LM Studio, vLLM). A saved choice always wins; on first run the mod prefers the Minecraft fine-tune, then the smallest common translation model installed, else the first available model. |
 
 There is no config file and no API URL/key setting. The endpoint and key are read from the
@@ -188,12 +207,16 @@ TranslateGemma language code in `src/lang.rs` and `tools/languages.json`:
   example Asturian → Spanish, Bavarian → German, Lombard → Italian, Friulian → Italian and
   Silesian → Polish.
 
-The original Minecraft language name is still shown in the language choice, so you can pick
-the language you play in even when translation falls back. The mod's own labels, tooltips and
-the "Same as interface language" option are translated into all 145 languages; language names
-are native names. Those translations are machine-generated with a local model and are not
-reviewed by native speakers. Joke and very small languages intentionally reuse the parent
-language's text. Mistakes are expected.
+Language names in the settings and in `/ts` are generated from CLDR through Babel and are
+localized into the current interface language, with the region appended in settings (for
+example `zh_cn` shows `英语 (美国)` and `西班牙语 (西班牙)`; English shows
+`Simplified Chinese (China)` and `Spanish (Spain)`). `/ts` target names use the shorter form
+without a region (`#西班牙语`, `#Simplified Chinese`) and still accept all short codes. Joke
+or constructed Minecraft variants that CLDR cannot name accurately keep their native names
+(for example `Pirate Speak`, `LOLCAT` and `Сахалыы`) and fall back to the parent translation
+code. The rest of the mod's own labels, tooltips and the "Same as interface language" option
+are translated into all 145 languages; those UI translations were machine-generated with a
+local model and are not reviewed by native speakers. Mistakes are expected.
 
 ## Server messages and multiplayer
 
@@ -293,10 +316,16 @@ leaves it out of a newer build.
 
 ## Verification
 
-- `cargo test` (27 passed, 3 ignored) covers the HTTP URL parser, the chunked response decoder,
+- `cargo test` (35 passed, 3 ignored) covers the HTTP URL parser, the chunked response decoder,
   the message replacement/fold helpers, the system-message classification, glossary matching,
   chat sender extraction, the 4-message context snapshot/active IDs, prompt construction and
-  prompt-echo detection. The three ignored tests need a local OpenAI-compatible endpoint.
+  prompt-echo detection, `/ts` language/player parsing, `#`/`@` completion, private-message
+  peer/body extraction and per-peer context isolation. The three ignored tests need a local
+  OpenAI-compatible endpoint.
+- `python3 tools/verify_langs.py` checks that all 145 language files exist and carry the
+  setting keys, 145 localized settings language names and 83 localized `/ts` target names.
+  `tools/gen_lang_names.py` regenerates those names from CLDR through Babel; `tools/gen_langs.py`
+  now runs it after writing the other keys.
 - `python3 tools/verify_langs.py` checks that all 145 language files exist and carry the
   setting keys.
 - `cargo horizon-mod build` and `check` build and validate the package.
@@ -365,8 +394,9 @@ connection history; the `styled` array is the chat actually drawn.
 - The model is a user choice; the mod does not download, start or manage Ollama. A missing
   model or an unreachable endpoint falls back to the original message.
 - Translation quality is the model's; short chat lines, names and slang can be mistranslated.
-  The UI labels and language names are machine-translated and have not been reviewed by native
-  speakers.
+  The mod's own UI labels were machine-translated with a local model and have not been reviewed
+  by native speakers; language names come from CLDR through Babel, with Minecraft's joke
+  variants kept in their native form when CLDR has no accurate name.
 - There is no per-server translation switch, no custom prompt and no user-editable glossary in
   v1. The built-in glossary is a static Rust table in `src/glossary.rs`, currently used only
   for Simplified Chinese; edit it and rebuild to add terms. Other target languages use the
@@ -382,7 +412,9 @@ connection history; the `styled` array is the chat actually drawn.
   as the first-run default. `CHAT_TRANSLATE_MODEL` is ignored; the settings choice is always
   authoritative.
 - The client sends the message text to the configured API. With the default localhost Ollama,
-  nothing leaves the machine; a remote endpoint receives the text.
+  nothing leaves the machine; a remote endpoint receives the text. Private messages are
+  translated through the same configured API and their recent lines are kept in a separate
+  per-peer context; they are not mixed into public-chat context.
 - The join/leave filter covers Horizon's `multiplayer.player.*` localization. Other
   client-localized system lines (for example some modded status lines that are already in the
   target language) are translated while Translate system messages is on.

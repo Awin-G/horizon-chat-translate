@@ -34,6 +34,8 @@ const CONTEXT_MESSAGE_CHARS: usize = 200;
 // Static `lang::MODELS` entries come first, so existing saved selections keep
 // their meaning; discovered IDs are appended starting at lang::MODELS.len().
 static DISCOVERED_MODELS: OnceLock<Vec<String>> = OnceLock::new();
+static UI_NAMES: OnceLock<Mutex<UiNames>> = OnceLock::new();
+static PLAYER_NAMES: OnceLock<Mutex<Vec<String>>> = OnceLock::new();
 const SCAN_PORTS: &[u16] = &[
     11434, // Ollama
     11435, // alternate Ollama / local gateway
@@ -56,6 +58,20 @@ struct ContextEntry {
 struct ContextSnapshot {
     recent: Vec<(String, String)>,
     active_ids: Vec<String>,
+}
+
+#[derive(Clone, Debug)]
+struct UiLanguageName {
+    mc: &'static str,
+    tg: &'static str,
+    label: String,
+    target: String,
+}
+
+#[derive(Default)]
+struct UiNames {
+    code: String,
+    entries: Vec<UiLanguageName>,
 }
 
 impl ContextSnapshot {
@@ -150,6 +166,633 @@ fn snapshot_context(current_sender: Option<&str>) -> ContextSnapshot {
     snapshot_from(&history, current_sender)
 }
 
+fn private_history() -> &'static Mutex<HashMap<String, VecDeque<ContextEntry>>> {
+    static HISTORY: OnceLock<Mutex<HashMap<String, VecDeque<ContextEntry>>>> = OnceLock::new();
+    HISTORY.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+fn prune_private_history(map: &mut HashMap<String, VecDeque<ContextEntry>>) {
+    for entries in map.values_mut() {
+        prune_history(entries);
+    }
+    map.retain(|_, entries| !entries.is_empty());
+}
+
+fn record_private_history(peer: &str, sender: &str, message: &str) {
+    let mut map = private_history().lock().unwrap();
+    prune_private_history(&mut map);
+    let entries = map.entry(peer.to_owned()).or_default();
+    if let Some(last) = entries.back()
+        && last.sender == sender
+        && last.message == message
+    {
+        return;
+    }
+    entries.push_back(ContextEntry {
+        sender: sender.to_owned(),
+        message: message.to_owned(),
+        at: Instant::now(),
+    });
+    while entries.len() > ACTIVE_WINDOW_MESSAGES {
+        entries.pop_front();
+    }
+}
+
+fn snapshot_private_context(peer: &str, current_sender: Option<&str>) -> ContextSnapshot {
+    let mut map = private_history().lock().unwrap();
+    prune_private_history(&mut map);
+    let empty = VecDeque::new();
+    let entries = map.get(peer).unwrap_or(&empty);
+    snapshot_from(entries, current_sender)
+}
+
+fn ui_names() -> &'static Mutex<UiNames> {
+    UI_NAMES.get_or_init(|| Mutex::new(UiNames::default()))
+}
+
+fn player_names() -> &'static Mutex<Vec<String>> {
+    PLAYER_NAMES.get_or_init(|| Mutex::new(Vec::new()))
+}
+
+fn refresh_ui_names(host: &dyn ClientHost) {
+    let code = host.client_session().client_language().unwrap_or_default();
+    let mut cache = ui_names().lock().unwrap();
+    if cache.code == code && !cache.entries.is_empty() {
+        return;
+    }
+    let mut targets: HashMap<&'static str, String> = HashMap::new();
+    for language in lang::LANGUAGES {
+        targets.entry(language.tg).or_insert_with(|| {
+            let key = format!(
+                "chat_translate.target.{}",
+                language.tg.to_ascii_lowercase().replace('-', "_")
+            );
+            host.translate(&key)
+                .unwrap_or_else(|| language.tg_name.to_owned())
+        });
+    }
+    cache.entries = lang::LANGUAGES
+        .iter()
+        .map(|language| UiLanguageName {
+            mc: language.mc,
+            tg: language.tg,
+            label: host
+                .translate(&format!("chat_translate.lang.{}", language.mc))
+                .unwrap_or_else(|| language.tg_name.to_owned()),
+            target: targets[language.tg].clone(),
+        })
+        .collect();
+    cache.code = code;
+}
+
+fn refresh_player_names(host: &dyn ClientHost) {
+    if let Some(tab) = host.client_session().client_tab_list() {
+        let mut names: Vec<String> = tab
+            .entries
+            .into_iter()
+            .map(|entry| entry.name)
+            .filter(|name| !name.trim().is_empty())
+            .collect();
+        names.sort();
+        names.dedup();
+        *player_names().lock().unwrap() = names;
+    }
+}
+
+fn local_player_name(host: &dyn ClientHost) -> Option<String> {
+    let uuid = host.local_player()?.uuid();
+    host.client_session()
+        .client_tab_list()?
+        .entries
+        .into_iter()
+        .find(|entry| entry.uuid == uuid)
+        .map(|entry| entry.name)
+}
+
+fn chinese_language(traditional: bool) -> lang::Language {
+    let tg = if traditional { "zh-Hant" } else { "zh-Hans" };
+    lang::LANGUAGES
+        .iter()
+        .copied()
+        .find(|language| language.tg == tg)
+        .unwrap_or(lang::LANGUAGES[0])
+}
+
+fn default_chinese_language() -> lang::Language {
+    let traditional = ui_names()
+        .lock()
+        .map(|cache| cache.code == "zh_tw" || cache.code == "zh_hk")
+        .unwrap_or(false);
+    chinese_language(traditional)
+}
+
+fn language_alias_candidates() -> Vec<(String, lang::Language)> {
+    let mut raw: Vec<(String, lang::Language)> = Vec::new();
+    let han = chinese_language(false);
+    let hant = chinese_language(true);
+    let zh_default = default_chinese_language();
+    for language in lang::LANGUAGES {
+        raw.push((language.mc.to_owned(), *language));
+        raw.push((language.mc.replace('_', "-"), *language));
+        raw.push((language.tg.to_owned(), *language));
+        raw.push((language.tg.replace('-', "_"), *language));
+        raw.push((language.tg_name.to_owned(), *language));
+        if !language.tg.starts_with("zh-")
+            && let Some(base) = language.tg_name.split(" (").next()
+        {
+            raw.push((base.to_owned(), *language));
+        }
+    }
+    for alias in ["chinese", "中文", "zh"] {
+        raw.push((alias.to_owned(), zh_default));
+    }
+    for alias in [
+        "simplified chinese",
+        "chinese (simplified)",
+        "chinese simplified",
+        "简体中文",
+    ] {
+        raw.push((alias.to_owned(), han));
+    }
+    for alias in [
+        "traditional chinese",
+        "chinese (traditional)",
+        "chinese traditional",
+        "繁体中文",
+        "繁體中文",
+    ] {
+        raw.push((alias.to_owned(), hant));
+    }
+    if let Ok(cache) = ui_names().lock() {
+        for entry in &cache.entries {
+            if let Some(language) = lang::LANGUAGES
+                .iter()
+                .copied()
+                .find(|language| language.mc == entry.mc)
+            {
+                raw.push((entry.target.clone(), language));
+                raw.push((entry.label.clone(), language));
+            }
+        }
+    }
+    let mut seen: Vec<String> = Vec::new();
+    let mut out = Vec::new();
+    for (name, language) in raw {
+        let key = name.trim().to_lowercase();
+        if key.is_empty() || seen.contains(&key) {
+            continue;
+        }
+        seen.push(key);
+        out.push((name, language));
+    }
+    out
+}
+
+fn resolve_language_name(raw: &str) -> Option<lang::Language> {
+    let needle = raw.trim().to_lowercase();
+    if needle.is_empty() {
+        return None;
+    }
+    let normalized = needle.replace('-', "_");
+    for language in lang::LANGUAGES {
+        if language.mc.eq_ignore_ascii_case(&normalized) {
+            return Some(*language);
+        }
+    }
+    for language in lang::LANGUAGES {
+        if language.tg.eq_ignore_ascii_case(&needle)
+            || language.tg.to_ascii_lowercase().replace('-', "_") == normalized
+        {
+            return Some(*language);
+        }
+    }
+    for (name, language) in language_alias_candidates() {
+        if name.trim().to_lowercase() == needle {
+            return Some(language);
+        }
+    }
+    None
+}
+
+fn ci_prefix_len(input: &str, candidate: &str) -> Option<usize> {
+    if candidate.is_empty() {
+        return None;
+    }
+    let count = candidate.chars().count();
+    let mut matched = 0usize;
+    let mut end = 0usize;
+    let mut cand = candidate.chars();
+    for (index, ch) in input.char_indices() {
+        let Some(expected) = cand.next() else {
+            break;
+        };
+        if ch.to_lowercase().collect::<String>() != expected.to_lowercase().collect::<String>() {
+            return None;
+        }
+        matched += 1;
+        end = index + ch.len_utf8();
+    }
+    (matched == count).then_some(end)
+}
+
+fn parse_quoted_at(input: &str) -> Result<(String, usize), String> {
+    let mut chars = input.char_indices();
+    let (_, quote) = chars
+        .next()
+        .ok_or_else(|| "Missing quoted language.".to_owned())?;
+    let mut out = String::new();
+    let mut escaped = false;
+    for (index, ch) in chars {
+        if escaped {
+            out.push(ch);
+            escaped = false;
+        } else if ch == '\\' {
+            escaped = true;
+        } else if ch == quote {
+            return Ok((out, index + ch.len_utf8()));
+        } else {
+            out.push(ch);
+        }
+    }
+    Err("Unterminated quoted language.".to_owned())
+}
+
+const TS_USAGE: &str = "Usage: /ts [@player] [#language] <message>";
+
+fn parse_hash_language(rest: &str) -> Result<(lang::Language, usize), String> {
+    let first = rest.chars().next().ok_or_else(|| TS_USAGE.to_owned())?;
+    if first == '"' || first == '\'' {
+        let (name, consumed) = parse_quoted_at(rest)?;
+        if consumed < rest.len()
+            && !rest[consumed..]
+                .chars()
+                .next()
+                .is_some_and(char::is_whitespace)
+        {
+            return Err(TS_USAGE.to_owned());
+        }
+        let language = resolve_language_name(&name)
+            .ok_or_else(|| format!("Unknown language '#{name}'. Type # to see choices."))?;
+        return Ok((language, consumed));
+    }
+    let mut best: Option<(usize, lang::Language)> = None;
+    for (name, language) in language_alias_candidates() {
+        if let Some(len) = ci_prefix_len(rest, &name)
+            && (len == rest.len() || rest[len..].chars().next().is_some_and(char::is_whitespace))
+            && best.is_none_or(|(best_len, _)| len > best_len)
+        {
+            best = Some((len, language));
+        }
+    }
+    if let Some((len, language)) = best {
+        return Ok((language, len));
+    }
+    let token = rest.split_whitespace().next().unwrap_or("");
+    Err(format!(
+        "Unknown language '#{token}'. Type # to see choices."
+    ))
+}
+
+fn valid_player_name(name: &str) -> bool {
+    !name.is_empty()
+        && name.chars().count() <= 32
+        && name
+            .chars()
+            .all(|ch| ch.is_alphanumeric() || matches!(ch, '_' | '-' | '.'))
+}
+
+fn parse_player_token(rest: &str) -> Result<(String, usize), String> {
+    if rest.chars().next().is_none_or(char::is_whitespace) {
+        return Err("Invalid player '@'.".to_owned());
+    }
+    let token = rest.split_whitespace().next().unwrap_or("");
+    if !valid_player_name(token) {
+        return Err(format!("Invalid player '@{token}'."));
+    }
+    Ok((token.to_owned(), token.len()))
+}
+
+#[derive(Clone, Debug)]
+struct ParsedTsArgs {
+    player: Option<String>,
+    language: Option<lang::Language>,
+    message: String,
+}
+
+fn parse_ts_args(input: &str) -> Result<ParsedTsArgs, String> {
+    let mut rest = input.trim_start();
+    let mut player = None;
+    let mut language = None;
+    while !rest.is_empty() {
+        if rest == "--"
+            || (rest.starts_with("--") && rest[2..].chars().next().is_some_and(char::is_whitespace))
+        {
+            rest = rest[2..].trim_start();
+            break;
+        }
+        if let Some(after) = rest.strip_prefix('@') {
+            if player.is_some() {
+                return Err(format!("Only one @player is allowed. {TS_USAGE}"));
+            }
+            let (name, used) = parse_player_token(after)?;
+            player = Some(name);
+            rest = after[used..].trim_start();
+            continue;
+        }
+        if let Some(after) = rest.strip_prefix('#') {
+            if language.is_some() {
+                return Err(format!("Only one #language is allowed. {TS_USAGE}"));
+            }
+            let (lang, used) = parse_hash_language(after)?;
+            language = Some(lang);
+            rest = after[used..].trim_start();
+            continue;
+        }
+        break;
+    }
+    let message = rest.trim().to_owned();
+    if message.is_empty() {
+        return Err(TS_USAGE.to_owned());
+    }
+    Ok(ParsedTsArgs {
+        player,
+        language,
+        message,
+    })
+}
+
+fn current_control_token(prefix: &str) -> Option<(usize, &str)> {
+    if prefix.is_empty() || prefix.chars().last().is_some_and(char::is_whitespace) {
+        return None;
+    }
+    let mut tokens: Vec<(usize, &str)> = Vec::new();
+    let mut index = 0usize;
+    while index < prefix.len() {
+        while index < prefix.len() {
+            let ch = prefix[index..].chars().next()?;
+            if ch.is_whitespace() {
+                index += ch.len_utf8();
+            } else {
+                break;
+            }
+        }
+        if index >= prefix.len() {
+            break;
+        }
+        let start = index;
+        let mut quote: Option<char> = None;
+        while index < prefix.len() {
+            let ch = prefix[index..].chars().next()?;
+            if let Some(delimiter) = quote {
+                if ch == '\\' {
+                    index += ch.len_utf8();
+                    if index < prefix.len() {
+                        index += prefix[index..].chars().next()?.len_utf8();
+                    }
+                } else {
+                    index += ch.len_utf8();
+                    if ch == delimiter {
+                        quote = None;
+                    }
+                }
+                continue;
+            }
+            if ch == '"' || ch == '\'' {
+                quote = Some(ch);
+                index += ch.len_utf8();
+            } else if ch.is_whitespace() {
+                break;
+            } else {
+                index += ch.len_utf8();
+            }
+        }
+        tokens.push((start, &prefix[start..index]));
+    }
+    let &(start, token) = tokens.last()?;
+    let mut in_controls = true;
+    for &(_, previous) in tokens.iter().take(tokens.len() - 1) {
+        if previous == "--"
+            || !((previous.starts_with('@') && previous.len() > 1)
+                || (previous.starts_with('#') && previous.len() > 1))
+        {
+            in_controls = false;
+            break;
+        }
+    }
+    in_controls.then_some((start, token))
+}
+
+fn unescape_plain(input: &str) -> String {
+    let mut out = String::new();
+    let mut escaped = false;
+    for ch in input.chars() {
+        if escaped {
+            out.push(ch);
+            escaped = false;
+        } else if ch == '\\' {
+            escaped = true;
+        } else {
+            out.push(ch);
+        }
+    }
+    out
+}
+
+fn target_choices() -> Vec<(lang::Language, String)> {
+    let cache = ui_names().lock().unwrap();
+    let mut out = Vec::new();
+    let mut seen: Vec<&'static str> = Vec::new();
+    if !cache.entries.is_empty() {
+        for entry in &cache.entries {
+            if seen.contains(&entry.tg) {
+                continue;
+            }
+            seen.push(entry.tg);
+            if let Some(language) = lang::LANGUAGES
+                .iter()
+                .copied()
+                .find(|language| language.tg == entry.tg)
+            {
+                out.push((language, entry.target.clone()));
+            }
+        }
+    } else {
+        for language in lang::LANGUAGES {
+            if seen.contains(&language.tg) {
+                continue;
+            }
+            seen.push(language.tg);
+            out.push((*language, language.tg_name.to_owned()));
+        }
+    }
+    out
+}
+
+fn target_aliases(language: lang::Language) -> Vec<String> {
+    let mut aliases = vec![
+        language.mc.to_owned(),
+        language.mc.replace('_', "-"),
+        language.tg.to_owned(),
+        language.tg.replace('-', "_"),
+        language.tg_name.to_owned(),
+    ];
+    if !language.tg.starts_with("zh-")
+        && let Some(base) = language.tg_name.split(" (").next()
+    {
+        aliases.push(base.to_owned());
+    }
+    match language.tg {
+        "zh-Hans" => aliases.extend(
+            [
+                "chinese",
+                "zh",
+                "simplified chinese",
+                "chinese (simplified)",
+                "chinese simplified",
+                "简体中文",
+            ]
+            .into_iter()
+            .map(str::to_owned),
+        ),
+        "zh-Hant" => aliases.extend(
+            [
+                "traditional chinese",
+                "chinese (traditional)",
+                "chinese traditional",
+                "繁体中文",
+                "繁體中文",
+            ]
+            .into_iter()
+            .map(str::to_owned),
+        ),
+        _ => {}
+    }
+    aliases
+}
+
+fn format_language_suggestion(name: &str, force_quote: bool) -> String {
+    let needs_quote = force_quote
+        || name.chars().any(char::is_whitespace)
+        || name
+            .chars()
+            .any(|ch| matches!(ch, '"' | '\'' | '\\' | '@' | '#'));
+    if needs_quote {
+        format!("#\"{}\"", name.replace('\\', "\\\\").replace('"', "\\\""))
+    } else {
+        format!("#{name}")
+    }
+}
+
+fn language_suggestions(start: usize, needle: &str, force_quote: bool) -> Vec<CommandSuggestion> {
+    let needle = needle.to_lowercase();
+    let mut suggestions = Vec::new();
+    let mut seen: Vec<String> = Vec::new();
+    for (language, localized) in target_choices() {
+        let localized_lower = localized.to_lowercase();
+        let mut choice: Option<(String, String)> = None;
+        if needle.is_empty() || localized_lower.starts_with(&needle) {
+            choice = Some((localized.clone(), language.tg.to_owned()));
+        } else {
+            let mut best: Option<String> = None;
+            for alias in target_aliases(language) {
+                if alias.to_lowercase().starts_with(&needle)
+                    && best
+                        .as_ref()
+                        .is_none_or(|current| alias.chars().count() < current.chars().count())
+                {
+                    best = Some(alias);
+                }
+            }
+            if let Some(alias) = best {
+                choice = Some((alias, localized.clone()));
+            }
+        }
+        if let Some((text, tooltip)) = choice {
+            let text = format_language_suggestion(&text, force_quote);
+            if seen.contains(&text) {
+                continue;
+            }
+            seen.push(text.clone());
+            suggestions.push(CommandSuggestion::with_tooltip(text, tooltip).replacing_from(start));
+        }
+    }
+    suggestions
+}
+
+fn player_suggestion_candidates() -> Vec<String> {
+    let mut names = player_names()
+        .lock()
+        .map(|names| names.clone())
+        .unwrap_or_default();
+    {
+        let history = history().lock().unwrap();
+        for entry in history.iter() {
+            names.push(entry.sender.clone());
+        }
+    }
+    {
+        let private = private_history().lock().unwrap();
+        for (peer, entries) in private.iter() {
+            names.push(peer.clone());
+            for entry in entries.iter() {
+                names.push(entry.sender.clone());
+            }
+        }
+    }
+    names.retain(|name| valid_player_name(name) && name != "me");
+    names.sort();
+    names.dedup();
+    names
+}
+
+fn player_suggestions(start: usize, needle: &str) -> Vec<CommandSuggestion> {
+    let needle = needle.to_lowercase();
+    player_suggestion_candidates()
+        .into_iter()
+        .filter(|name| name.to_lowercase().starts_with(&needle))
+        .map(|name| CommandSuggestion::new(format!("@{name}")).replacing_from(start))
+        .collect()
+}
+
+fn ts_suggestions(prefix: &str) -> Vec<CommandSuggestion> {
+    let Some((start, token)) = current_control_token(prefix) else {
+        return Vec::new();
+    };
+    if let Some(rest) = token.strip_prefix('#') {
+        let (needle, force_quote) = match rest.chars().next() {
+            Some(quote @ ('"' | '\'')) => {
+                let body = rest.strip_prefix(quote).unwrap_or(rest);
+                let body = body.strip_suffix(quote).unwrap_or(body);
+                (unescape_plain(body), true)
+            }
+            _ => (rest.to_owned(), false),
+        };
+        language_suggestions(start, &needle, force_quote)
+    } else if let Some(rest) = token.strip_prefix('@') {
+        player_suggestions(start, rest)
+    } else {
+        Vec::new()
+    }
+}
+
+struct TsArgument;
+
+impl CommandArgumentType for TsArgument {
+    fn kind(&self) -> CommandArgumentKind {
+        CommandArgumentKind::Greedy
+    }
+
+    fn parse(&self, input: &str) -> Result<String, CommandArgumentError> {
+        parse_ts_args(input)
+            .map(|_| input.to_owned())
+            .map_err(|error| CommandArgumentError::new(Text::literal(error)))
+    }
+
+    fn suggest(&self, _sender: Option<&CommandSender>, prefix: &str) -> Vec<CommandSuggestion> {
+        ts_suggestions(prefix)
+    }
+}
+
 fn char_units(c: char) -> usize {
     let cp = c as u32;
     if c.is_control() {
@@ -229,6 +872,45 @@ fn is_system_message(chat_type: Option<&str>, has_player_message: bool) -> bool 
     !has_player_message || is_server_announcement(chat_type)
 }
 
+fn message_key(text: &Text) -> Option<&str> {
+    match &text.content {
+        TextContent::Translatable { key, .. } => Some(key.as_str()),
+        _ => None,
+    }
+}
+
+fn is_private_incoming_chat(chat_type: Option<&str>, text: &Text) -> bool {
+    chat_type.is_some_and(|chat_type| chat_type.ends_with("msg_command_incoming"))
+        || message_key(text) == Some("commands.message.display.incoming")
+}
+
+fn is_private_outgoing_chat(chat_type: Option<&str>, text: &Text) -> bool {
+    chat_type.is_some_and(|chat_type| chat_type.ends_with("msg_command_outgoing"))
+        || message_key(text) == Some("commands.message.display.outgoing")
+}
+
+/// The peer and the message body of a private-message line. Vanilla uses
+/// `commands.message.display.incoming/outgoing` with `[peer, message]`.
+fn private_peer_and_body(text: &Text) -> Option<(String, String)> {
+    if let TextContent::Translatable { key, arguments, .. } = &text.content
+        && (key == "commands.message.display.incoming"
+            || key == "commands.message.display.outgoing")
+    {
+        let peer = arguments.first()?.plain().trim().to_owned();
+        let body = arguments.last()?.plain().trim().to_owned();
+        if !peer.is_empty() && !body.is_empty() {
+            return Some((peer, body));
+        }
+    }
+    let body = message_body(text).trim().to_owned();
+    if body.is_empty() {
+        return None;
+    }
+    let plain = text.plain();
+    let peer = extract_sender(&plain, &body)?;
+    Some((peer, body))
+}
+
 /// One translation target: the name and code sent to the model.
 #[derive(Clone, Debug)]
 struct Target {
@@ -256,6 +938,8 @@ enum Pending {
         tag: String,
         original: String,
         show_echo: bool,
+        recipient: Option<String>,
+        language_label: Option<String>,
     },
 }
 
@@ -386,7 +1070,11 @@ fn preferred_model_id(available: &[String]) -> String {
 }
 
 fn model_choice_index(id: &str, discovered: &[String]) -> Option<usize> {
-    if let Some((index, _)) = lang::MODELS.iter().enumerate().find(|(_, (mid, _))| *mid == id) {
+    if let Some((index, _)) = lang::MODELS
+        .iter()
+        .enumerate()
+        .find(|(_, (mid, _))| *mid == id)
+    {
         return Some(index);
     }
     discovered
@@ -531,6 +1219,8 @@ fn apply_result(host: &mut dyn ClientHost, result: TranslationResult) {
                     let line = if same {
                         if show_original {
                             original
+                        } else if player {
+                            original
                         } else {
                             Text::literal(source)
                         }
@@ -542,6 +1232,9 @@ fn apply_result(host: &mut dyn ClientHost, result: TranslationResult) {
                                 .append(gray)
                                 .append(Text::literal("\n"))
                                 .append(translated_line(&original, &source, &translated))
+                        } else if player {
+                            let translated = translated_line(&original, &source, &translated);
+                            original.append(Text::literal("\n")).append(translated)
                         } else {
                             original
                                 .append(Text::literal("\n"))
@@ -556,7 +1249,11 @@ fn apply_result(host: &mut dyn ClientHost, result: TranslationResult) {
                 }
                 Err(_) => {
                     if !show_original {
-                        let _ = host.chat_line_tagged(&tag, Text::literal(source));
+                        if player {
+                            let _ = host.chat_line_tagged(&tag, original);
+                        } else {
+                            let _ = host.chat_line_tagged(&tag, Text::literal(source));
+                        }
                     }
                 }
             }
@@ -565,18 +1262,43 @@ fn apply_result(host: &mut dyn ClientHost, result: TranslationResult) {
             tag,
             original,
             show_echo,
+            recipient,
+            language_label,
         } => match result.result {
-            Ok(translated) => match host.send_chat(&translated) {
-                Ok(()) => {
-                    if show_echo {
-                        let line = format!("[translate] {original} → {translated}");
-                        let _ = host.chat_line_tagged(&tag, Text::literal(line));
+            Ok(translated) => {
+                let payload = match &recipient {
+                    Some(player) => format!("/msg {player} {translated}"),
+                    None => translated.clone(),
+                };
+                match host.send_chat(&payload) {
+                    Ok(()) => {
+                        if let Some(player) = &recipient {
+                            let sender =
+                                local_player_name(&*host).unwrap_or_else(|| "You".to_owned());
+                            record_private_history(player, &sender, &translated);
+                        }
+                        if show_echo {
+                            let mut tags = Vec::new();
+                            if let Some(player) = &recipient {
+                                tags.push(format!("→ {player}"));
+                            }
+                            if let Some(label) = &language_label {
+                                tags.push(label.clone());
+                            }
+                            let prefix = if tags.is_empty() {
+                                "[translate]".to_owned()
+                            } else {
+                                format!("[translate {}]", tags.join(" "))
+                            };
+                            let line = format!("{prefix} {original} → {translated}");
+                            let _ = host.chat_line_tagged(&tag, Text::literal(line));
+                        }
+                    }
+                    Err(error) => {
+                        let _ = host.chat_line(Text::literal(format!("[chat_translate] {error}")));
                     }
                 }
-                Err(error) => {
-                    let _ = host.chat_line(Text::literal(format!("[chat_translate] {error}")));
-                }
-            },
+            }
             Err(error) => {
                 let _ = host.chat_line(Text::literal(format!("[chat_translate] {error}")));
             }
@@ -590,6 +1312,7 @@ struct ChatTranslate;
 #[mod_api::horizon_mod]
 impl Hooks for ChatTranslate {
     fn register(&self, registrar: &mut dyn Registrar, _: &RegistrationContext) {
+        registrar.register_command_argument("chat_translate:ts_args", TsArgument);
         let send_options: Vec<String> = lang::LANGUAGES
             .iter()
             .map(|language| format!("chat_translate.lang.{}", language.mc))
@@ -603,7 +1326,11 @@ impl Hooks for ChatTranslate {
         let available = discover_models();
         let discovered: Vec<String> = available
             .iter()
-            .filter(|id| !lang::MODELS.iter().any(|(static_id, _)| *static_id == id.as_str()))
+            .filter(|id| {
+                !lang::MODELS
+                    .iter()
+                    .any(|(static_id, _)| *static_id == id.as_str())
+            })
             .cloned()
             .collect();
         model_options.extend(discovered.iter().cloned());
@@ -679,8 +1406,10 @@ impl Hooks for ChatTranslate {
     ) {
         event
             .commands
-            .push(Command::new("translate <message:text>"));
-        event.commands.push(Command::new("ts <message:text>"));
+            .push(Command::new("translate <args:chat_translate:ts_args>"));
+        event
+            .commands
+            .push(Command::new("ts <args:chat_translate:ts_args>"));
     }
 
     fn command(&self, host: &mut dyn ClientHost, event: &mut CommandEvent<'_>) -> Flow {
@@ -700,30 +1429,40 @@ impl Hooks for ChatTranslate {
             let _ = host.chat_line(Text::literal("[chat_translate] Chat Translate is off."));
             return Flow::Cancel;
         }
-        let Some(CommandArgumentValue::String(message)) = invocation.argument("message") else {
-            return Flow::Continue;
+        let raw = match invocation.argument("args") {
+            Some(CommandArgumentValue::Custom { value, .. }) => value.clone(),
+            Some(CommandArgumentValue::String(value)) => value.clone(),
+            _ => return Flow::Continue,
         };
-        let message = message.trim();
-        if message.is_empty() {
-            let _ = host.chat_line(Text::literal(
-                "Usage: /translate <message> (or /ts <message>)",
-            ));
-            return Flow::Cancel;
-        }
-        let target = send_target(&*host);
+        let parsed = match parse_ts_args(&raw) {
+            Ok(parsed) => parsed,
+            Err(error) => {
+                let _ = host.chat_line(Text::literal(format!("[chat_translate] {error}")));
+                return Flow::Cancel;
+            }
+        };
+        let target = parsed
+            .language
+            .map(target_for_language)
+            .unwrap_or_else(|| send_target(&*host));
         let model = model_id(&*host);
         let tag = next_tag();
-        let context = snapshot_context(None);
+        let context = match &parsed.player {
+            Some(player) => snapshot_private_context(player, Some(player)),
+            None => snapshot_context(None),
+        };
         let show_echo = host.setting_bool("show_echo").unwrap_or(false);
         pending().lock().unwrap().insert(
             tag.clone(),
             Pending::Outgoing {
                 tag: tag.clone(),
-                original: message.to_owned(),
+                original: parsed.message.clone(),
                 show_echo,
+                recipient: parsed.player.clone(),
+                language_label: parsed.language.map(|language| language.tg_name.to_owned()),
             },
         );
-        spawn_translate(tag, message.to_owned(), target, model, context);
+        spawn_translate(tag, parsed.message, target, model, context);
         Flow::Cancel
     }
 
@@ -745,6 +1484,52 @@ impl Hooks for ChatTranslate {
             && key.starts_with("multiplayer.player.")
         {
             return Flow::Continue;
+        }
+        // Private messages are player-to-player chat. They have no signed
+        // `player_message`, but must translate without the system-message
+        // toggle and always keep their "X whispers to you:" decoration.
+        if is_private_outgoing_chat(event.chat_type, event.message)
+            && let Some((peer, body)) = private_peer_and_body(event.message)
+        {
+            let clipped: String = body.chars().take(CONTEXT_MESSAGE_CHARS).collect();
+            let sender = local_player_name(&*host).unwrap_or_else(|| "You".to_owned());
+            record_private_history(&peer, &sender, &clipped);
+            return Flow::Continue;
+        }
+        if is_private_incoming_chat(event.chat_type, event.message)
+            && let Some((peer, body)) = private_peer_and_body(event.message)
+        {
+            if body.is_empty()
+                || body.chars().count() > MAX_CHAT_CHARS
+                || !body.chars().any(char::is_alphabetic)
+            {
+                return Flow::Continue;
+            }
+            let context = snapshot_private_context(&peer, Some(&peer));
+            let clipped: String = body.chars().take(CONTEXT_MESSAGE_CHARS).collect();
+            record_private_history(&peer, &peer, &clipped);
+            let target = read_target(&*host);
+            let model = model_id(&*host);
+            let show_original = host.setting_bool("show_original").unwrap_or(true);
+            let fold_original = host.setting_bool("fold_original").unwrap_or(true);
+            let tag = next_tag();
+            let original = event.message.clone();
+            if host.chat_line_tagged(&tag, original.clone()).is_err() {
+                return Flow::Continue;
+            }
+            pending().lock().unwrap().insert(
+                tag.clone(),
+                Pending::Incoming {
+                    tag: tag.clone(),
+                    original: Box::new(original),
+                    source: body.clone(),
+                    show_original,
+                    fold_original,
+                    player: true,
+                },
+            );
+            spawn_translate(tag, body, target, model, context);
+            return Flow::Cancel;
         }
         // Keep a short recent-history ring for later translation requests,
         // including the local player's own chat (skipped for translation below).
@@ -835,6 +1620,8 @@ impl Hooks for ChatTranslate {
             pending().lock().unwrap().clear();
             return;
         }
+        refresh_ui_names(host);
+        refresh_player_names(host);
         for result in results {
             apply_result(host, result);
         }
@@ -847,6 +1634,8 @@ impl Hooks for ChatTranslate {
     ) {
         pending().lock().unwrap().clear();
         history().lock().unwrap().clear();
+        private_history().lock().unwrap().clear();
+        player_names().lock().unwrap().clear();
     }
 }
 
@@ -996,16 +1785,210 @@ mod tests {
             ]),
             "translategemma:4b"
         );
-        assert_eq!(preferred_model_id(&["zzz:7b".to_owned(), "aaa:9b".to_owned()]), "aaa:9b");
+        assert_eq!(
+            preferred_model_id(&["zzz:7b".to_owned(), "aaa:9b".to_owned()]),
+            "aaa:9b"
+        );
         assert_eq!(preferred_model_id(&[]), lang::DEFAULT_MODEL);
         assert_eq!(model_choice_index(&mc, &[]), Some(lang::MODELS.len() - 1));
-        assert_eq!(model_choice_index("aaa:9b", &["aaa:9b".to_owned()]), Some(lang::MODELS.len()));
+        assert_eq!(
+            model_choice_index("aaa:9b", &["aaa:9b".to_owned()]),
+            Some(lang::MODELS.len())
+        );
     }
 
     #[test]
     fn scans_common_openai_gateway_ports() {
         assert!(SCAN_PORTS.contains(&11434)); // Ollama
-        assert!(SCAN_PORTS.contains(&3425));  // Magpie
+        assert!(SCAN_PORTS.contains(&3425)); // Magpie
         assert!(SCAN_PORTS.contains(&15721)); // CC Switch
+    }
+
+    fn test_ui_entry(
+        mc: &'static str,
+        tg: &'static str,
+        label: &str,
+        target: &str,
+    ) -> UiLanguageName {
+        UiLanguageName {
+            mc,
+            tg,
+            label: label.to_owned(),
+            target: target.to_owned(),
+        }
+    }
+
+    #[test]
+    fn parses_ts_arguments_and_keeps_message_spaces() {
+        let parsed = parse_ts_args("@Alice #ja 你好  世界， how are you?").unwrap();
+        assert_eq!(parsed.player.as_deref(), Some("Alice"));
+        assert_eq!(parsed.language.unwrap().tg, "ja");
+        assert_eq!(parsed.message, "你好  世界， how are you?");
+
+        let parsed = parse_ts_args("hello   world").unwrap();
+        assert!(parsed.player.is_none());
+        assert!(parsed.language.is_none());
+        assert_eq!(parsed.message, "hello   world");
+
+        let parsed = parse_ts_args("#en @Bob hello world").unwrap();
+        assert_eq!(parsed.player.as_deref(), Some("Bob"));
+        assert_eq!(parsed.language.unwrap().tg, "en");
+        assert_eq!(parsed.message, "hello world");
+
+        let parsed = parse_ts_args("-- #en @Bob hello").unwrap();
+        assert!(parsed.player.is_none());
+        assert!(parsed.language.is_none());
+        assert_eq!(parsed.message, "#en @Bob hello");
+
+        assert!(parse_ts_args("#notalanguage hi").is_err());
+        assert!(parse_ts_args("#ja").is_err());
+        assert!(parse_ts_args("@ Alice hi").is_err());
+    }
+
+    #[test]
+    fn resolves_language_codes_aliases_and_ui_names() {
+        let old = {
+            let cache = ui_names().lock().unwrap();
+            (cache.code.clone(), cache.entries.clone())
+        };
+        {
+            let mut cache = ui_names().lock().unwrap();
+            cache.code = "zh_cn".to_owned();
+            cache.entries = vec![
+                test_ui_entry("en_us", "en", "英语 (美国)", "英语"),
+                test_ui_entry("es_es", "es", "西班牙语 (西班牙)", "西班牙语"),
+                test_ui_entry("ru_ru", "ru", "俄语 (俄罗斯)", "俄语"),
+                test_ui_entry("fr_fr", "fr", "法语 (法国)", "法语"),
+                test_ui_entry("zh_cn", "zh-Hans", "简体中文 (中国)", "简体中文"),
+                test_ui_entry("zh_tw", "zh-Hant", "繁体中文 (台湾)", "繁体中文"),
+            ];
+        }
+        assert_eq!(resolve_language_name("es").unwrap().tg, "es");
+        assert_eq!(resolve_language_name("zh-Hans").unwrap().tg, "zh-Hans");
+        assert_eq!(resolve_language_name("zh-tw").unwrap().tg, "zh-Hant");
+        assert_eq!(resolve_language_name("chinese").unwrap().tg, "zh-Hans");
+        assert_eq!(
+            resolve_language_name("Traditional Chinese").unwrap().tg,
+            "zh-Hant"
+        );
+        assert_eq!(resolve_language_name("西班牙语").unwrap().tg, "es");
+        assert_eq!(resolve_language_name("俄语").unwrap().tg, "ru");
+        assert_eq!(resolve_language_name("繁体中文").unwrap().tg, "zh-Hant");
+
+        let parsed = parse_ts_args("#西班牙语 hola  mundo").unwrap();
+        assert_eq!(parsed.language.unwrap().tg, "es");
+        assert_eq!(parsed.message, "hola  mundo");
+
+        let parsed = parse_ts_args("#Traditional Chinese hello").unwrap();
+        assert_eq!(parsed.language.unwrap().tg, "zh-Hant");
+        assert_eq!(parsed.message, "hello");
+        let parsed = parse_ts_args("#\"Traditional Chinese\" hello").unwrap();
+        assert_eq!(parsed.language.unwrap().tg, "zh-Hant");
+        assert_eq!(parsed.message, "hello");
+
+        let suggestions = ts_suggestions("#");
+        assert!(
+            suggestions
+                .iter()
+                .any(|s| s.text == "#西班牙语" && s.tooltip.as_deref() == Some("es")),
+            "suggestions: {suggestions:?}"
+        );
+        assert!(suggestions.iter().all(|s| s.replace_start == Some(0)));
+        let suggestions = ts_suggestions("#es");
+        assert!(
+            suggestions
+                .iter()
+                .any(|s| s.text == "#es" && s.tooltip.as_deref() == Some("西班牙语")),
+            "suggestions: {suggestions:?}"
+        );
+        assert!(ts_suggestions("#en hola #es").is_empty());
+
+        {
+            let mut cache = ui_names().lock().unwrap();
+            cache.code = "en_us".to_owned();
+            cache.entries = vec![
+                test_ui_entry("en_us", "en", "English (United States)", "English"),
+                test_ui_entry(
+                    "zh_cn",
+                    "zh-Hans",
+                    "Simplified Chinese (China)",
+                    "Simplified Chinese",
+                ),
+            ];
+        }
+        let suggestions = ts_suggestions("#simpl");
+        assert!(
+            suggestions
+                .iter()
+                .any(|s| s.text == "#\"Simplified Chinese\""),
+            "suggestions: {suggestions:?}"
+        );
+
+        let mut cache = ui_names().lock().unwrap();
+        cache.code = old.0;
+        cache.entries = old.1;
+    }
+
+    #[test]
+    fn private_messages_keep_peer_and_replace_only_the_body() {
+        let line = Text::translate(
+            "commands.message.display.incoming",
+            vec![Text::literal("Alice"), Text::literal("hello world")],
+        );
+        assert_eq!(
+            private_peer_and_body(&line),
+            Some(("Alice".to_owned(), "hello world".to_owned()))
+        );
+        assert!(is_private_incoming_chat(
+            Some("minecraft:msg_command_incoming"),
+            &line
+        ));
+        let mut replaced = line.clone();
+        assert!(replace_literal(&mut replaced, "hello world", "你好世界"));
+        assert_eq!(message_body(&replaced), "你好世界");
+        if let TextContent::Translatable { arguments, .. } = &replaced.content {
+            assert_eq!(arguments[0].plain(), "Alice");
+        } else {
+            panic!("expected a translatable private message");
+        }
+
+        let outgoing = Text::translate(
+            "commands.message.display.outgoing",
+            vec![Text::literal("Bob"), Text::literal("see you")],
+        );
+        assert!(is_private_outgoing_chat(
+            Some("minecraft:msg_command_outgoing"),
+            &outgoing
+        ));
+        assert_eq!(
+            private_peer_and_body(&outgoing),
+            Some(("Bob".to_owned(), "see you".to_owned()))
+        );
+    }
+
+    #[test]
+    fn private_context_is_isolated_per_peer() {
+        private_history().lock().unwrap().clear();
+        record_private_history("Alice", "Alice", "secret one");
+        record_private_history("Bob", "Bob", "secret two");
+        let alice = snapshot_private_context("Alice", Some("Alice"));
+        assert_eq!(
+            alice.recent,
+            vec![("Alice".to_owned(), "secret one".to_owned())]
+        );
+        assert_eq!(alice.active_ids, vec!["Alice"]);
+        let bob = snapshot_private_context("Bob", Some("Bob"));
+        assert_eq!(
+            bob.recent,
+            vec![("Bob".to_owned(), "secret two".to_owned())]
+        );
+        let public = snapshot_context(None);
+        assert!(
+            public
+                .recent
+                .iter()
+                .all(|(_, message)| message != "secret one" && message != "secret two")
+        );
+        private_history().lock().unwrap().clear();
     }
 }

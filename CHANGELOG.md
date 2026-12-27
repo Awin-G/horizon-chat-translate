@@ -24,6 +24,24 @@
   import hint in its message.
 - **One-line Translation model tooltip in all 145 languages** (`OpenAI API` /
   `OpenAI-compatible API` / `OpenAI 兼容 API`), so it no longer covers the model selector.
+- **Per-command target language and private messages.** `/translate` / `/ts` now accept
+  `/ts [@player] [#language] <message>`: `#language` overrides the Send language and
+  `@player` sends the translation as `/msg <player> <translation>`. Messages are the remaining
+  text with internal spaces preserved; `--` escapes a message beginning with `@` or `#`.
+- **UI-language language names.** All 145 language files now carry CLDR-localized names for
+  the settings lists (with region, e.g. `英语 (美国)` / `English (United States)`) and shorter
+  names for translation targets (e.g. `#西班牙语`, `#俄语`, `#繁体中文` / `#Chinese`,
+  `#Spanish`, `#Traditional Chinese`). Joke/constructed variants keep their native names when
+  CLDR has no accurate name. Short codes (`#es`, `#ru`, `#zh_tw`, `#zh-Hans`) remain accepted.
+- **`#` language and `@` player completion.** A custom Greedy command argument provides
+  suggestions for the current token: `#` lists the current interface language's target names
+  (tooltip shows the code) or matching codes/aliases; `@` lists players from the client Tab
+  list, falling back to recent chat peers. Only the token being typed is replaced.
+- **Private-message translation and isolated context.** Incoming `/msg` lines are translated
+  regardless of the Translate system messages toggle, keep the sender/prefix styling and
+  honor Show original / Fold original. Outgoing `/msg` lines are recorded but not translated.
+  Private chat context is stored per peer, separate from public chat, with the same TTL and
+  line cap; `/ts @player` uses that peer's context.
 
 ModelScope now publishes the merged Q8_0 GGUF (`hy-mt3-1.8b-mc-q8_0.gguf`) and `Modelfile`
 for `ollama create hy-mt3-1.8b-mc:q8_0 -f Modelfile`, while keeping the 75 MB PEFT adapter.

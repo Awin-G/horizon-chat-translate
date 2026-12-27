@@ -125,3 +125,9 @@ def main():
 
 if __name__ == "__main__":
     main()
+    try:
+        import gen_lang_names
+
+        gen_lang_names.main()
+    except ImportError as error:
+        print(f"warning: run tools/gen_lang_names.py after gen_langs.py: {error}")

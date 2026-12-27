@@ -44,6 +44,10 @@ MESSAGES = {
     "chat_translate.chat.original",
     "chat_translate.chat.translation",
 }
+TARGETS = {
+    "chat_translate.target." + lang["tg"].lower().replace("-", "_")
+    for lang in LANGS
+}
 
 mc = {lang["mc"] for lang in LANGS}
 assert len(mc) == len(LANGS), "duplicate Minecraft language codes"
@@ -55,7 +59,7 @@ for lang in LANGS:
     code = lang["mc"]
     data = json.load(open(os.path.join(LANG_DIR, f"{code}.json"), encoding="utf-8"))
     names = {f"chat_translate.lang.{lang['mc']}" for lang in LANGS}
-    required = KEYS | MODELS | MESSAGES | names
+    required = KEYS | MODELS | MESSAGES | names | TARGETS
     missing = required - set(data)
     assert not missing, f"{code}: missing {sorted(missing)}"
     empty = [key for key in required if not str(data[key]).strip()]
@@ -65,4 +69,7 @@ en = json.load(open(os.path.join(LANG_DIR, "en_us.json"), encoding="utf-8"))
 for lang in LANGS:
     key = f"chat_translate.lang.{lang['mc']}"
     assert key in en and en[key].strip(), f"en_us.json has no language name for {key}"
-print(f"ok: {len(LANGS)} languages x ({len(KEYS | MODELS | MESSAGES)} setting keys + {len(LANGS)} language names)")
+print(
+    f"ok: {len(LANGS)} languages x ({len(KEYS | MODELS | MESSAGES)} setting keys"
+    f" + {len(LANGS)} language names + {len(TARGETS)} target names)"
+)

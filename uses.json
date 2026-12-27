@@ -11,12 +11,56 @@
       "hash": "2d511d9adee14cb3f84921d93b664c15"
     },
     {
+      "id": "fn:java_math::round",
+      "hash": "e63db9a6f624ff2bbb84845b717b3f4c"
+    },
+    {
       "id": "handle:BlockKey::id",
       "hash": "26da8cdb0b1a5223b09d47ae1f48653c"
     },
     {
+      "id": "handle:ClientTabList::new",
+      "hash": "fd79e1cd58a171f32baac77beea4e201"
+    },
+    {
+      "id": "handle:ClientTabListEntry::new",
+      "hash": "cb594548a8e48330a79ff2d957a0d6bc"
+    },
+    {
+      "id": "handle:Command::alias",
+      "hash": "a5d31306fe98d2adaea2171ecf62acf9"
+    },
+    {
       "id": "handle:Command::new",
       "hash": "0435243be9cad58632efd16d6bef045e"
+    },
+    {
+      "id": "handle:CommandArgumentError::message",
+      "hash": "6f22f7cec47c13153f1314c0df142e32"
+    },
+    {
+      "id": "handle:CommandArgumentError::new",
+      "hash": "c58576cb526abf9835fdf0933cdbc2f6"
+    },
+    {
+      "id": "handle:CommandSender::name",
+      "hash": "1ab58b45aac738dac24b154b4f7aedc3"
+    },
+    {
+      "id": "handle:CommandSender::uuid",
+      "hash": "7b7343a3a69aad5c5b248f2e9f9c70e3"
+    },
+    {
+      "id": "handle:CommandSuggestion::new",
+      "hash": "677e48b44894cf6e5827d8a33110775e"
+    },
+    {
+      "id": "handle:CommandSuggestion::replacing_from",
+      "hash": "b79993855a78b32ecbe114d8d6b96faf"
+    },
+    {
+      "id": "handle:CommandSuggestion::with_tooltip",
+      "hash": "e10e58b1746d74948a3e8dba568e68bd"
     },
     {
       "id": "handle:DimensionKey::id",
@@ -51,12 +95,24 @@
       "hash": "036493c6ac6c369ae5b01304e8a0e6f1"
     },
     {
+      "id": "handle:EntityRef::tags",
+      "hash": "fd9f57ac14186c7780850df3a98f5f57"
+    },
+    {
       "id": "handle:EntityRef::uuid",
       "hash": "233087d8bbae0981940407ea8a361490"
     },
     {
       "id": "handle:EntityTypeKey::id",
       "hash": "c3cca26f02486d5f991f9efe4f2edd67"
+    },
+    {
+      "id": "handle:GameMode::id",
+      "hash": "8e07fd62d57c09bb87fca49faef5733d"
+    },
+    {
+      "id": "handle:GameMode::name",
+      "hash": "78008b6a71835d1197a5a6087e779d11"
     },
     {
       "id": "handle:Identifier::parse",
@@ -85,6 +141,10 @@
     {
       "id": "handle:PlayerRef::uuid",
       "hash": "06651e6de0106bd4101e08929c101bbe"
+    },
+    {
+      "id": "handle:Registrar::register_command_argument",
+      "hash": "0c6f2605325b3173ac8896af6d08b00e"
     },
     {
       "id": "handle:RegistrationContext::message",
@@ -263,6 +323,22 @@
       "hash": "dc574bdc8c40c0d76c4b6c5fe54df648"
     },
     {
+      "id": "method:ClientSession::client_tab_list",
+      "hash": "e88b47c1474639bfca313e3aad9b455d"
+    },
+    {
+      "id": "method:CommandArgumentType::kind",
+      "hash": "7ed029cb7a0348ac43fb7e829c827307"
+    },
+    {
+      "id": "method:CommandArgumentType::parse",
+      "hash": "69ff5ac6f5e5470954ca2d46b1aaaba5"
+    },
+    {
+      "id": "method:CommandArgumentType::suggest",
+      "hash": "dfce4512ce40c955549e25ce74f22f0b"
+    },
+    {
       "id": "method:Hooks::client_chat_received",
       "hash": "5101da811f78be31eba33c7cbbf697f0"
     },
@@ -292,6 +368,14 @@
       "reached_from": [
         "trait:Registrar"
       ]
+    },
+    {
+      "id": "method:Tags::key",
+      "hash": "a34a9cc46da1c503d56e810da95b11af"
+    },
+    {
+      "id": "method:Tags::name",
+      "hash": "57eab50fc26794fe67beb60b3dff5b84"
     },
     {
       "id": "method:item::item_stack::Component::id",
@@ -377,6 +461,15 @@
       ]
     },
     {
+      "id": "method:prelude::TagsHost::tags",
+      "hash": "e959075c1218af9675e8ab78c695c843",
+      "reached_from": [
+        "trait:ClientHost",
+        "trait:Host",
+        "trait:ServerHost"
+      ]
+    },
+    {
       "id": "part:block",
       "hash": "b01d711e4da4a88887ab44f5b3e392b3"
     },
@@ -391,6 +484,10 @@
     {
       "id": "trait:ClientSession",
       "hash": "61a7d7c2aae004ff03e2ad1c845b864d"
+    },
+    {
+      "id": "trait:CommandArgumentType",
+      "hash": "4df5c9ed13833a36e5d3985840091037"
     },
     {
       "id": "trait:Commands",
@@ -414,6 +511,10 @@
     },
     {
       "id": "trait:SettingsRegistrar",
+      "hash": "e2cde1a0bfba965c2c15677b5bc613cc"
+    },
+    {
+      "id": "trait:Tags",
       "hash": "e2cde1a0bfba965c2c15677b5bc613cc"
     },
     {
@@ -447,6 +548,10 @@
     {
       "id": "trait:prelude::ServicesServerHost",
       "hash": "f180869612de98e207238ace823c8407"
+    },
+    {
+      "id": "trait:prelude::TagsHost",
+      "hash": "e2cde1a0bfba965c2c15677b5bc613cc"
     },
     {
       "id": "type:BlockKey",
@@ -511,6 +616,38 @@
       "hash": "e1b0fb431e7c89c02e4effa810a308f9"
     },
     {
+      "id": "type:ClientTabList",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Debug",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:ClientTabList.entries",
+      "hash": "45f0d39c2c31adfec256c3b0facd3ee2"
+    },
+    {
+      "id": "type:ClientTabListEntry",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Debug",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:ClientTabListEntry.name",
+      "hash": "39ffc30b7547f9218e00647f2e4bf2b2"
+    },
+    {
+      "id": "type:ClientTabListEntry.uuid",
+      "hash": "b4b17d3c71f33c9c7ad55a1ce154ae19"
+    },
+    {
       "id": "type:ClientTickPreEvent",
       "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
       "built": "none"
@@ -527,6 +664,36 @@
       "built": "none"
     },
     {
+      "id": "type:Command.aliases",
+      "hash": "be41b5a7dfb585503dae846a7eeb107d"
+    },
+    {
+      "id": "type:CommandArgumentError",
+      "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
+      "impls": [
+        "Clone",
+        "Debug",
+        "From<(Identifier, String)>",
+        "PartialEq"
+      ]
+    },
+    {
+      "id": "type:CommandArgumentKind",
+      "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Default",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "id": "type:CommandArgumentKind.Greedy",
+      "hash": "2c177405cd24cae3ad5d9e1b5747f475"
+    },
+    {
       "id": "type:CommandEvent",
       "hash": "b85c928b116ba7e2e6348f4381fa8060",
       "built": "none"
@@ -538,6 +705,41 @@
     {
       "id": "type:CommandEvent.command",
       "hash": "1e02fc877a8e39b37eed4048596bffe0"
+    },
+    {
+      "id": "type:CommandSender",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Debug",
+        "Default",
+        "Eq",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:CommandSuggestion",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:CommandSuggestion.replace_start",
+      "hash": "484f96ae4cd06f76be6e37a1c16022aa"
+    },
+    {
+      "id": "type:CommandSuggestion.text",
+      "hash": "c9ba0f7a2bf3dfd5dbd560974404f295"
+    },
+    {
+      "id": "type:CommandSuggestion.tooltip",
+      "hash": "0cd3186123e1dc793b1470c91daf41f4"
     },
     {
       "id": "type:Compound",
@@ -590,6 +792,18 @@
         "TryFrom<u32>"
       ],
       "built": "none"
+    },
+    {
+      "id": "type:GameMode",
+      "hash": "b175cf54c028e9cae9adac85c6e3c4fe",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "Hash",
+        "PartialEq"
+      ]
     },
     {
       "id": "type:Identifier",
@@ -774,6 +988,19 @@
       "hash": "76775c2b2e431054c256bc6a1f0158f1"
     },
     {
+      "id": "type:TagKey",
+      "hash": "4ea2ff897957788f427a70b5ebcd6910",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "Hash",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
       "id": "type:TooltipEvent",
       "hash": "b85c928b116ba7e2e6348f4381fa8060",
       "built": "none"
@@ -811,6 +1038,10 @@
       "paths": [
         "CommandArgumentValue"
       ]
+    },
+    {
+      "id": "type:command::CommandArgumentValue.Custom",
+      "hash": "7597983ffabe7fc43580ec3f2ad2ce83"
     },
     {
       "id": "type:command::CommandArgumentValue.String",
