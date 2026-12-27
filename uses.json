@@ -143,12 +143,20 @@
       "hash": "536fcedec24fe86411ac41887cbf61a9"
     },
     {
+      "id": "handle:item::item_stack::ItemStack::item",
+      "hash": "a2db9458e996e30af3d2b680866641f3"
+    },
+    {
       "id": "handle:item::item_stack::ItemStack::new",
       "hash": "c1d95a503dc9868b8968bdc15c843e44"
     },
     {
       "id": "handle:item::item_stack::ItemStack::remove",
       "hash": "571b95c5174eb19f46c96e91ac20dccd"
+    },
+    {
+      "id": "handle:item::item_stack::ItemStack::set",
+      "hash": "453f3a19f7d3937448011acf483a6e07"
     },
     {
       "id": "handle:item::item_stack::ItemStack::split",
@@ -371,6 +379,10 @@
     {
       "id": "part:block",
       "hash": "b01d711e4da4a88887ab44f5b3e392b3"
+    },
+    {
+      "id": "part:item",
+      "hash": "e68d8751e1a6de7ec8d17e3356bead2f"
     },
     {
       "id": "trait:ClientHost",
@@ -836,6 +848,19 @@
         "PartialEq"
       ],
       "built": "none"
+    },
+    {
+      "id": "type:item::item_stack::StackError",
+      "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Display",
+        "Eq",
+        "Error",
+        "PartialEq"
+      ]
     },
     {
       "id": "type:item::item_stack::StackSplit",
