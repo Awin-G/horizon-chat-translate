@@ -9,7 +9,7 @@ chat is translated into your reading language through an OpenAI-compatible API.
 | | |
 |---|---|
 | Mod id | `chat_translate` |
-| Version | `0.1.5` |
+| Version | `0.1.6` |
 | Horizon | 26.3, native API 0.2; pinned to `c666da0ce8ba97d5542e9d321d40f9df10455e29` and Mixins `e59da9094f0c2fdda6c627fe9eff22dec6a906f0` |
 | Side | `client`; no server install, no join-time mod check |
 | Licence | MIT |
@@ -113,7 +113,7 @@ The settings are registered in the normal native settings page:
 | Show translation echo | `OFF` | Show the mod's local `[translate] original → translated` line when `/translate` sends a message. The server's normal chat echo still appears when this is off. |
 | Send language | `English` | Language that `/translate` sends messages in. All 145 Minecraft languages are listed. |
 | Read language | `Same as interface language` | Language incoming messages are translated into. The first option follows the game's current language. |
-| Translation model | `TranslateGemma 4B` | The OpenAI-compatible model used for translation. Built-in choices: `translategemma:4b`, `translategemma:12b`, `aya-expanse:8b`, `qwen3.5:9b`. |
+| Translation model | `TranslateGemma 4B` | The OpenAI-compatible model used for translation. Built-in choices: `translategemma:4b`, `translategemma:12b`, `aya-expanse:8b`, `qwen3.5:9b`, plus model IDs discovered at startup from `OPENAI_BASE_URL` and common local OpenAI-compatible gateways (Ollama, Magpie, CC Switch, LM Studio, vLLM). |
 
 There is no config file and no API URL/key setting. The endpoint and key are read from the
 environment.
@@ -123,6 +123,7 @@ environment.
 | `OPENAI_BASE_URL` (or `OPENAI_API_BASE`) | `http://127.0.0.1:11434/v1` | Base URL of an OpenAI-compatible API. The mod POSTs to `<base>/chat/completions`. |
 | `OPENAI_API_KEY` | empty | Optional bearer token. It is sent only when non-empty and is never logged. |
 | `CHAT_TRANSLATE_MODEL` | empty | Optional model ID override and development/test hook. When non-empty it takes precedence over the settings list without changing the built-in model choices. For example `hy-mt3-1.8b:q8_0`. |
+| `CHAT_TRANSLATE_SCAN_URLS` | empty | Optional comma-separated extra `/v1` base URLs to scan for model IDs at startup, in addition to `OPENAI_BASE_URL` and the default local gateway ports (`11434`, `11435`, `3425` Magpie, `15721` CC Switch, `1234`, `8000`, `8080`). |
 
 Launchers usually let you set environment variables for the game process; you can also set
 them system-wide before starting the launcher. The default URL is Ollama's OpenAI-compatible
@@ -249,7 +250,7 @@ SDK and a rebuild are needed, not a code rewrite.
 
 Use **Add from GitHub** with the repository URL
 <https://github.com/Awin-G/horizon-chat-translate> or the release URL
-<https://github.com/Awin-G/horizon-chat-translate/releases/tag/v0.1.5>. The launcher resolves the
+<https://github.com/Awin-G/horizon-chat-translate/releases/tag/v0.1.6>. The launcher resolves the
 latest release and installs its `.hmod` asset, which carries `uses.json`; the build is not
 reviewed by the Horizon registry.
 
@@ -375,9 +376,9 @@ connection history; the `styled` array is the chat actually drawn.
   keyword line is a single tunable constant (`CONTEXT_KEYWORDS`), currently a placeholder.
   Context is in memory only and does not survive a restart; it is not sent in `/translate`
   echo text, only inside the request prompt.
-- The built-in translation model list still has the four 0.1.4 choices; use
-  `CHAT_TRANSLATE_MODEL` to test another local model until the fine-tuned context-aware model
-  is ready and added.
+- The four built-in translation model choices are always present; 0.1.6 additionally queries
+  `/v1/models` on the configured endpoint and common local gateway ports at startup to append
+  discovered model IDs to the settings list. `CHAT_TRANSLATE_MODEL` still overrides the choice.
 - The client sends the message text to the configured API. With the default localhost Ollama,
   nothing leaves the machine; a remote endpoint receives the text.
 - The join/leave filter covers Horizon's `multiplayer.player.*` localization. Other

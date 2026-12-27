@@ -30,6 +30,20 @@ const CONTEXT_MESSAGES: usize = 4;
 const ACTIVE_WINDOW_MESSAGES: usize = 8;
 const CONTEXT_TTL_SECS: u64 = 600;
 const CONTEXT_MESSAGE_CHARS: usize = 200;
+// Model IDs discovered from OpenAI-compatible /models endpoints at startup.
+// Static `lang::MODELS` entries come first, so existing saved selections keep
+// their meaning; discovered IDs are appended starting at lang::MODELS.len().
+static DISCOVERED_MODELS: OnceLock<Vec<String>> = OnceLock::new();
+const SCAN_PORTS: &[u16] = &[
+    11434, // Ollama
+    11435, // alternate Ollama / local gateway
+    3425,  // Magpie local gateway
+    15721, // CC Switch local routing service
+    1234,  // LM Studio
+    8000,  // vLLM / common OpenAI-compatible server
+    8080,  // common reverse proxy
+];
+const MAX_DISCOVERED_MODELS: usize = 40;
 
 #[derive(Clone)]
 struct ContextEntry {
@@ -316,7 +330,61 @@ fn model_id(host: &dyn ClientHost) -> String {
         return model.trim().to_owned();
     }
     let index = host.setting_choice("model_id").unwrap_or(0) as usize;
-    lang::model_id(index).to_owned()
+    let discovered = DISCOVERED_MODELS
+        .get()
+        .map_or(&[][..], |models| models.as_slice());
+    resolve_model_index(index, discovered)
+}
+
+fn resolve_model_index(index: usize, discovered: &[String]) -> String {
+    let static_len = lang::MODELS.len();
+    if index < static_len {
+        lang::model_id(index).to_owned()
+    } else {
+        discovered
+            .get(index - static_len)
+            .cloned()
+            .unwrap_or_else(|| lang::DEFAULT_MODEL.to_owned())
+    }
+}
+
+fn discover_models() -> Vec<String> {
+    let config = http::ApiConfig::from_env();
+    let mut urls: Vec<String> = Vec::new();
+    let mut push = |url: String| {
+        let url = url.trim().trim_end_matches('/').to_owned();
+        if !url.is_empty() && !urls.contains(&url) {
+            urls.push(url);
+        }
+    };
+    push(config.base_url.clone());
+    for port in SCAN_PORTS {
+        push(format!("http://127.0.0.1:{port}/v1"));
+    }
+    if let Ok(extra) = std::env::var("CHAT_TRANSLATE_SCAN_URLS") {
+        for url in extra.split(',') {
+            push(url.to_owned());
+        }
+    }
+    let mut found = Vec::new();
+    for url in urls {
+        if found.len() >= MAX_DISCOVERED_MODELS {
+            break;
+        }
+        if let Ok(ids) = http::list_models(&url, &config.api_key) {
+            for id in ids {
+                if !found.contains(&id)
+                    && !lang::MODELS.iter().any(|(_, label)| *label == id)
+                {
+                    found.push(id);
+                    if found.len() >= MAX_DISCOVERED_MODELS {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    found
 }
 
 fn spawn_translate(
@@ -472,10 +540,13 @@ impl Hooks for ChatTranslate {
             .collect();
         let mut read_options = vec!["chat_translate.lang.follow_ui".to_owned()];
         read_options.extend(send_options.iter().cloned());
-        let model_options: Vec<String> = lang::MODELS
+        let mut model_options: Vec<String> = lang::MODELS
             .iter()
             .map(|(_, label)| (*label).to_owned())
             .collect();
+        let discovered = discover_models();
+        model_options.extend(discovered.iter().cloned());
+        let _ = DISCOVERED_MODELS.set(discovered);
 
         let _ = registrar.register_setting(
             SettingSpec::toggle("enabled", "chat_translate.setting.enabled", true)
@@ -828,5 +899,26 @@ mod tests {
         assert!(is_system_message(Some("minecraft:say_command"), true));
         assert!(is_system_message(None, true));
         assert!(is_system_message(Some("minecraft:chat"), false));
+    }
+
+    #[test]
+    fn resolves_static_and_discovered_model_indices() {
+        let discovered = vec!["hy-mt3-1.8b-ctx50:q8_0".to_owned()];
+        assert_eq!(resolve_model_index(0, &discovered), lang::model_id(0));
+        assert_eq!(
+            resolve_model_index(lang::MODELS.len(), &discovered),
+            "hy-mt3-1.8b-ctx50:q8_0"
+        );
+        assert_eq!(
+            resolve_model_index(lang::MODELS.len() + 99, &discovered),
+            lang::DEFAULT_MODEL
+        );
+    }
+
+    #[test]
+    fn scans_common_openai_gateway_ports() {
+        assert!(SCAN_PORTS.contains(&11434)); // Ollama
+        assert!(SCAN_PORTS.contains(&3425));  // Magpie
+        assert!(SCAN_PORTS.contains(&15721)); // CC Switch
     }
 }

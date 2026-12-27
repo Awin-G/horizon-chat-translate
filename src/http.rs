@@ -248,6 +248,58 @@ fn connect(host: &str, port: u16) -> Result<TcpStream, String> {
     ))
 }
 
+/// Fetch the model IDs advertised by an OpenAI-compatible `/models` endpoint.
+/// Uses short timeouts so the settings screen can probe several local gateways
+/// (Ollama, Magpie, CC Switch, LM Studio, vLLM, ...) without hanging.
+pub fn list_models(base_url: &str, api_key: &str) -> Result<Vec<String>, String> {
+    let base = base_url.trim().trim_end_matches('/');
+    let (host, port, path) = parse_http_url(base)?;
+    let path = format!("{}/models", path.trim_end_matches('/'));
+    let address = (host.as_str(), port)
+        .to_socket_addrs()
+        .map_err(|e| format!("cannot resolve {host}: {e}"))?
+        .next()
+        .ok_or_else(|| format!("no address for {host}:{port}"))?;
+    let mut stream = TcpStream::connect_timeout(&address, Duration::from_millis(300))
+        .map_err(|e| format!("cannot connect to {host}:{port}: {e}"))?;
+    let _ = stream.set_read_timeout(Some(Duration::from_millis(400)));
+    let _ = stream.set_write_timeout(Some(Duration::from_millis(300)));
+    let mut request = format!("GET {path} HTTP/1.1\r\nHost: {host}:{port}\r\nConnection: close\r\n");
+    if !api_key.trim().is_empty() {
+        request.push_str(&format!("Authorization: Bearer {}\r\n", api_key.trim()));
+    }
+    request.push_str("\r\n");
+    stream
+        .write_all(request.as_bytes())
+        .map_err(|e| format!("request failed: {e}"))?;
+    let response = read_all(&mut stream)?;
+    let (status, headers, body) = split_response(&response)?;
+    let body = if headers.iter().any(|(name, value)| {
+        name.eq_ignore_ascii_case("transfer-encoding")
+            && value.to_ascii_lowercase().contains("chunked")
+    }) {
+        decode_chunked(body)?
+    } else {
+        body.to_vec()
+    };
+    if !(200..300).contains(&status) {
+        return Err(format!("server returned HTTP {status}"));
+    }
+    let value: serde_json::Value =
+        serde_json::from_slice(&body).map_err(|e| format!("invalid JSON response: {e}"))?;
+    let ids = value
+        .get("data")
+        .and_then(serde_json::Value::as_array)
+        .ok_or_else(|| "response has no data array".to_owned())?
+        .iter()
+        .filter_map(|item| item.get("id").and_then(serde_json::Value::as_str))
+        .map(str::trim)
+        .filter(|id| !id.is_empty())
+        .map(str::to_owned)
+        .collect();
+    Ok(ids)
+}
+
 fn read_all(stream: &mut TcpStream) -> Result<Vec<u8>, String> {
     let mut out = Vec::new();
     let mut buffer = [0u8; 8192];
@@ -579,5 +631,31 @@ mod tests {
         .expect("translation");
         assert!(out.to_lowercase().contains("2lost"), "{out:?}");
         assert!(!out.contains("我输了"), "{out:?}");
+    }
+
+    #[test]
+    fn list_models_reads_openai_compatible_endpoint() {
+        use std::net::TcpListener;
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let server = std::thread::spawn(move || {
+            let (mut stream, _) = listener.accept().unwrap();
+            let mut buf = [0u8; 1024];
+            let n = stream.read(&mut buf).unwrap();
+            assert!(std::str::from_utf8(&buf[..n])
+                .unwrap()
+                .starts_with("GET /v1/models HTTP/1.1"));
+            let body = r#"{"object":"list","data":[{"id":"hy-mt3-1.8b:q8_0"},{"id":"hy-mt3-7b:q4_k_m"}]}"#;
+            let response = format!(
+                "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n\
+                 Content-Length: {}\r\nConnection: close\r\n\r\n{}",
+                body.len(),
+                body
+            );
+            stream.write_all(response.as_bytes()).unwrap();
+        });
+        let ids = list_models(&format!("http://127.0.0.1:{port}/v1"), "").unwrap();
+        server.join().unwrap();
+        assert_eq!(ids, vec!["hy-mt3-1.8b:q8_0", "hy-mt3-7b:q4_k_m"]);
     }
 }

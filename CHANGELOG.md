@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.1.6 — 2026-12-28
+
+### Features
+
+- **Dynamic model discovery in settings.** On startup the mod queries the OpenAI-compatible
+  `/v1/models` endpoint on the configured `OPENAI_BASE_URL`, common local gateway ports
+  (`11434`/`11435` Ollama, `3425` Magpie, `15721` CC Switch, `1234` LM Studio, `8000` vLLM,
+  `8080`) and any extra URLs in `CHAT_TRANSLATE_SCAN_URLS`. Discovered model IDs are de-duplicated
+  and appended to the Translation model setting (up to 40 entries) after the four built-in
+  choices, so existing saved selections keep their meaning.
+- Short timeouts keep the startup scan bounded; `CHAT_TRANSLATE_MODEL` still overrides the
+  selected model.
+
+### Verification
+
+- `cargo test`: 30 passed, 3 ignored (new unit tests for `/v1/models` parsing, discovered-index
+  resolution and gateway port coverage).
+- `python3 tools/verify_langs.py`, `cargo horizon-mod build`, `check` and `fits` pass.
+
 ## 0.1.5 — 2026-12-27
 
 ### Features
