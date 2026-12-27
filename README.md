@@ -149,16 +149,29 @@ second once loaded.
 Pull a model with `ollama pull <id>` (or load it in your OpenAI-compatible server) before
 translating with it. More models can be added to the built-in list in `src/lang.rs` later.
 
-The built-in model list is unchanged in 0.1.5. To try another local Ollama model without
-editing the settings, set `CHAT_TRANSLATE_MODEL` for the game process:
+### Recommended model: Tencent Hy-MT3-1.8B
+
+We recommend **Tencent Hy-MT3-1.8B**, a small multilingual translation model that we also
+use for local chat-translation tests. It is a third-party model and is **not bundled** with
+the mod; the built-in model list is unchanged in 0.1.5. Official weights are published by
+Tencent on Hugging Face
+([`tencent/Hy-MT3-1.8B-GGUF`](https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF),
+Apache 2.0) and ModelScope. A Hugging Face-hosted fine-tuned version for this mod may be
+published separately later.
+
+With Ollama, pull and select the official GGUF (we tested a Q8_0 Ollama import named
+`hy-mt3-1.8b:q8_0`; the official GGUF is the same model family):
 
 ```sh
-CHAT_TRANSLATE_MODEL=hy-mt3-1.8b:q8_0
+ollama run hf.co/tencent/Hy-MT3-1.8B-GGUF
+
+CHAT_TRANSLATE_MODEL=hf.co/tencent/Hy-MT3-1.8B-GGUF
 OPENAI_BASE_URL=http://127.0.0.1:11434/v1
 ```
 
-Both variables are inherited by the game when exported before launching, or can be placed
-in front of the launcher/game command.
+The environment variables are inherited by the game when exported before launching, or can
+be placed in front of the launcher/game command. `hy-mt3-1.8b:q8_0` is the local Ollama tag
+we used for the 0.1.5 context tests.
 
 ## Languages
 

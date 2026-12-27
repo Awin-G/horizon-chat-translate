@@ -43,6 +43,13 @@ and remain under their own terms. Ollama, LM Studio, vLLM and other servers are
 separate projects; this mod neither bundles them nor claims affiliation with
 them.
 
+The README also recommends **Tencent Hy-MT3-1.8B** for chat translation. It is a
+third-party model by Tencent, released under Apache 2.0; official weights are
+hosted on Hugging Face at
+<https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF> and on ModelScope. It is not
+bundled, downloaded or managed by this mod, and using it is subject to Tencent's
+model licence and usage terms.
+
 The player supplies the API endpoint through `OPENAI_BASE_URL` /
 `OPENAI_API_BASE` and, optionally, a key through `OPENAI_API_KEY`. No remote
 endpoint, key, account or token is bundled in the repository or package; the
