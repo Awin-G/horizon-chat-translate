@@ -323,12 +323,6 @@ fn read_target(host: &dyn ClientHost) -> Target {
 }
 
 fn model_id(host: &dyn ClientHost) -> String {
-    // Development/test override; the settings model list stays unchanged.
-    if let Ok(model) = std::env::var("CHAT_TRANSLATE_MODEL")
-        && !model.trim().is_empty()
-    {
-        return model.trim().to_owned();
-    }
     let index = host.setting_choice("model_id").unwrap_or(0) as usize;
     let discovered = DISCOVERED_MODELS
         .get()
@@ -346,6 +340,59 @@ fn resolve_model_index(index: usize, discovered: &[String]) -> String {
             .cloned()
             .unwrap_or_else(|| lang::DEFAULT_MODEL.to_owned())
     }
+}
+
+fn model_size_b(id: &str) -> Option<f32> {
+    let lower = id.to_ascii_lowercase();
+    for token in lower.split(|c: char| !c.is_ascii_alphanumeric() && c != '.') {
+        if let Some(size) = token
+            .strip_suffix('b')
+            .and_then(|digits| digits.parse::<f32>().ok())
+        {
+            return Some(size);
+        }
+    }
+    None
+}
+
+/// Rank installed models: our Minecraft fine-tune first, then common
+/// translation-model families by ascending parameter size, then the rest.
+fn model_rank(id: &str) -> (u8, u32, String) {
+    if id == lang::RECOMMENDED_MODEL || id.to_ascii_lowercase().starts_with("hy-mt3-1.8b-mc") {
+        return (0, 0, id.to_owned());
+    }
+    let lower = id.to_ascii_lowercase();
+    let known = lower.starts_with("hy-mt3")
+        || lower.starts_with("translategemma")
+        || lower.starts_with("aya-expanse")
+        || lower.starts_with("qwen");
+    if known {
+        let size = model_size_b(id).unwrap_or(f32::MAX);
+        (1, (size * 10.0).round() as u32, id.to_owned())
+    } else {
+        (2, u32::MAX, id.to_owned())
+    }
+}
+
+fn preferred_model_id(available: &[String]) -> String {
+    if available.is_empty() {
+        return lang::DEFAULT_MODEL.to_owned();
+    }
+    available
+        .iter()
+        .min_by_key(|id| model_rank(id))
+        .cloned()
+        .unwrap_or_else(|| lang::DEFAULT_MODEL.to_owned())
+}
+
+fn model_choice_index(id: &str, discovered: &[String]) -> Option<usize> {
+    if let Some((index, _)) = lang::MODELS.iter().enumerate().find(|(_, (mid, _))| *mid == id) {
+        return Some(index);
+    }
+    discovered
+        .iter()
+        .position(|candidate| candidate == id)
+        .map(|offset| lang::MODELS.len() + offset)
 }
 
 fn discover_models() -> Vec<String> {
@@ -373,9 +420,7 @@ fn discover_models() -> Vec<String> {
         }
         if let Ok(ids) = http::list_models(&url, &config.api_key) {
             for id in ids {
-                if !found.contains(&id)
-                    && !lang::MODELS.iter().any(|(_, label)| *label == id)
-                {
+                if !found.contains(&id) {
                     found.push(id);
                     if found.len() >= MAX_DISCOVERED_MODELS {
                         break;
@@ -384,6 +429,7 @@ fn discover_models() -> Vec<String> {
             }
         }
     }
+    found.sort();
     found
 }
 
@@ -411,7 +457,17 @@ fn spawn_translate(
             &target.code,
             &text,
             chat_context.as_ref(),
-        );
+        )
+        .map_err(|err| {
+            let lower = err.to_ascii_lowercase();
+            if lower.contains("not found") || lower.contains("404") {
+                format!(
+                    "{err} (model '{model}' is not available locally; import it with ollama create)"
+                )
+            } else {
+                err
+            }
+        });
         let _ = channel()
             .tx
             .lock()
@@ -544,8 +600,15 @@ impl Hooks for ChatTranslate {
             .iter()
             .map(|(_, label)| (*label).to_owned())
             .collect();
-        let discovered = discover_models();
+        let available = discover_models();
+        let discovered: Vec<String> = available
+            .iter()
+            .filter(|id| !lang::MODELS.iter().any(|(static_id, _)| *static_id == id.as_str()))
+            .cloned()
+            .collect();
         model_options.extend(discovered.iter().cloned());
+        let default_model = preferred_model_id(&available);
+        let default_index = model_choice_index(&default_model, &discovered).unwrap_or(0);
         let _ = DISCOVERED_MODELS.set(discovered);
 
         let _ = registrar.register_setting(
@@ -603,7 +666,7 @@ impl Hooks for ChatTranslate {
                 "model_id",
                 "chat_translate.setting.model_id",
                 model_options,
-                0,
+                default_index,
             )
             .tooltip("chat_translate.setting.model_id.tooltip"),
         );
@@ -903,16 +966,40 @@ mod tests {
 
     #[test]
     fn resolves_static_and_discovered_model_indices() {
-        let discovered = vec!["hy-mt3-1.8b-ctx50:q8_0".to_owned()];
+        let discovered = vec!["custom:latest".to_owned()];
         assert_eq!(resolve_model_index(0, &discovered), lang::model_id(0));
         assert_eq!(
             resolve_model_index(lang::MODELS.len(), &discovered),
-            "hy-mt3-1.8b-ctx50:q8_0"
+            "custom:latest"
         );
         assert_eq!(
             resolve_model_index(lang::MODELS.len() + 99, &discovered),
             lang::DEFAULT_MODEL
         );
+    }
+
+    #[test]
+    fn prefers_smallest_common_translation_model_or_first_available() {
+        let mc = lang::RECOMMENDED_MODEL.to_owned();
+        let all = vec![
+            "qwen3.5:9b".to_owned(),
+            mc.clone(),
+            "translategemma:12b".to_owned(),
+            "translategemma:4b".to_owned(),
+        ];
+        assert_eq!(preferred_model_id(&all), mc);
+        assert_eq!(
+            preferred_model_id(&[
+                "translategemma:12b".to_owned(),
+                "translategemma:4b".to_owned(),
+                "qwen3.5:9b".to_owned()
+            ]),
+            "translategemma:4b"
+        );
+        assert_eq!(preferred_model_id(&["zzz:7b".to_owned(), "aaa:9b".to_owned()]), "aaa:9b");
+        assert_eq!(preferred_model_id(&[]), lang::DEFAULT_MODEL);
+        assert_eq!(model_choice_index(&mc, &[]), Some(lang::MODELS.len() - 1));
+        assert_eq!(model_choice_index("aaa:9b", &["aaa:9b".to_owned()]), Some(lang::MODELS.len()));
     }
 
     #[test]

@@ -24,7 +24,7 @@ chat is translated into your reading language through an OpenAI-compatible API.
 > 设置中打开。默认“折叠原文”会把原文显示为一行灰色文字，长原文会截断并加省略号。
 > “翻译系统消息”开关默认开启，关闭后服务器和系统消息（包括 `/say` 公告）保持原文，普通玩家聊天仍然翻译。
 > 翻译到简体中文时，如果消息里出现已知的 Minecraft/服务器术语，会附加 Minecraft 提示词、常用服务器缩写和当前消息命中的术语解释；没有命中术语的普通聊天继续使用原来的通用提示词。
-> 0.1.5 起，收到聊天和 `/translate` 都会在内存里保留最近 4 条玩家聊天和近期活跃玩家 ID 作为上下文（10 分钟内有效，退出登录清空），提示词里要求玩家名、ID 缩写和 `/命令` 原样保留。始终附带的上下文只含一行可调的 Minecraft 关键词，不附完整 Minecraft 框架。也可以用 `CHAT_TRANSLATE_MODEL` 环境变量临时指定模型（例如 `hy-mt3-1.8b:q8_0`），内置模型列表不变。
+> 0.1.5 起，收到聊天和 `/translate` 都会在内存里保留最近 4 条玩家聊天和近期活跃玩家 ID 作为上下文（10 分钟内有效，退出登录清空），提示词里要求玩家名、ID 缩写和 `/命令` 原样保留。始终附带的上下文只含一行可调的 Minecraft 关键词，不附完整 Minecraft 框架。模型在设置页选择；首次启动会优先选中已安装的最小常见翻译模型（推荐 `hy-mt3-1.8b-mc:q8_0`），`CHAT_TRANSLATE_MODEL` 环境变量不再覆盖选择。
 
 ## Screenshots
 
@@ -113,7 +113,7 @@ The settings are registered in the normal native settings page:
 | Show translation echo | `OFF` | Show the mod's local `[translate] original → translated` line when `/translate` sends a message. The server's normal chat echo still appears when this is off. |
 | Send language | `English` | Language that `/translate` sends messages in. All 145 Minecraft languages are listed. |
 | Read language | `Same as interface language` | Language incoming messages are translated into. The first option follows the game's current language. |
-| Translation model | `TranslateGemma 4B` | The OpenAI-compatible model used for translation. Built-in choices: `translategemma:4b`, `translategemma:12b`, `aya-expanse:8b`, `qwen3.5:9b`, plus model IDs discovered at startup from `OPENAI_BASE_URL` and common local OpenAI-compatible gateways (Ollama, Magpie, CC Switch, LM Studio, vLLM). |
+| Translation model | Smallest available translation model | The OpenAI-compatible model used for translation. Built-in choices: **Hy-MT3 Minecraft 1.8B (Recommended)** (`hy-mt3-1.8b-mc:q8_0`), `translategemma:4b`, `translategemma:12b`, `aya-expanse:8b`, `qwen3.5:9b`, plus model IDs discovered at startup from `OPENAI_BASE_URL` and common local OpenAI-compatible gateways (Ollama, Magpie, CC Switch, LM Studio, vLLM). A saved choice always wins; on first run the mod prefers the Minecraft fine-tune, then the smallest common translation model installed, else the first available model. |
 
 There is no config file and no API URL/key setting. The endpoint and key are read from the
 environment.
@@ -122,8 +122,9 @@ environment.
 |---|---|---|
 | `OPENAI_BASE_URL` (or `OPENAI_API_BASE`) | `http://127.0.0.1:11434/v1` | Base URL of an OpenAI-compatible API. The mod POSTs to `<base>/chat/completions`. |
 | `OPENAI_API_KEY` | empty | Optional bearer token. It is sent only when non-empty and is never logged. |
-| `CHAT_TRANSLATE_MODEL` | empty | Optional model ID override and development/test hook. When non-empty it takes precedence over the settings list without changing the built-in model choices. For example `hy-mt3-1.8b:q8_0`. |
 | `CHAT_TRANSLATE_SCAN_URLS` | empty | Optional comma-separated extra `/v1` base URLs to scan for model IDs at startup, in addition to `OPENAI_BASE_URL` and the default local gateway ports (`11434`, `11435`, `3425` Magpie, `15721` CC Switch, `1234`, `8000`, `8080`). |
+
+`CHAT_TRANSLATE_MODEL` is no longer used: choose the model in the settings page instead, so the visible choice is always the model that receives requests.
 
 Launchers usually let you set environment variables for the game process; you can also set
 them system-wide before starting the launcher. The default URL is Ollama's OpenAI-compatible
@@ -136,13 +137,17 @@ bundled TLS provider.
 
 ## Models
 
-The default is **`translategemma:4b`** (Ollama, Q4_K_M, about 3.3 GB, 128K context). It is
-small enough for an 8 GB laptop GPU and translates a short chat line in roughly a quarter of a
-second once loaded.
+On first run the mod scans `/v1/models` and picks the **smallest common translation model
+available**: the Minecraft-tuned `hy-mt3-1.8b-mc:q8_0` (1.8B) wins when installed, otherwise
+the smallest installed translation model (`translategemma:4b` 4B, `aya-expanse:8b` 8B,
+`qwen3.5:9b` 9B, `translategemma:12b` 12B), or the first available model if none match. If no
+server is reachable at startup it falls back to `translategemma:4b`. Once you choose a model in
+settings, that choice is saved and takes precedence.
 
 | Model ID | Notes |
 |---|---|
-| `translategemma:4b` | Default. Translation-specific, small, fast. |
+| `hy-mt3-1.8b-mc:q8_0` | Recommended. Tencent Hy-MT3-1.8B fine-tuned for Minecraft chat context, ~1.9 GB Q8_0, fits an 8 GB GPU. Shown as "推荐 · Minecraft 聊天翻译 1.8B（混元）". |
+| `translategemma:4b` | Fallback default. Translation-specific, small, fast. |
 | `translategemma:12b` | Translation-specific, higher quality, about 8.1 GB; heavier on an 8 GB GPU. |
 | `aya-expanse:8b` | Cohere multilingual model, about 5.1 GB. |
 | `qwen3.5:9b` | General multilingual model, about 6.6 GB. |
@@ -150,29 +155,24 @@ second once loaded.
 Pull a model with `ollama pull <id>` (or load it in your OpenAI-compatible server) before
 translating with it. More models can be added to the built-in list in `src/lang.rs` later.
 
-### Recommended model: Tencent Hy-MT3-1.8B
+### Recommended model: Hy-MT3 Minecraft 1.8B
 
-We recommend **Tencent Hy-MT3-1.8B**, a small multilingual translation model that we also
-use for local chat-translation tests. It is a third-party model and is **not bundled** with
-the mod; the built-in model list is unchanged in 0.1.5. Official weights are published by
-Tencent on Hugging Face
-([`tencent/Hy-MT3-1.8B-GGUF`](https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF),
-Apache 2.0) and ModelScope. A Hugging Face-hosted fine-tuned version for this mod may be
-published separately later.
+We recommend **Hy-MT3 Minecraft 1.8B** (`hy-mt3-1.8b-mc:q8_0`), a community fine-tune of
+Tencent **Hy-MT3-1.8B** (Apache 2.0, official weights by Tencent on Hugging Face and
+ModelScope) for this mod's chat context and player-ID preservation. It is **not bundled** with
+the mod. The merged Q8_0 GGUF and `Modelfile` are published on ModelScope:
+<https://www.modelscope.cn/models/xuebao7735/hy-mt3-1.8b-chat-translate-context-lora>.
 
-With Ollama, pull and select the official GGUF (we tested a Q8_0 Ollama import named
-`hy-mt3-1.8b:q8_0`; the official GGUF is the same model family):
+Download `hy-mt3-1.8b-mc-q8_0.gguf` and `Modelfile` into one folder, then:
 
 ```sh
-ollama run hf.co/tencent/Hy-MT3-1.8B-GGUF
-
-CHAT_TRANSLATE_MODEL=hf.co/tencent/Hy-MT3-1.8B-GGUF
-OPENAI_BASE_URL=http://127.0.0.1:11434/v1
+ollama create hy-mt3-1.8b-mc:q8_0 -f Modelfile
+ollama run hy-mt3-1.8b-mc:q8_0
 ```
 
-The environment variables are inherited by the game when exported before launching, or can
-be placed in front of the launcher/game command. `hy-mt3-1.8b:q8_0` is the local Ollama tag
-we used for the 0.1.5 context tests.
+Restart the game so startup `/v1/models` discovery sees it; the settings page will show
+`推荐 · Minecraft 聊天翻译 1.8B（混元）` and select it automatically on first run. If the
+model is not installed, a missing-model error includes the import hint.
 
 ## Languages
 
@@ -376,9 +376,11 @@ connection history; the `styled` array is the chat actually drawn.
   keyword line is a single tunable constant (`CONTEXT_KEYWORDS`), currently a placeholder.
   Context is in memory only and does not survive a restart; it is not sent in `/translate`
   echo text, only inside the request prompt.
-- The four built-in translation model choices are always present; 0.1.6 additionally queries
-  `/v1/models` on the configured endpoint and common local gateway ports at startup to append
-  discovered model IDs to the settings list. `CHAT_TRANSLATE_MODEL` still overrides the choice.
+- The five built-in translation model choices are always present; discovery queries
+  `/v1/models` on the configured endpoint and common local gateway ports at startup, appends
+  discovered model IDs in stable sorted order, and picks the smallest common translation model
+  as the first-run default. `CHAT_TRANSLATE_MODEL` is ignored; the settings choice is always
+  authoritative.
 - The client sends the message text to the configured API. With the default localhost Ollama,
   nothing leaves the machine; a remote endpoint receives the text.
 - The join/leave filter covers Horizon's `multiplayer.player.*` localization. Other

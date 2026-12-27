@@ -609,8 +609,8 @@ mod tests {
     #[ignore = "needs a local OpenAI-compatible server"]
     fn live_translation_with_context_preserves_ids() {
         let config = ApiConfig::from_env();
-        let model =
-            std::env::var("CHAT_TRANSLATE_MODEL").unwrap_or_else(|_| "hy-mt3-1.8b:q8_0".to_owned());
+        let model = std::env::var("TRANSLATE_TEST_MODEL")
+            .unwrap_or_else(|_| "hy-mt3-1.8b-mc:q8_0".to_owned());
         let recent = vec![
             ("2Lost4Minecraft".to_owned(), "2 keys".to_owned()),
             ("lastuniverse".to_owned(), "albatrkz is cute".to_owned()),

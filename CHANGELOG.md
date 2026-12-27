@@ -2,8 +2,31 @@
 
 ## Unreleased
 
-- Shortened the Translation model tooltip to one line in every language (`OpenAI API` /
+### Features
+
+- **Recommended Minecraft model as the first-run default.** Added `hy-mt3-1.8b-mc:q8_0` to
+  the built-in model list with a human-friendly localized label (`推荐 · Minecraft 聊天翻译
+  1.8B（混元）` / `Hy-MT3 Minecraft 1.8B (Recommended)`), translating the Tencent Hy-MT3-1.8B
+  context fine-tune into a name a player can recognize. Existing saved indices for the four
+  previous built-in choices remain valid.
+- **Smallest-available default selection.** After startup `/v1/models` discovery, the first-run
+  default prefers the Minecraft fine-tune, then the smallest installed common translation model
+  (`translategemma:4b` < `aya-expanse:8b` < `qwen3.5:9b` < `translategemma:12b`), then the first
+  available model; with no reachable server it keeps `translategemma:4b`. A saved choice always
+  wins.
+- **Display names decoupled from API model IDs.** Built-in choices and the known recommended
+  ID use localized friendly labels; unknown discovered IDs still show their raw API ID.
+- **`CHAT_TRANSLATE_MODEL` no longer overrides the settings choice.** The visible selection is
+  always the model sent in `/v1/chat/completions`, preventing stale launcher variables from
+  silently switching models.
+- **Stable discovery and missing-model hint.** Discovered IDs are sorted and static IDs are
+  excluded from the appended list; a 404 / model-not-found error now includes an `ollama create`
+  import hint in its message.
+- **One-line Translation model tooltip in all 145 languages** (`OpenAI API` /
   `OpenAI-compatible API` / `OpenAI 兼容 API`), so it no longer covers the model selector.
+
+ModelScope now publishes the merged Q8_0 GGUF (`hy-mt3-1.8b-mc-q8_0.gguf`) and `Modelfile`
+for `ollama create hy-mt3-1.8b-mc:q8_0 -f Modelfile`, while keeping the 75 MB PEFT adapter.
 
 ## 0.1.6 — 2026-12-28
 

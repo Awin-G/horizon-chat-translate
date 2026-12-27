@@ -748,9 +748,14 @@ pub const MODELS: &[(&str, &str)] = &[
     ),
     ("aya-expanse:8b", "chat_translate.model.aya_expanse_8b"),
     ("qwen3.5:9b", "chat_translate.model.qwen3_5_9b"),
+    (
+        "hy-mt3-1.8b-mc:q8_0",
+        "chat_translate.model.mc_1_8b",
+    ),
 ];
 
 pub const DEFAULT_MODEL: &str = "translategemma:4b";
+pub const RECOMMENDED_MODEL: &str = "hy-mt3-1.8b-mc:q8_0";
 
 pub fn by_mc(code: &str) -> Option<&'static Language> {
     LANGUAGES.iter().find(|language| language.mc == code)
@@ -789,8 +794,9 @@ mod tests {
 
     #[test]
     fn the_default_model_is_the_first_choice() {
-        assert_eq!(MODELS.len(), 4);
+        assert_eq!(MODELS.len(), 5);
         assert_eq!(model_id(0), "translategemma:4b");
+        assert_eq!(model_id(MODELS.len() - 1), RECOMMENDED_MODEL);
         assert_eq!(model_id(99), "translategemma:4b");
     }
 }

@@ -20,6 +20,7 @@
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",
  "chat_translate.model.aya_expanse_8b": "Aya Expanse 8B",
  "chat_translate.model.qwen3_5_9b": "Qwen 3.5 9B",
+ "chat_translate.model.mc_1_8b": "Hy-MT3 Minecraft 1.8B (Co-mhìosan)",
  "chat_translate.command.usage": "Usage: /translate <message>",
  "chat_translate.command.translating": "Translating...",
  "chat_translate.command.failed": "Translation failed: {error}",

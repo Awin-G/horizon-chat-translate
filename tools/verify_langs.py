@@ -31,6 +31,7 @@ MODELS = {
     "chat_translate.model.translategemma_12b",
     "chat_translate.model.aya_expanse_8b",
     "chat_translate.model.qwen3_5_9b",
+    "chat_translate.model.mc_1_8b",
 }
 MESSAGES = {
     "chat_translate.command.usage",
