@@ -9,30 +9,27 @@ Files for the update pull request to `horizon-rust/horizon-mods`:
 | `screenshots/chat_translate/01..07-*.jpg` | `screenshots/chat_translate/01..07-*.jpg` |
 | `pr-body.md` | Pull request description |
 
-The entry's current release and the PR body match **`v0.1.4`**:
-`chat_translate-0.1.4.hmod` (**482,310 bytes**, SHA-256
-`59fde15fd4d2a0c6083392128d0a79585f0b0a1f74e01def87ea953790610458`). The update also
-adds `0.1.3` (`chat_translate-0.1.3.hmod`, **478,219 bytes**, SHA-256
-`e0d7df96d916a5141a135749c0dd0ee2abc17972f603f37dcc29bc9966e5eb2e`). The entry keeps
-`0.1.2` (`chat_translate-0.1.2.hmod`, 460,560 bytes, SHA-256
-`7504da49314f2f5936b057f1bdb47d37c64a5819806ece39f377b8dc76c66e37`), `0.1.1`
-(451,897 bytes, SHA-256
-`a6ac2d1ec83978b450bf59f6ba530a66a8d23a814b426b56dd74ebc0e46865d0`) and `0.1.0`
-(SHA-256 `2f4b520290620912117dcf96ae2cb2dcaadba9d3d5394465d9c34226e6b35564`) for
-history.
+The entry's current release and the PR body match **`v0.1.5`**:
+`chat_translate-0.1.5.hmod` (**487,542 bytes**, SHA-256
+`b75dd5db87263d6eff24bc6d969bbfef5a50294f5e6cee2d63f3560e49b764a3`). The entry keeps
+`0.1.4` (`chat_translate-0.1.4.hmod`, 482,310 bytes, SHA-256
+`59fde15fd4d2a0c6083392128d0a79585f0b0a1f74e01def87ea953790610458`), `0.1.3`
+(478,219 bytes, `e0d7df96...`), `0.1.2` (460,560 bytes, `7504da49...`), `0.1.1`
+(451,897 bytes, `a6ac2d1e...`) and `0.1.0` (`2f4b5202...`) for history.
 
-The initial PR [#4085](https://github.com/horizon-rust/horizon-mods/pull/4085) was
-merged. The follow-up PR
-[#4099](https://github.com/horizon-rust/horizon-mods/pull/4099) adds 0.1.4 and
-0.1.3; the `stage`, `fetch`, `rerun` and `check` checks pass, and registry review
-is pending.
+The initial PR [#4085](https://github.com/horizon-rust/horizon-mods/pull/4085) and
+the 0.1.4 update
+[#4099](https://github.com/horizon-rust/horizon-mods/pull/4099) were merged.
+The 0.1.5 update is
+[#4192](https://github.com/horizon-rust/horizon-mods/pull/4192); checks and
+registry review were pending when this kit was updated.
 
 ## Install from GitHub note
 
 The release asset is the supported GitHub install path. Use the repository URL
 `https://github.com/Awin-G/horizon-chat-translate` (or its
-`.../releases/tag/v0.1.4` URL): the launcher resolves the latest release and
-installs `chat_translate-0.1.4.hmod`, which carries `uses.json`.
+`.../releases/tag/v0.1.5` URL): the launcher resolves the latest release and
+installs `chat_translate-0.1.5.hmod`, which carries `uses.json`.
 
 Do **not** use a commit or branch URL for an API-only native mod. With no release
 asset, the launcher downloads the source archive and packs it itself; that source
@@ -53,20 +50,30 @@ switch to the release asset.
 - **No bundled data:** no Minecraft/Mojang jars, assets, language files, world data
   or game-code tables. The 145 language files are the mod's own UI strings.
 - **No bundled model/server:** TranslateGemma, Ollama, LM Studio, vLLM and other
-  models/servers are external projects; the README and NOTICE say so.
+  models/servers are external projects; the README and NOTICE say so. The README
+  recommends Tencent Hy-MT3-1.8B (Apache 2.0; Hugging Face / ModelScope), which is
+  also external and not bundled; `CHAT_TRANSLATE_MODEL` selects it without changing
+  the built-in list.
 - **Settings:** Enable translation (master switch, default On), Show original
   (default On), Fold original (default On), Translate system messages (default On),
   Show translation echo (default Off), Send language, Read language and Translation
   model. The settings page has eight rows; Translation model is below the scroll.
 - **Commands:** `/translate <message>` and the short alias `/ts <message>`.
+- **Context:** incoming chat and `/translate` carry up to 4 previous player-chat
+  lines plus recent player IDs from the last 8 player-chat lines (10-minute TTL,
+  200 characters per line, memory-only, cleared on logout). The always-on context
+  block uses a short tunable keyword line, not the full Minecraft framing; the
+  gated Simplified Chinese glossary branch keeps the full framing and terms.
 - **Privacy:** message text goes to the endpoint the player configures; the default
-  is `127.0.0.1:11434`. No API key or configured remote endpoint is in the package;
+  is `127.0.0.1:11434`. With context, the recent chat lines and player IDs are sent
+  to the same endpoint. No API key or configured remote endpoint is in the package;
   the default localhost URL is built into the code.
 - **Limitations:** OpenAI-compatible chat-completions APIs only, `http://` only, no
   bundled model/server, no per-server toggle, no custom prompt and no user-editable
   glossary. The built-in glossary is a static Rust table in `src/glossary.rs`,
-  currently only for Simplified Chinese and only when a known term appears; the
-  runtime does not keep recent-message context.
+  currently only for Simplified Chinese and only when a known term appears.
+  Context is fixed (not user-configurable), memory-only and has a placeholder
+  keyword line; the built-in model list is unchanged.
 - **Screenshots:** seven 1280×720 JPEGs, 90–166 KB each, captured in a local Horizon
   test world with a local offline dedicated server. In-game imagery belongs to its
   respective authors.
@@ -80,7 +87,8 @@ switch to the release asset.
   package contains no Minecraft language file, asset, data-pack file or jar.
 - **External API is opt-in.** The player supplies the endpoint/key through the
   environment. The default Ollama endpoint is local; a remote endpoint receives the
-  message text. The key is sent only when non-empty and is never logged.
+  message text. With context, recent chat lines and player IDs are sent too. The
+  key is sent only when non-empty and is never logged.
 - **Source-only native package.** The registry check may inspect it without
   compiling; the launcher compiles it against the exact signed SDK when the player
   installs it. `uses.json` is included in the package and kept in the project root
@@ -93,8 +101,9 @@ switch to the release asset.
 - **Verification limits.** In-game testing covered 26.4.1 (`0342a42`) with two
   clients, a local offline dedicated server and the default model. The other three
   model choices and remote/TLS endpoints were not separately tested; the README
-  and entry list the known limitations. The 0.1.4 glossary prompt is covered by unit
-  tests and two live-API tests; it was not separately tested in-game.
+  and entry list the known limitations. The 0.1.4 glossary prompt and 0.1.5
+  context/player-ID prompt are covered by unit tests and three live-API tests; 0.1.5
+  was not separately tested in-game. The official-server end-to-end run is pending.
 
 ## Screenshots
 
