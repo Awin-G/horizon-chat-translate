@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Čtěte jazyk",
  "chat_translate.setting.read_language.tooltip": "Všechny příchozí zprávy jsou automaticky překládány.",
  "chat_translate.setting.model_id": "Model pro překlad",
- "chat_translate.setting.model_id.tooltip": "Model, který se používá pro překlad. Musí být spuštěn pomocí API kompatibilního s OpenAI.",
+ "chat_translate.setting.model_id.tooltip": "API kompatibilní s OpenAI",
  "chat_translate.lang.follow_ui": "Stejně jako jazyk rozhraní.",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

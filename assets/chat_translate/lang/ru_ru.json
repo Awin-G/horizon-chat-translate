@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Изучение языка",
  "chat_translate.setting.read_language.tooltip": "Сообщения на входной почте переводятся на другой язык.",
  "chat_translate.setting.model_id": "Модель машинного перевода",
- "chat_translate.setting.model_id.tooltip": "Модель, используемая для перевода. Она должна работать через API, совместимый с OpenAI.",
+ "chat_translate.setting.model_id.tooltip": "API, совместимый с OpenAI",
  "chat_translate.lang.follow_ui": "То же, что и язык интерфейса.",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

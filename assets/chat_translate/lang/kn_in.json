@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "ಭಾಷೆಯನ್ನು ಓದಿ",
  "chat_translate.setting.read_language.tooltip": "ಪ್ರತಿ ಬರುವ ಸಂದೇಶಗಳನ್ನು ಕನ್ನಡಕ್ಕೆ అనువದಿಸುತ್ತೇವೆ.",
  "chat_translate.setting.model_id": "번역 ಮಾದರಿ",
- "chat_translate.setting.model_id.tooltip": "ಈ ಮಾದರಿಯನ್ನು ಅನುವಾದಕ್ಕಾಗಿ ಬಳಸಲಾಗುತ್ತದೆ. ಇದು OpenAI-ಗೆ ಹೊಂದಿಕೆಯಾಗುವ API ಮೂಲಕ ಕಾರ್ಯನಿರ್ವಹಿಸಬೇಕು.",
+ "chat_translate.setting.model_id.tooltip": "ಓಪನ್ಎಐ-ಗೆ ಹೊಂದಾಣಿಕೆಯ API",
  "chat_translate.lang.follow_ui": "ಅಂತರ್முக ಭಾಷೆಗೆ ಇದೇ ರೀತಿ.",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

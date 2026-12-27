@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Zrozum język",
  "chat_translate.setting.read_language.tooltip": "Wiadomości przychodzące są automatycznie tłumaczone.",
  "chat_translate.setting.model_id": "Model tłumaczenia",
- "chat_translate.setting.model_id.tooltip": "Model używany do tłumaczenia. Musi być dostępny przez API kompatybilne z OpenAI.",
+ "chat_translate.setting.model_id.tooltip": "API kompatybilne z OpenAI",
  "chat_translate.lang.follow_ui": "Tak samo, jak język interfejsu.",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "อ่านภาษา",
  "chat_translate.setting.read_language.tooltip": "ข้อความที่ได้รับจะถูกแปลเป็นภาษา",
  "chat_translate.setting.model_id": "แบบจำลองการแปล",
- "chat_translate.setting.model_id.tooltip": "โมเดลที่ใช้สำหรับการแปล ต้องทำงานร่วมกับ API ที่เข้ากันได้กับ OpenAI",
+ "chat_translate.setting.model_id.tooltip": "API ที่เข้ากันได้กับ OpenAI",
  "chat_translate.lang.follow_ui": "เหมือนกับภาษาที่ใช้ในการใช้งาน",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

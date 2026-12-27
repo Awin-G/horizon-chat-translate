@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Lue kieli",
  "chat_translate.setting.read_language.tooltip": "Saapuvat viestit käännetään.",
  "chat_translate.setting.model_id": "Käännösmalli",
- "chat_translate.setting.model_id.tooltip": "Käytetty malli käännöstä varten. Sen on toimittava OpenAI:n yhteensopivan API:n kautta.",
+ "chat_translate.setting.model_id.tooltip": "OpenAI:n yhteensopiva API",
  "chat_translate.lang.follow_ui": "Sama kuin käyttöliittymän kieli",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

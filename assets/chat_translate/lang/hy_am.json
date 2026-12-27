@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Հասկացեք լեզուն",
  "chat_translate.setting.read_language.tooltip": "Համակարգում մտնող հաղորդագրությունները թարգմանվում են։",
  "chat_translate.setting.model_id": "Հաշվիչ մոդել",
- "chat_translate.setting.model_id.tooltip": "Հայեցված մոդել, որը օգտագործվում է թարգմանության համար։ Այն պետք է օգտագործվի OpenAI-ի հետ համատեղ API-ի միջով։",
+ "chat_translate.setting.model_id.tooltip": "OpenAI-ի հետ համատեղ API",
  "chat_translate.lang.follow_ui": "Ան նույն, ինչ հարթակում օգտագործվող լեզուն։",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

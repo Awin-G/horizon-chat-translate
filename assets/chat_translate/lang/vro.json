@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Loo keel",
  "chat_translate.setting.read_language.tooltip": "Sisestatud sõnumid tõlgitakse.",
  "chat_translate.setting.model_id": "Ülekandemudel",
- "chat_translate.setting.model_id.tooltip": "Mudel, mida kasutatakse tõlkimiseks. Selle peab olema OpenAI-ga ühilduva API kaudu saadaval.",
+ "chat_translate.setting.model_id.tooltip": "OpenAI-iga ühilduv API",
  "chat_translate.lang.follow_ui": "Sama, nagu kasutajaliidese keel",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

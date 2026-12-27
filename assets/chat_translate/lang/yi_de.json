@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "לערנען די שפֿון",
  "chat_translate.setting.read_language.tooltip": "די לינגוואַג פון קומענדיגע באַריכטן ווערט אונטערגעשטעלט.",
  "chat_translate.setting.model_id": "מאָדעל פֿאַר די פראָליי",
- "chat_translate.setting.model_id.tooltip": "מאָדעל וואָס פֿיר די טראַנסלאַציע נוצט. עס מוז פֿירן אַן OpenAI-קומפּאַטיבלע API.",
+ "chat_translate.setting.model_id.tooltip": "OpenAI API",
  "chat_translate.lang.follow_ui": "אותו, אַנלייק די שפרא",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

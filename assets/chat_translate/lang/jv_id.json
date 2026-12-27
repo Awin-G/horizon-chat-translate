@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Baca bahasa",
  "chat_translate.setting.read_language.tooltip": "Pesan yang diterima dalam bahasa tertentu akan diterjemahkan.",
  "chat_translate.setting.model_id": "Model penerjemah",
- "chat_translate.setting.model_id.tooltip": "Model yang digunakan untuk penerjemahan. Model tersebut harus menggunakan API yang kompatibel dengan OpenAI.",
+ "chat_translate.setting.model_id.tooltip": "OpenAI API",
  "chat_translate.lang.follow_ui": "Sama seperti bahasa antarmuka",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

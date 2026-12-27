@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Basahin ang wika",
  "chat_translate.setting.read_language.tooltip": "Ang mga mensahe sa ibang wika ay isinasalin.",
  "chat_translate.setting.model_id": "Modelo ng pagsasalin",
- "chat_translate.setting.model_id.tooltip": "Modelo na ginagamit para sa pagsasalin. Dapat itong gumana sa pamamagitan ng isang API na tugma sa OpenAI.",
+ "chat_translate.setting.model_id.tooltip": "API na tugma sa OpenAI",
  "chat_translate.lang.follow_ui": "Pareho rin sa wika ng interface.",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

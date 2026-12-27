@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Κατανοήστε τη γλώσσα",
  "chat_translate.setting.read_language.tooltip": "Οι εισερχόμενες ειδοποιήσεις μεταφράζονται σε άλλη γλώσσα.",
  "chat_translate.setting.model_id": "Μοντέλο μετάφρασης",
- "chat_translate.setting.model_id.tooltip": "Μοντέλο που χρησιμοποιείται για τη μετάφραση. Πρέπει να λειτουργεί μέσω ενός API συμβατού με την OpenAI.",
+ "chat_translate.setting.model_id.tooltip": "API συμβατό με το OpenAI",
  "chat_translate.lang.follow_ui": "Όπως και η γλώσσα της διεπαφής.",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

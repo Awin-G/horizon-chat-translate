@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "فهم لغة",
  "chat_translate.setting.read_language.tooltip": "موތارҳои دەرەوە تەرجুম دەكرێت.",
  "chat_translate.setting.model_id": "نموذج மொழி",
- "chat_translate.setting.model_id.tooltip": "نموذج المستخدم لترجمة. لابد وأن يتم توفيرها من خلال API-ga تتماشى مع OpenAI.",
+ "chat_translate.setting.model_id.tooltip": "OpenAI API",
  "chat_translate.lang.follow_ui": "لەبارەوە، وەکوو زۆر",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

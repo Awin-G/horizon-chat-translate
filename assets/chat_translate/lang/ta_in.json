@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "மொழி வாசி",
  "chat_translate.setting.read_language.tooltip": "உள்ளே வரும் செய்திகள் மொழிபெயர்க்கப்படுகின்றன.",
  "chat_translate.setting.model_id": "மொழி மாதிரி",
- "chat_translate.setting.model_id.tooltip": "மொழிபெயர்ப்புக்கு பயன்படுத்தப்படும் மாதிரி இது. இது OpenAI உடன் இணக்கமான API மூலம் வழங்கப்பட வேண்டும்.",
+ "chat_translate.setting.model_id.tooltip": "ஓபன்ஏஐ உடன் இணக்கமான ஏபிஐ",
  "chat_translate.lang.follow_ui": "முந்தையதைப் போலவே, இடைமுக மொழியும்.",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

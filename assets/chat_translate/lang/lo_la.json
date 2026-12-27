@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "ອ່ານພາສາ",
  "chat_translate.setting.read_language.tooltip": "ຂໍ້ຄວາມທີ່ມາຈາກພາສາ ຖືກແປເປັນ",
  "chat_translate.setting.model_id": "ແບບແປ",
- "chat_translate.setting.model_id.tooltip": "ແບບ ທີ່ ໃຊ້  لاءِ ຜະຫຽນ. ມັນຕ້ອງ ໃຊ້ API ທີ່ ໂປ່ງໃສ ຮັບຮອງ ໄດ້",
+ "chat_translate.setting.model_id.tooltip": "API ທີ່ສອດຄືກັບ OpenAI",
  "chat_translate.lang.follow_ui": "ຄື ພາສາທີ່ໃຊ້ໃນການຕິດຕໍ່สื่อ",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

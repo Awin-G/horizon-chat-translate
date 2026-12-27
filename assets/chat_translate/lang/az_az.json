@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Oxu",
  "chat_translate.setting.read_language.tooltip": "Gələn mesajlar digər dillərə çevrilir.",
  "chat_translate.setting.model_id": "Çevirici model",
- "chat_translate.setting.model_id.tooltip": "Модель, istifadə olunur tərcümə üçün. O, OpenAI ilə uyğun API tərəfindən təmin edilməlidir.",
+ "chat_translate.setting.model_id.tooltip": "OpenAI ilə uyğun API",
  "chat_translate.lang.follow_ui": "Eyni kimi, müştəri arxitekturası dil",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

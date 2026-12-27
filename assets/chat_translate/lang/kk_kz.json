@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Қолдану",
  "chat_translate.setting.read_language.tooltip": "Жаңа входящие сообщения автоматически переводятся.",
  "chat_translate.setting.model_id": "Трансляция моделі",
- "chat_translate.setting.model_id.tooltip": "Трансляция үшін қолданылатын модель. Ол OpenAI-мен үйлесетін API арқылы жұмыс істейді.",
+ "chat_translate.setting.model_id.tooltip": "OpenAI API",
  "chat_translate.lang.follow_ui": "Ол интерфейстің тілімен бірдей",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

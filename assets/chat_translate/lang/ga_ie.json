@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Síochána",
  "chat_translate.setting.read_language.tooltip": "Tá na nuachtáin i dteanga na mírán a theilgtear.",
  "chat_translate.setting.model_id": "نموذج الترجمة",
- "chat_translate.setting.model_id.tooltip": "Tá an samhail míoraithe agus tá sé táite do theachar. Ba cheart gurb féidir leis go bhfuil sé ag obair le API comhtháthúil le OpenAI.",
+ "chat_translate.setting.model_id.tooltip": "API compatible le OpenAI",
  "chat_translate.lang.follow_ui": "Agleic leis an teanga",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

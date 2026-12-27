@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Llegir la lenga",
  "chat_translate.setting.read_language.tooltip": "Los missatges en lenga son traducs.",
  "chat_translate.setting.model_id": "Model de traducció",
- "chat_translate.setting.model_id.tooltip": "Model utilitzat per a la traducció. Ha de ser proporcionat per una API compatible amb OpenAI.",
+ "chat_translate.setting.model_id.tooltip": "API compatible amb OpenAI",
  "chat_translate.lang.follow_ui": "Igual que la lenga de l'interfàcia",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

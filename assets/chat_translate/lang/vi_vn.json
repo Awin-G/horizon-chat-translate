@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Đọc ngôn ngữ",
  "chat_translate.setting.read_language.tooltip": "Các tin nhắn bằng ngôn ngữ gốc sẽ được dịch sang ngôn ngữ khác.",
  "chat_translate.setting.model_id": "Mô hình dịch",
- "chat_translate.setting.model_id.tooltip": "Mô hình được sử dụng cho dịch thuật. Mô hình này phải được cung cấp thông qua một API tương thích với OpenAI.",
+ "chat_translate.setting.model_id.tooltip": "API tương thích với OpenAI",
  "chat_translate.lang.follow_ui": "Tương tự như ngôn ngữ giao diện.",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

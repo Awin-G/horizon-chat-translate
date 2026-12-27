@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "पढ़",
  "chat_translate.setting.read_language.tooltip": "सन्देशहरू जुन cikin भाषामा आउँछ, त्यसलाई अनुवाद गरिएको।",
  "chat_translate.setting.model_id": "மாடல் అనువాదం",
- "chat_translate.setting.model_id.tooltip": "மாடல் जे प्रयोग गरिएको। यो OpenAI-सँग अनुकूल API ले प्रयोग गर्नुपर्ने।",
+ "chat_translate.setting.model_id.tooltip": "API अनुकूल OpenAI",
  "chat_translate.lang.follow_ui": "একইలా, ממשৰ্ক ভাষা",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

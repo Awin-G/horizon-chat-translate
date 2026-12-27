@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Shortened the Translation model tooltip to one line in every language (`OpenAI API` /
+  `OpenAI-compatible API` / `OpenAI 兼容 API`), so it no longer covers the model selector.
+
 ## 0.1.6 — 2026-12-28
 
 ### Features

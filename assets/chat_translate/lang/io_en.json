@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "เลאי Idioma",
  "chat_translate.setting.read_language.tooltip": "رسائل لغة, estas traductas en.",
  "chat_translate.setting.model_id": "מודל תרגום",
- "chat_translate.setting.model_id.tooltip": "מודל שיוּת, שׁוּם־עוּ. ־עלי ־עלי, ־עלי ־עלי.",
+ "chat_translate.setting.model_id.tooltip": "API compatible con OpenAI",
  "chat_translate.lang.follow_ui": "Igual ke linguaje de interfaz",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

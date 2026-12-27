@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Pročitajte jezik",
  "chat_translate.setting.read_language.tooltip": "Tekst primljenih poruka se prevoji.",
  "chat_translate.setting.model_id": "Model za prevođenje",
- "chat_translate.setting.model_id.tooltip": "Model koji se koristi za prevođenje. Treba da bude dostupan putem API-ja koji je kompatibilan s OpenAI-om.",
+ "chat_translate.setting.model_id.tooltip": "API kompatibilan s OpenAI-om",
  "chat_translate.lang.follow_ui": "Ist kao i jezik sučelja.",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

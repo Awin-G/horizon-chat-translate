@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Чыла",
  "chat_translate.setting.read_language.tooltip": "Языковые сообщения автоматически переводятся.",
  "chat_translate.setting.model_id": "Трансляция модел",
- "chat_translate.setting.model_id.tooltip": "Трансляцие для употребления. Ы кун OpenAI-ын совместибел API-сен.",
+ "chat_translate.setting.model_id.tooltip": "OpenAI-ын совместимый API",
  "chat_translate.lang.follow_ui": "Аж интерфейсăнă языка пулăш",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

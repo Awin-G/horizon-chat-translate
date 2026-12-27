@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "阅读语言",
  "chat_translate.setting.read_language.tooltip": "所有收到的消息将被翻译成其他语言。",
  "chat_translate.setting.model_id": "翻译模型",
- "chat_translate.setting.model_id.tooltip": "用于翻译的模型。它必须通过与 OpenAI 兼容的 API 进行服务。",
+ "chat_translate.setting.model_id.tooltip": "OpenAI 兼容 API",
  "chat_translate.lang.follow_ui": "与界面语言相同",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

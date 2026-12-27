@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "भाषा पढ़ें",
  "chat_translate.setting.read_language.tooltip": "आने वाले संदेशों का अनुवाद किया जाता है।",
  "chat_translate.setting.model_id": "अनुवाद मॉडल",
- "chat_translate.setting.model_id.tooltip": "वह मॉडल जिसका उपयोग अनुवाद के लिए किया जाता है। इसे OpenAI के साथ संगत API द्वारा संचालित किया जाना चाहिए।",
+ "chat_translate.setting.model_id.tooltip": "ओपनएआई के साथ संगत एपीआई",
  "chat_translate.lang.follow_ui": "जैसा कि इंटरफेस भाषा है",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

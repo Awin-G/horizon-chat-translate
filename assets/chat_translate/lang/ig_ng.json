@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Ụzọ dị",
  "chat_translate.setting.read_language.tooltip": "ຂໍ đi,ຂໍ सन्ඩ,  được න්ඩ.",
  "chat_translate.setting.model_id": "نموذج الترجمة",
- "chat_translate.setting.model_id.tooltip": "نموذج ndị dị mkpa maka ịrụ ụghị. Ọ ga-achịkwa site na API nke OpenAI.",
+ "chat_translate.setting.model_id.tooltip": "API tương thích với OpenAI",
  "chat_translate.lang.follow_ui": "একই כמו ভাষা इंटरফেস",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

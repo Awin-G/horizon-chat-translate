@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Sužinokite kalbą",
  "chat_translate.setting.read_language.tooltip": "Įrašomi pranešimai yra vertinami į kitą kalbą.",
  "chat_translate.setting.model_id": "Vertinimo modelis",
- "chat_translate.setting.model_id.tooltip": "Modelis, naudojamas vertimui. Jis turi būti veikiantis naudojant OpenAI suderintą API.",
+ "chat_translate.setting.model_id.tooltip": "API, suderintas su OpenAI",
  "chat_translate.lang.follow_ui": "Tiesiog kaip ir sąsajos kalba.",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

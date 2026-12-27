@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Leesvaardigheid",
  "chat_translate.setting.read_language.tooltip": "De inhoud van de ontvangen berichten wordt vertaald.",
  "chat_translate.setting.model_id": "Vertalingmodel",
- "chat_translate.setting.model_id.tooltip": "Dit model wordt gebruikt voor vertaling. Het moet worden aangeboden via een API die compatibel is met OpenAI.",
+ "chat_translate.setting.model_id.tooltip": "API compatibel met OpenAI",
  "chat_translate.lang.follow_ui": "Net als de taal van de interface.",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Язувчиликни ўрганиш",
  "chat_translate.setting.read_language.tooltip": "Кирадиган хабарлар бошқа тилга таржима қилинади.",
  "chat_translate.setting.model_id": "таржима модели",
- "chat_translate.setting.model_id.tooltip": "Модель, и которая используется для таржима. У не эга OpenAI-га мосла бўлган API.",
+ "chat_translate.setting.model_id.tooltip": "OpenAI билан мутаносиб API",
  "chat_translate.lang.follow_ui": "Айнан, интерфейнинг тилга мос",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

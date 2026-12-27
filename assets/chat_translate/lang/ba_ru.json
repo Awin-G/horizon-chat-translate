@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Язык уҡыр",
  "chat_translate.setting.read_language.tooltip": "Көндәләшмәләр тексенең йөкмәтеүе тәрҗемәгә алына.",
  "chat_translate.setting.model_id": "Транслирауылма модел",
- "chat_translate.setting.model_id.tooltip": "Üл, тәржемәләүға ҡулланыла. ул OpenAI-ға тура киләсәк API-ға арналған булырға тиеш.",
+ "chat_translate.setting.model_id.tooltip": "OpenAI-ға орталашы API",
  "chat_translate.lang.follow_ui": "Аҡылдағы интерфей теленең сифаты",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

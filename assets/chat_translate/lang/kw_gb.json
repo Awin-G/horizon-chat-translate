@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Lene gwer",
  "chat_translate.setting.read_language.tooltip": "Ar gwerzhio ar arwyddom, arwyddom a vez gwerzhio.",
  "chat_translate.setting.model_id": "מודل derzh",
- "chat_translate.setting.model_id.tooltip": "Modell a-ves gwerzhvañ. Mae hi deg gwerzhvañ gant API kompatibel gant OpenAI.",
+ "chat_translate.setting.model_id.tooltip": "OpenAI API",
  "chat_translate.lang.follow_ui": "Sar pezh, ha'n yezh ar gwerzh",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

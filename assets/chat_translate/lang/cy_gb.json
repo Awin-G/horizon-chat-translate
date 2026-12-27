@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Greadio sefyllfa",
  "chat_translate.setting.read_language.tooltip": "Nofel ar gyfer mesyllt mewn llythrwyaid.",
  "chat_translate.setting.model_id": "Modeliad cyfarwyddiad",
- "chat_translate.setting.model_id.tooltip": "Model a ddefnyddiwyd ar gyfnod, a chasáu gan API sy'n cydnawdor â'r API o'r OpenAI.",
+ "chat_translate.setting.model_id.tooltip": "API sydd gydag OpenAI",
  "chat_translate.lang.follow_ui": "Gwir, fel iaith ar gyfer ar gyffredin",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

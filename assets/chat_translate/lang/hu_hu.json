@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Olvassuk",
  "chat_translate.setting.read_language.tooltip": "Az érkező üzenetek fordításra kerülnek.",
  "chat_translate.setting.model_id": "Fordítási modell",
- "chat_translate.setting.model_id.tooltip": "Ez a modell a fordításra használatos. Azonnak egy OpenAI-kompatibilis API-t kell biztosítani.",
+ "chat_translate.setting.model_id.tooltip": "OpenAI-kompatibilis API",
  "chat_translate.lang.follow_ui": "Ugyanaz, mint az interfész nyelve.",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

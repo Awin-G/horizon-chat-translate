@@ -34,7 +34,7 @@ STRINGS = {
     "chat_translate.setting.read_language": "Read language",
     "chat_translate.setting.read_language.tooltip": "Language incoming messages are translated into.",
     "chat_translate.setting.model_id": "Model",
-    "chat_translate.setting.model_id.tooltip": "Model used for translation. It must be served by an OpenAI-compatible API.",
+    "chat_translate.setting.model_id.tooltip": "OpenAI-compatible API",
     "chat_translate.lang.follow_ui": "Follow interface",
 }
 

@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Legere linguam",
  "chat_translate.setting.read_language.tooltip": "Lingua notificationes traduntur in Latinum.",
  "chat_translate.setting.model_id": "Modus traductio",
- "chat_translate.setting.model_id.tooltip": "Modulus usus ad translationem. Illud debet esse providens per API compatibile cum OpenAI.",
+ "chat_translate.setting.model_id.tooltip": "API compatibilis cum OpenAI",
  "chat_translate.lang.follow_ui": "Idem quod lingua interfaciei",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

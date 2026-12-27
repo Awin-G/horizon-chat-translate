@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Lestu í þessu máli",
  "chat_translate.setting.read_language.tooltip": "Léttur frá að senda skilaboð er túlkað.",
  "chat_translate.setting.model_id": "Þýðunarforrit",
- "chat_translate.setting.model_id.tooltip": "Núli sem er notað fyrir þýðingu. Það verður þarf að vera í boði með API sem er í samræmi við OpenAI.",
+ "chat_translate.setting.model_id.tooltip": "API samhæft með OpenAI",
  "chat_translate.lang.follow_ui": "Í sama lagi og útsetningarsjálf",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

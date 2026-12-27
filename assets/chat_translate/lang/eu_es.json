@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Irrezie",
  "chat_translate.setting.read_language.tooltip": "Hurrengo mezuak automatik itzuli dira.",
  "chat_translate.setting.model_id": "Modelo de traduzio",
- "chat_translate.setting.model_id.tooltip": "Modeloa, itzulietarako erabiltzen da. Open AI-rekin bat egiteko API bat erabiliz, funtzionatzea beharrezkoa da.",
+ "chat_translate.setting.model_id.tooltip": "APIkoa, OpenAI-rekin bat.",
  "chat_translate.lang.follow_ui": "Berbera, interfazearen hizkuntza bezala",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

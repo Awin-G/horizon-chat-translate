@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "言語を読む",
  "chat_translate.setting.read_language.tooltip": "受信メッセージの言語を翻訳します。",
  "chat_translate.setting.model_id": "翻訳モデル",
- "chat_translate.setting.model_id.tooltip": "翻訳に使用するモデルです。OpenAI互換のAPIで動作する必要があります。",
+ "chat_translate.setting.model_id.tooltip": "OpenAI互換のAPI",
  "chat_translate.lang.follow_ui": "インターフェースの言語と同じ",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

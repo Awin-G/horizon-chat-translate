@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Liescht",
  "chat_translate.setting.read_language.tooltip": "D'Text, deen an nei Mécht empfange gëtt, gëtt op Lëtzebuergesch ëmgesat.",
  "chat_translate.setting.model_id": "Modell fir d'Übersetzung",
- "chat_translate.setting.model_id.tooltip": "Modell, dee fir d'Übersetzung benotzt gëtt. Et muss duerf vun engem OpenAI-kompatiblem API gëeën.",
+ "chat_translate.setting.model_id.tooltip": "API kompatibel mat OpenAI",
  "chat_translate.lang.follow_ui": "Gleiche wéi d'Sprach vun der Schnittstelle",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

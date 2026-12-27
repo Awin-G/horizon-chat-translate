@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Lerezh",
  "chat_translate.setting.read_language.tooltip": "Ar ar gelenio ar mesajoù, e vez kenvet.",
  "chat_translate.setting.model_id": "Modèl de traduktion",
- "chat_translate.setting.model_id.tooltip": "Modèl amezet evit ar c'hren. Evit a-raok, enev a-raok un API kompatebel gant OpenAI.",
+ "chat_translate.setting.model_id.tooltip": "API compatible avec OpenAI",
  "chat_translate.lang.follow_ui": "Identik, evel ar yezhoù de arliadennoù",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

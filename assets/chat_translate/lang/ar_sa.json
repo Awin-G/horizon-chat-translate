@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "اقرأ",
  "chat_translate.setting.read_language.tooltip": "يتم ترجمة الرسائل الواردة إلى لغة أخرى.",
  "chat_translate.setting.model_id": "نموذج الترجمة",
- "chat_translate.setting.model_id.tooltip": "النموذج المستخدم للترجمة. يجب أن يتم تشغيله باستخدام واجهة برمجة تطبيقات متوافقة مع OpenAI.",
+ "chat_translate.setting.model_id.tooltip": "OpenAI API",
  "chat_translate.lang.follow_ui": "نفس اللغة المستخدمة في الواجهة.",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

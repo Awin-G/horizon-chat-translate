@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "კითხულ კითხვა",
  "chat_translate.setting.read_language.tooltip": "გა arriving მესიჯები თარგმნილია.",
  "chat_translate.setting.model_id": "ტრანსლაციის მოდელი",
- "chat_translate.setting.model_id.tooltip": "მოდელი, რომელიც გამოიყენება თარგმნისთვის. ის უნდა იყოს ხელმისაწვდომი OpenAI-თან შეესაბამისი API-ის საშუალებით.",
+ "chat_translate.setting.model_id.tooltip": "OpenAI-თან შეესაბამისი API",
  "chat_translate.lang.follow_ui": "একნაირი, როგორც ინტერფეისის ენა",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

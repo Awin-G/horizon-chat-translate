@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "خواندن زبان",
  "chat_translate.setting.read_language.tooltip": "متن پیام‌های ورودی به زبان فارسی ترجمه می‌شوند.",
  "chat_translate.setting.model_id": "مدل ترجمه",
- "chat_translate.setting.model_id.tooltip": "مدلی که برای ترجمه استفاده می‌شود. این مدل باید از طریق یک API سازگار با OpenAI ارائه شود.",
+ "chat_translate.setting.model_id.tooltip": "API سازگار با OpenAI",
  "chat_translate.lang.follow_ui": "مشابه زبان رابط",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

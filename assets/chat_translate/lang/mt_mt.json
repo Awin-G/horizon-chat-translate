@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Leggi l-lingwa",
  "chat_translate.setting.read_language.tooltip": "الأوامر اللى يتم إرسالها يتم ترجمتها.",
  "chat_translate.setting.model_id": "Model ta' traduzzjoni",
- "chat_translate.setting.model_id.tooltip": "الطراز المستخدم għall-traduzzjoni. Għandu jkun provdut minn API kompatibbli ma' OpenAI.",
+ "chat_translate.setting.model_id.tooltip": "API kompatibbli ma' OpenAI",
  "chat_translate.lang.follow_ui": "Wie ħejja, bħall-lingwa tal-interfaccia",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

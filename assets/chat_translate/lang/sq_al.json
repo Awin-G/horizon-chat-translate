@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Leximi i gjuhës",
  "chat_translate.setting.read_language.tooltip": "Mesazhet e ardhura në të gjithë gjuhët shifrohen.",
  "chat_translate.setting.model_id": "Model i përkthimit",
- "chat_translate.setting.model_id.tooltip": "Mjeti i përdorur për përkthimin. Ai duhet të shërbejë përmes një API që është kompatibil me OpenAI.",
+ "chat_translate.setting.model_id.tooltip": "API i kompatibil me OpenAI",
  "chat_translate.lang.follow_ui": "E njëjta sa dhe gjuhë e ndërfaqes",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

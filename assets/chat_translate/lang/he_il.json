@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "קרא שפה",
  "chat_translate.setting.read_language.tooltip": "הודעות שנשלחות בשפה מסוימת מתורגמות לשפה אחרת.",
  "chat_translate.setting.model_id": "מודל תרגום",
- "chat_translate.setting.model_id.tooltip": "מודל המשמש לתרגום. הוא חייב להיות מופעל באמצעות API תואם של OpenAI.",
+ "chat_translate.setting.model_id.tooltip": "ממשק API תואם ל-OpenAI",
  "chat_translate.lang.follow_ui": "אותו כמו שפת הממשק",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

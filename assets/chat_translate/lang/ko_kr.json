@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "언어 이해",
  "chat_translate.setting.read_language.tooltip": "입력되는 언어의 메시지는 번역됩니다.",
  "chat_translate.setting.model_id": "번역 모델",
- "chat_translate.setting.model_id.tooltip": "번역에 사용되는 모델입니다. OpenAI와 호환되는 API를 통해 제공되어야 합니다.",
+ "chat_translate.setting.model_id.tooltip": "OpenAI와 호환되는 API",
  "chat_translate.lang.follow_ui": "인터페이스 언어와 동일",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

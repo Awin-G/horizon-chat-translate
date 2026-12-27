@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Read leis",
  "chat_translate.setting.read_language.tooltip": "Tha am fiosaid a th’ agad air a theachdaidh a th’ air Gàidhlig.",
  "chat_translate.setting.model_id": "نموذاج ترجمaidh",
- "chat_translate.setting.model_id.tooltip": "Àbachadh a tha a’ bhith a’ gabhail a’ dèanamh tèarann. Faic a bhith a’ gabhail a’ dèanamh tèarann le API a tha a’ bhith a’ gabhail a’ dèanamh tèarann.",
+ "chat_translate.setting.model_id.tooltip": "API compatible le OpenAI",
  "chat_translate.lang.follow_ui": "Agamsa, cos an coimeas",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

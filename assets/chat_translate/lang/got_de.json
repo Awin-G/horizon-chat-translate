@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Sprache lesen",
  "chat_translate.setting.read_language.tooltip": "Die eingehenden Nachrichten werden automatisch übersetzt.",
  "chat_translate.setting.model_id": "Übersetzungsmotor",
- "chat_translate.setting.model_id.tooltip": "Dieses Modell wird für die Übersetzung verwendet. Es muss über eine von OpenAI kompatible API bereitgestellt werden.",
+ "chat_translate.setting.model_id.tooltip": "OpenAI API",
  "chat_translate.lang.follow_ui": "Gleiche Sprache wie die Benutzeroberfläche.",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

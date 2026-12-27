@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Lue",
  "chat_translate.setting.read_language.tooltip": "Kieli, mietit, ođas čállet, ođas čállet.",
  "chat_translate.setting.model_id": "käännösmalli",
- "chat_translate.setting.model_id.tooltip": "Mallu, joka käytetään kääntämiseen. Se täytyy käyttää OpenAI-yhteensopiva API.",
+ "chat_translate.setting.model_id.tooltip": "OpenAI-compatible API",
  "chat_translate.lang.follow_ui": "Sama čál, munan čál",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

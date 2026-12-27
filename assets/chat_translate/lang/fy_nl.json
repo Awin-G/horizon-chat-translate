@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Lese taal",
  "chat_translate.setting.read_language.tooltip": "De tekst yn inkommende beskjed wurde oerset.",
  "chat_translate.setting.model_id": "Oersetmodel",
- "chat_translate.setting.model_id.tooltip": "Model dat brûkt waard foar it oersetten. It moatte brûkt wurde troch in API, dy't kompatibel is mei OpenAI.",
+ "chat_translate.setting.model_id.tooltip": "API kompatibel mei OpenAI",
  "chat_translate.lang.follow_ui": "Net oars, net sa as de taal fan it ynterface.",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",

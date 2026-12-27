@@ -14,7 +14,7 @@
  "chat_translate.setting.read_language": "Оюл",
  "chat_translate.setting.read_language.tooltip": "Төлөв, хүлээн авсан утгыг нь болгон нь орчуулдаг.",
  "chat_translate.setting.model_id": "Транслийн загвар",
- "chat_translate.setting.model_id.tooltip": "Хамдалт хийдэг загвар. Түүнийг OpenAI-тай нийцэж болзошгүй API-ээр ашиглах хэрэгтэй.",
+ "chat_translate.setting.model_id.tooltip": "OpenAI-тай нийцэж болдог API",
  "chat_translate.lang.follow_ui": "\"Интерфейсийн хэлтэй ижил\"",
  "chat_translate.model.translategemma_4b": "TranslateGemma 4B",
  "chat_translate.model.translategemma_12b": "TranslateGemma 12B",
