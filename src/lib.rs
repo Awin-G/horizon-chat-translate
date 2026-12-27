@@ -1230,9 +1230,7 @@ fn apply_result(host: &mut dyn ClientHost, result: TranslationResult) {
                 Ok(translated) => {
                     let same = translated.trim().eq_ignore_ascii_case(source.trim());
                     let line = if same {
-                        if show_original {
-                            original
-                        } else if player {
+                        if show_original || player {
                             original
                         } else {
                             Text::literal(source)

@@ -748,10 +748,7 @@ pub const MODELS: &[(&str, &str)] = &[
     ),
     ("aya-expanse:8b", "chat_translate.model.aya_expanse_8b"),
     ("qwen3.5:9b", "chat_translate.model.qwen3_5_9b"),
-    (
-        "hy-mt3-1.8b-mc:q8_0",
-        "chat_translate.model.mc_1_8b",
-    ),
+    ("hy-mt3-1.8b-mc:q8_0", "chat_translate.model.mc_1_8b"),
 ];
 
 pub const DEFAULT_MODEL: &str = "translategemma:4b";

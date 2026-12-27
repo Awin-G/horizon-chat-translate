@@ -264,7 +264,8 @@ pub fn list_models(base_url: &str, api_key: &str) -> Result<Vec<String>, String>
         .map_err(|e| format!("cannot connect to {host}:{port}: {e}"))?;
     let _ = stream.set_read_timeout(Some(Duration::from_millis(400)));
     let _ = stream.set_write_timeout(Some(Duration::from_millis(300)));
-    let mut request = format!("GET {path} HTTP/1.1\r\nHost: {host}:{port}\r\nConnection: close\r\n");
+    let mut request =
+        format!("GET {path} HTTP/1.1\r\nHost: {host}:{port}\r\nConnection: close\r\n");
     if !api_key.trim().is_empty() {
         request.push_str(&format!("Authorization: Bearer {}\r\n", api_key.trim()));
     }
@@ -642,10 +643,13 @@ mod tests {
             let (mut stream, _) = listener.accept().unwrap();
             let mut buf = [0u8; 1024];
             let n = stream.read(&mut buf).unwrap();
-            assert!(std::str::from_utf8(&buf[..n])
-                .unwrap()
-                .starts_with("GET /v1/models HTTP/1.1"));
-            let body = r#"{"object":"list","data":[{"id":"hy-mt3-1.8b:q8_0"},{"id":"hy-mt3-7b:q4_k_m"}]}"#;
+            assert!(
+                std::str::from_utf8(&buf[..n])
+                    .unwrap()
+                    .starts_with("GET /v1/models HTTP/1.1")
+            );
+            let body =
+                r#"{"object":"list","data":[{"id":"hy-mt3-1.8b:q8_0"},{"id":"hy-mt3-7b:q4_k_m"}]}"#;
             let response = format!(
                 "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n\
                  Content-Length: {}\r\nConnection: close\r\n\r\n{}",
