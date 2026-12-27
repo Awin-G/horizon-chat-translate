@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.7 — 2026-12-28
 
 ### Features
 
@@ -42,6 +42,9 @@
   honor Show original / Fold original. Outgoing `/msg` lines are recorded but not translated.
   Private chat context is stored per peer, separate from public chat, with the same TTL and
   line cap; `/ts @player` uses that peer's context.
+- **Startup model discovery no longer leaks `OPENAI_API_KEY` to probe URLs.** The key is sent
+  only to the configured `OPENAI_BASE_URL` / `OPENAI_API_BASE` endpoint; the extra local
+  gateway ports and `CHAT_TRANSLATE_SCAN_URLS` candidates are queried without a bearer token.
 
 ModelScope now publishes the merged Q8_0 GGUF (`hy-mt3-1.8b-mc-q8_0.gguf`) and `Modelfile`
 for `ollama create hy-mt3-1.8b-mc:q8_0 -f Modelfile`, while keeping the 75 MB PEFT adapter.

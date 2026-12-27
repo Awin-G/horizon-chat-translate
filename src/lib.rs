@@ -1106,7 +1106,8 @@ fn discover_models() -> Vec<String> {
         if found.len() >= MAX_DISCOVERED_MODELS {
             break;
         }
-        if let Ok(ids) = http::list_models(&url, &config.api_key) {
+        let key = discovery_api_key(&url, &config.base_url, &config.api_key);
+        if let Ok(ids) = http::list_models(&url, key) {
             for id in ids {
                 if !found.contains(&id) {
                     found.push(id);
@@ -1119,6 +1120,18 @@ fn discover_models() -> Vec<String> {
     }
     found.sort();
     found
+}
+
+/// Only the configured API endpoint may receive `OPENAI_API_KEY`. The other
+/// startup-probe URLs are local gateways the player did not authorize.
+fn discovery_api_key<'a>(url: &str, base_url: &str, api_key: &'a str) -> &'a str {
+    let base = base_url.trim().trim_end_matches('/');
+    let url = url.trim().trim_end_matches('/');
+    if !base.is_empty() && url == base {
+        api_key
+    } else {
+        ""
+    }
 }
 
 fn spawn_translate(
@@ -1802,6 +1815,30 @@ mod tests {
         assert!(SCAN_PORTS.contains(&11434)); // Ollama
         assert!(SCAN_PORTS.contains(&3425)); // Magpie
         assert!(SCAN_PORTS.contains(&15721)); // CC Switch
+    }
+
+    #[test]
+    fn discovery_sends_the_api_key_only_to_the_configured_base_url() {
+        assert_eq!(
+            discovery_api_key(
+                "http://127.0.0.1:11434/v1/",
+                "http://127.0.0.1:11434/v1",
+                "test-token"
+            ),
+            "test-token"
+        );
+        assert_eq!(
+            discovery_api_key(
+                "http://127.0.0.1:3425/v1",
+                "http://127.0.0.1:11434/v1",
+                "test-token"
+            ),
+            ""
+        );
+        assert_eq!(
+            discovery_api_key("http://example.invalid/v1", "", "test-token"),
+            ""
+        );
     }
 
     fn test_ui_entry(

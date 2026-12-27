@@ -11,7 +11,7 @@ through an OpenAI-compatible API.
 | | |
 |---|---|
 | Mod id | `chat_translate` |
-| Version | `0.1.6` |
+| Version | `0.1.7` |
 | Horizon | 26.3, native API 0.2; pinned to `c666da0ce8ba97d5542e9d321d40f9df10455e29` and Mixins `e59da9094f0c2fdda6c627fe9eff22dec6a906f0` |
 | Side | `client`; no server install, no join-time mod check |
 | Licence | MIT |
@@ -260,7 +260,8 @@ cargo horizon-mod fits target/horizon-mod/chat_translate.hmod --build ee172b7
 cargo horizon-mod fits target/horizon-mod/chat_translate.hmod --build 0342a42
 ```
 
-The 0.1.5 package (178 API items in `uses.json`) reports fits against both later Nightlies.
+The 0.1.7 package reports `fits` against the current Nightly (`050b304`) while staying built on
+the pinned 26.3 SDK; the launcher recompiles it against the build being played.
 That is why the single `c666da0` package is kept: it is the oldest build and the launcher
 recompiles it against the build actually being played.
 
@@ -273,7 +274,7 @@ SDK and a rebuild are needed, not a code rewrite.
 
 Use **Add from GitHub** with the repository URL
 <https://github.com/Awin-G/horizon-chat-translate> or the release URL
-<https://github.com/Awin-G/horizon-chat-translate/releases/tag/v0.1.6>. The launcher resolves the
+<https://github.com/Awin-G/horizon-chat-translate/releases/tag/v0.1.7>. The launcher resolves the
 latest release and installs its `.hmod` asset, which carries `uses.json`; the build is not
 reviewed by the Horizon registry.
 
@@ -316,12 +317,12 @@ leaves it out of a newer build.
 
 ## Verification
 
-- `cargo test` (35 passed, 3 ignored) covers the HTTP URL parser, the chunked response decoder,
+- `cargo test` (36 passed, 3 ignored) covers the HTTP URL parser, the chunked response decoder,
   the message replacement/fold helpers, the system-message classification, glossary matching,
   chat sender extraction, the 4-message context snapshot/active IDs, prompt construction and
   prompt-echo detection, `/ts` language/player parsing, `#`/`@` completion, private-message
-  peer/body extraction and per-peer context isolation. The three ignored tests need a local
-  OpenAI-compatible endpoint.
+  peer/body extraction, per-peer context isolation and key-scoped discovery. The three ignored
+  tests need a local OpenAI-compatible endpoint.
 - `python3 tools/verify_langs.py` checks that all 145 language files exist and carry the
   setting keys, 145 localized settings language names and 83 localized `/ts` target names.
   `tools/gen_lang_names.py` regenerates those names from CLDR through Babel; `tools/gen_langs.py`
@@ -415,6 +416,9 @@ connection history; the `styled` array is the chat actually drawn.
   nothing leaves the machine; a remote endpoint receives the text. Private messages are
   translated through the same configured API and their recent lines are kept in a separate
   per-peer context; they are not mixed into public-chat context.
+- The optional `OPENAI_API_KEY` is sent only to the configured `OPENAI_BASE_URL` /
+  `OPENAI_API_BASE` endpoint. Startup model-discovery probes on other local ports receive no
+  authorization header.
 - The join/leave filter covers Horizon's `multiplayer.player.*` localization. Other
   client-localized system lines (for example some modded status lines that are already in the
   target language) are translated while Translate system messages is on.
